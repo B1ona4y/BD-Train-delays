@@ -3,6 +3,8 @@
 Input:  data/clean/stop_pairs.parquet    (created by build_pairs.py)
         data/clean/clean_stops.parquet        (created by clean_data.py)
         data/clean/review_duplicates.parquet  (created by clean_data.py)
+        data/weather/stations.csv        (created by fetch_weather.py)
+        data/weather/hourly.parquet      (created by fetch_weather.py)
 Output: data/clean/features.parquet      One row per pair: features + target
 
 Text features stay as text and missing numbers stay empty.
@@ -47,6 +49,9 @@ NUMERIC_FEATURES = [
     "stops_to_end",
     # Passenger demand (there is no data about the number of passengers).
     "is_commuter_peak", "at_big_city", "to_big_city",
+    # Weather at stop N in the last full hour before the train leaves.
+    "weather_temperature_c", "weather_precipitation_mm", "weather_snowfall_3h_cm",
+    "weather_snow_depth_cm", "weather_wind_gust_kmh",
 ]
 FEATURES = CATEGORICAL_FEATURES + NUMERIC_FEATURES
 
@@ -366,19 +371,67 @@ def add_edge_history_features(df, stats_end):
             .drop(*[f"past_{name}" for name in names]))
 
 
+def read_weather(spark, stations_path, hourly_path):
+    """Station -> weather cell, and the weather of every cell and hour."""
+    stations = (spark.read.csv(stations_path, header=True,
+                               schema="station_id string, stop_name string, match string, "
+                                      "lat double, lon double, cell_id string")
+                .filter(F.col("cell_id").isNotNull())
+                .select("station_id", "cell_id"))
+    # The file has local time without a time zone, like the timetable.
+    # With the UTC session this cast keeps the clock time as it is.
+    hourly = (spark.read.parquet(hourly_path)
+              .withColumn("weather_hour", F.col("time").cast("timestamp")))
+    return stations, hourly
+
+
+def add_weather_features(df, stations, hourly):
+    """Describe the weather at stop N in the last full hour before the train leaves.
+
+    Rain, snow, frost and wind slow trains down: frozen switches, a wet rail, trees on the line.
+    The hour is taken from the real departure (as in the recent traffic features), and only
+    from its start: for a departure at 14:37 the 14:00 values are used. Precipitation, snowfall
+    and gusts at 14:00 describe 13:00-14:00 and temperature and snow depth the moment 14:00,
+    so all of them are already known when the train leaves. Stations without coordinates
+    (most foreign ones) get empty values.
+    """
+    # Snow on the tracks builds up, so sum it over the last 3 hours (this one and the 2 before).
+    last_3_hours = (Window.partitionBy("cell_id").orderBy(F.unix_timestamp("weather_hour"))
+                    .rangeBetween(-2 * 3600, 0))
+    weather = hourly.select(
+        "cell_id", "weather_hour",
+        F.col("temperature_2m").alias("weather_temperature_c"),
+        F.col("precipitation").alias("weather_precipitation_mm"),
+        F.sum("snowfall").over(last_3_hours).alias("weather_snowfall_3h_cm"),
+        # Snow depth comes in metres.
+        (F.col("snow_depth") * 100).alias("weather_snow_depth_cm"),
+        F.col("wind_gusts_10m").alias("weather_wind_gust_kmh"),
+    )
+
+    our_delay = F.coalesce(F.col("departure_delay_min"), F.col("arrival_delay_min"), F.lit(0.0))
+    departure_hour = F.date_trunc(
+        "hour", F.timestamp_seconds(real_time_seconds("scheduled_departure", our_delay)))
+    return (df.join(stations, "station_id", "left")
+            .withColumn("weather_hour", departure_hour)
+            .join(weather, ["cell_id", "weather_hour"], "left")
+            .drop("cell_id", "weather_hour"))
+
+
 def main():
     # Settings that can be changed from the command line.
     parser = argparse.ArgumentParser(description="Create model features using Spark")
     parser.add_argument("--pairs", default="/opt/project/data/clean/stop_pairs.parquet")
     parser.add_argument("--stops", default="/opt/project/data/clean/clean_stops.parquet")
     parser.add_argument("--duplicates", default="/opt/project/data/clean/review_duplicates.parquet")
+    parser.add_argument("--weather-stations", default="/opt/project/data/weather/stations.csv")
+    parser.add_argument("--weather-hourly", default="/opt/project/data/weather/hourly.parquet")
     parser.add_argument("--output", default="/opt/project/data/clean/features.parquet")
     parser.add_argument("--master", default=os.environ.get("SPARK_MASTER", "local[*]"))
     parser.add_argument("--stats-end", default=STATS_END, type=date.fromisoformat,
                         help="Last day (YYYY-MM-DD) used to learn the typical behaviour of hops")
     args = parser.parse_args()
     # "overwrite" deletes the output first, so it must never be an input.
-    inputs = [args.pairs, args.stops, args.duplicates]
+    inputs = [args.pairs, args.stops, args.duplicates, args.weather_stations, args.weather_hourly]
     if os.path.abspath(args.output) in map(os.path.abspath, inputs):
         parser.error("--output must be different from the input paths")
 
@@ -420,6 +473,7 @@ def main():
         df = add_network_load_features(df, stops)
         df = add_edge_history_features(df, args.stats_end.isoformat())
         df = add_trip_position_features(df, stops)
+        df = add_weather_features(df, *read_weather(spark, args.weather_stations, args.weather_hourly))
 
         # Keep only the features, the target and the extra columns.
         result = df.select(*EXTRA_COLUMNS, *FEATURES, TARGET)

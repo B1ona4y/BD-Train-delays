@@ -28,6 +28,13 @@ docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-m
 docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/build_pairs.py
 ```
 
+**Weather (optional).** Station coordinates and hourly weather are already in `data/weather/`.
+Download them again only after adding new days to `data/dirty/` (needs the internet, about 1 minute):
+```bash
+chmod 777 data/weather && chmod 666 data/weather/*
+docker compose exec jupyter python3 /opt/project/src/fetch_weather.py
+```
+
 **5. Create the features**
 ```bash
 docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/build_features.py

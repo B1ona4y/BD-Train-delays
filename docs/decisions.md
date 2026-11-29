@@ -3,6 +3,7 @@
 1. [Broadcast joins are disabled in `build_features.py`](#1-broadcast-joins-are-disabled-in-build_featurespy)
 2. [Train and test are split by date, not randomly](#2-train-and-test-are-split-by-date-not-randomly)
 3. [Edge history uses only earlier days](#3-edge-history-uses-only-earlier-days)
+4. [Weather is taken at stop N, in the hour before the departure](#4-weather-is-taken-at-stop-n-in-the-hour-before-the-departure)
 
 Known limitations of the data are listed at the end, in [Known limitations](#known-limitations).
 
@@ -131,6 +132,61 @@ the delays of later days are not known yet. This was found in the review of the 
 ### Cost
 The first day has no history, and the early days often have too few hops, so these features
 are empty for more training rows than before. The Pipeline already handles empty values.
+
+## 4. Weather is taken at stop N, in the hour before the departure
+
+**Decision.** `build_features.py` adds 5 weather features. They describe the weather at stop N
+in the last full hour before the train really leaves N:
+
+| Feature | Value at the hour HH:00 | Why it can matter |
+|---|---|---|
+| `weather_temperature_c` | temperature at HH:00 | frozen switches and doors around 0 °C and below |
+| `weather_precipitation_mm` | rain and snow from HH-1 to HH | wet rail, slower braking |
+| `weather_snowfall_3h_cm` | fresh snow from HH-3 to HH | snow on switches and tracks builds up |
+| `weather_snow_depth_cm` | snow lying at HH:00 | the same, for snow that fell earlier |
+| `weather_wind_gust_kmh` | strongest gust from HH-1 to HH | trees on the line, speed limits |
+
+For a departure at 14:37 the values of 14:00 are used, so all of them are already known when
+the train leaves. The hour comes from the **real** departure (planned time + delay), as in the
+recent traffic features. The values stay raw: the model finds the thresholds itself.
+
+### Where the data comes from
+`src/fetch_weather.py` downloads two tables into `data/weather/`. They are committed,
+so `build_features.py` does not need the internet and every run uses the same weather.
+
+1. **Coordinates of stations.** The raw data has only station numbers and names. All railway stations
+   and halts of Poland are downloaded from OpenStreetMap, and our stations are found by name
+   (case, hyphens and spaces are ignored; for "Warszawa Zachodnia (Peron 9)" the name without the
+   brackets is tried). Several points with one name are averaged if they are close to each other.
+   If they are further apart than 5 km, these are different places (for example two villages
+   called "Głuchów"), and the station stays without coordinates.
+2. **Weather.** Hourly reanalysis from Open-Meteo (ERA5, a grid of about 25 km), in Polish local
+   time like the timetable. Stations are grouped into 0.25° cells, so only 523 places are downloaded,
+   not 2,896. Stations in one cell would get almost the same values anyway.
+
+| Stations | Count |
+|---|---|
+| found | 2,896 |
+| not found (mostly abroad: Germany, Czechia, Ukraine, ...) | 210 |
+| several places with the same name | 8 |
+
+### Options we considered
+| Option | Why we did not choose it / why we chose it |
+|---|---|
+| Weather at N+1 at the planned arrival | It is in the future. A real forecast would use a weather **forecast** there, but we would use what really happened, so the scores would look better than they can be. |
+| One weather for the whole country per hour | Simple, but the weather in Gdańsk and Kraków is often very different. |
+| Coordinates from the PKP PLK API | Needs a registered key. OpenStreetMap is open and matches almost all stations. |
+| **Stop N, last full hour (chosen)** | Known at the moment of the forecast, so nothing from the future is used. |
+
+### How it was checked
+- Step 5 finished on 17–26 Nov: 1,115,191 rows in and out, 35 features.
+- All 5 features were computed again from `data/weather/` with pandas, without the Spark code:
+  no row differs.
+- The other 30 features did not change (apart from float rounding below 1e-9).
+- 0.5% of the rows have no weather, mostly at the stations with ambiguous names.
+- Coordinates of big stations (Warszawa Centralna, Kraków Główny, Gdańsk Główny, ...) were checked by hand.
+
+See also [L2](#l2-fit-days-were-warm-the-cold-came-later): the fit days had almost no frost.
 
 ## Known limitations
 

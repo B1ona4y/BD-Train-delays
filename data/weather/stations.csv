@@ -1,0 +1,3115 @@
+station_id,stop_name,match,lat,lon,cell_id
+10009,Korsze,found,54.17243,21.13634,54.25_21.25
+10025,Łankiejmy,found,54.14181,21.06894,54.25_21.00
+10033,Sątopy-Samulewo,found,54.07293,21.02409,54.00_21.00
+1008,Świnoujście,found,53.90444,14.26602,54.00_14.25
+1024,Międzyzdroje,found,53.92413,14.45458,54.00_14.50
+10264,Tołkiny,found,54.1169,21.2359,54.00_21.25
+10272,Linkowo,found,54.09063,21.26515,54.00_21.25
+10280,Nowy Młyn,found,54.06748,21.32432,54.00_21.25
+1040,Świnoujście Przytór,found,53.89745,14.33702,54.00_14.25
+10405,Kętrzyn,found,54.07236,21.38752,54.00_21.50
+10413,Martiany,found,54.02682,21.51594,54.00_21.50
+1057,Świnoujście Warszów,found,53.90032,14.28578,54.00_14.25
+10603,Szczytno,found,53.56022,20.99681,53.50_21.00
+10629,Szymany,found,53.48694,20.96647,53.50_21.00
+10637,Siódmak,found,53.52443,20.97152,53.50_21.00
+10645,Jesionowiec,found,53.44646,20.99581,53.50_21.00
+10652,Grom,found,53.60631,20.86206,53.50_20.75
+10728,Świętajno,found,53.56277,21.22887,53.50_21.25
+1073,Świnoujście Port,found,53.90142,14.26034,54.00_14.25
+10736,Olszyny,found,53.55383,21.10731,53.50_21.00
+10744,Jeruty,found,53.55266,21.15408,53.50_21.25
+10751,Kolonia,found,53.56728,21.2716,53.50_21.25
+10769,Spychowo,found,53.59097,21.3543,53.50_21.25
+10827,Ruciane-Nida,found,53.64913,21.56311,53.75_21.50
+10835,Ruciane-Nida Zachód,found,53.64227,21.52277,53.75_21.50
+109,Szczecin Port Centralny,found,53.41331,14.5658,53.50_14.50
+10900,Morąg,found,53.91902,19.92285,54.00_20.00
+10918,Zielonka Pasłęcka,found,53.98089,19.70096,54.00_19.75
+10926,Nowa Wieś Cierpkie,found,54.02449,19.65645,54.00_19.75
+10934,Pasłęk,found,54.05535,19.65653,54.00_19.75
+10942,Bogaczewo,found,54.10013,19.57294,54.00_19.50
+10983,Małdyty,found,53.92102,19.73604,54.00_19.75
+1107,Szczecin Dąbie,found,53.39135,14.67046,53.50_14.75
+11148,Dobrocin,found,53.91003,19.82914,54.00_19.75
+11155,Żabi Róg,found,53.8764,20.01761,54.00_20.00
+11163,Morąg Kolonia,found,53.90988,19.94577,54.00_20.00
+11171,Kozia Góra,found,53.85356,20.0804,53.75_20.00
+1123,Szczecin Zdroje,found,53.37882,14.6369,53.50_14.75
+11254,Braniewo,found,54.38094,19.84215,54.50_19.75
+11288,Jarzębiec,found,54.3124,19.99344,54.25_20.00
+11296,Wysoka Braniewska,found,54.27669,20.02357,54.25_20.00
+11312,Pieniężno,found,54.24034,20.12478,54.25_20.00
+11320,Żugienie,found,54.25926,20.08812,54.25_20.00
+11338,Henrykowo,found,54.174,20.1446,54.25_20.25
+11346,Orneta,found,54.11498,20.15075,54.00_20.25
+11494,Grodzie,found,54.34532,19.96155,54.25_20.00
+117168,Dzierżążno,found,54.31507,18.26611,54.25_18.25
+1180,Szczecin Załom,found,53.42948,14.74401,53.50_14.75
+11809,Ełk,found,53.82435,22.36305,53.75_22.25
+118257,Orlanka,found,52.72693,23.34846,52.75_23.25
+118265,Morze,found,52.73033,23.41132,52.75_23.50
+118273,Stare Berezowo,found,52.73189,23.45359,52.75_23.50
+118281,Chytra,found,52.73904,23.51501,52.75_23.50
+11833,Stare Juchy,found,53.92519,22.16833,54.00_22.25
+11841,Woszczele,found,53.85967,22.24898,53.75_22.25
+11858,Wydminy,found,53.97627,22.03353,54.00_22.00
+119040,Koziki,found,53.09946,22.04059,53.00_22.00
+119206,Zegrze Południowe,found,52.45194,21.00823,52.50_21.00
+1198,Kliniska,found,53.46086,14.78402,53.50_14.75
+1214,Szczecin Zdunowo,found,53.38328,14.76283,53.50_14.75
+12229,Prostki,found,53.69514,22.43178,53.75_22.50
+12237,Ełk Szyba Wschód,found,53.80083,22.37298,53.75_22.25
+12245,Lipińskie Małe,found,53.73634,22.3976,53.75_22.50
+12252,Grajewo,found,53.6501,22.44818,53.75_22.50
+12260,Bajtkowo,found,53.73727,22.2396,53.75_22.25
+12278,Ełk Szyba Zachód,found,53.80209,22.37014,53.75_22.25
+12286,Nowa Wieś Ełcka,found,53.77168,22.32322,53.75_22.25
+12294,Pogorzel Wielka,found,53.70727,22.15011,53.75_22.25
+12328,Drygały,found,53.67913,22.10385,53.75_22.00
+12336,Biała Piska,found,53.61487,22.06559,53.50_22.00
+12344,Kaliszki,found,53.62049,22.00639,53.50_22.00
+12351,Stare Guty,found,53.61406,21.92435,53.50_22.00
+12369,Pisz,found,53.63182,21.79474,53.75_21.75
+12377,Szeroki Bór,found,53.63977,21.69954,53.75_21.75
+124876,Дарниця,not_found,,,
+124879,Київ-Пасажирськи,not_found,,,
+124974,Волочиськ,not_found,,,
+124979,Хмельницький,not_found,,,
+125013,Вінниця,not_found,,,
+125070,Бердичів,not_found,,,
+125072,Козятин 1,not_found,,,
+125082,Бiла Церква,not_found,,,
+125159,Ковель,not_found,,,
+125182,Рівне,not_found,,,
+125200,Ківерці,not_found,,,
+125205,Тернопіль,not_found,,,
+125266,Львів-Головний,not_found,,,
+125508,Олександрія,not_found,,,
+125585,імені Тараса Шевченка,not_found,,,
+125634,Кременчук,not_found,,,
+125653,Ромодан,not_found,,,
+125662,Гребінка,not_found,,,
+125672,Лубни,not_found,,,
+125711,Харків-Пасажирський,not_found,,,
+125780,Миргород,not_found,,,
+125787,Полтава-Київська,not_found,,,
+125797,Люботин,not_found,,,
+125806,Дніпро-Головний,not_found,,,
+12609,Giżycko,found,54.0314,21.77773,54.00_21.75
+126254,Vilnius,not_found,,,
+126258,Kaunas,not_found,,,
+126260,Kalvariia,not_found,,,
+12633,Siedliska,found,54.00027,21.91454,54.00_22.00
+12641,Sterławki Wielkie,found,54.01578,21.58212,54.00_21.50
+12658,Wilkasy Niegocin,found,54.01957,21.738,54.00_21.75
+12666,Sterławki Małe,found,54.01133,21.64906,54.00_21.75
+127178,Břeclav,not_found,,,
+127265,Hranice na Moravě,not_found,,,
+127295,Hodonín,not_found,,,
+127419,Olomouc hlavní nádraží,not_found,,,
+127420,Ostrava hlavní nádraží,not_found,,,
+127436,Ostrava-Svinov,not_found,,,
+127482,Přerov,not_found,,,
+127490,Studénka,not_found,,,
+127507,Suchdol nad Odrou,not_found,,,
+127651,Zábřeh na Moravě,not_found,,,
+127662,Otrokovice,not_found,,,
+127718,Staré Město u Uherského Hradiště,not_found,,,
+127986,Letohrad,not_found,,,
+128002,Jablonné nad Orlicí,not_found,,,
+128006,Kolín,not_found,,,
+12807,Suwałki,found,54.10582,22.94534,54.00_23.00
+128071,Pardubice hlavní nádraží,not_found,,,
+128154,Ústí nad Orlicí,not_found,,,
+128166,Česká Třebová,not_found,,,
+128270,Liberec,not_found,,,
+128274,Liberec-Rochlice,not_found,,,
+128471,Kořenov,not_found,,,
+128485,Tanvald,not_found,,,
+128488,Dolní Polubný,not_found,,,
+128490,Desná,not_found,,,
+128493,Tanvald zastávka,not_found,,,
+128496,Smržovka dolní nádraží,not_found,,,
+128502,Smržovka střed,not_found,,,
+128506,Smržovka,not_found,,,
+128522,Nová Ves nad Nisou,not_found,,,
+128526,Lučany nad Nisou,not_found,,,
+128529,Jablonecké Paseky,not_found,,,
+128532,Jablonec nad Nisou,not_found,,,
+128535,Jablonec nad Nisou zastávka,not_found,,,
+128539,Jablonec nad Nisou dolní nádraží,not_found,,,
+128543,Vesec u Liberce,not_found,,,
+128547,Proseč nad Nisou,not_found,,,
+128551,Vratislavice nad Nisou,not_found,,,
+12872,Trakiszki,found,54.23945,23.20801,54.25_23.25
+129043,Trutnov hlavní nádraží,not_found,,,
+129049,Trutnov střed,not_found,,,
+129059,Praha hlavní nádraží,not_found,,,
+129063,Libeč,not_found,,,
+129083,Praha-Libeň,not_found,,,
+129109,Bernartice u Trutnova,not_found,,,
+129111,Křenov,not_found,,,
+12922,Płociczno koło Suwałk,found,54.03793,22.94897,54.00_23.00
+12930,Szczepki,found,53.96689,22.98474,54.00_23.00
+12948,Blizna,found,53.90636,23.015,54.00_23.00
+12955,Augustów Port,found,53.86239,23.00395,53.75_23.00
+12963,Augustów,found,53.85304,23.02508,53.75_23.00
+13003,Kostrzyn,found,52.59136,14.64697,52.50_14.75
+130357,Budapest-Nyugati,not_found,,,
+130393,Vác,not_found,,,
+130396,Nagymaros-Visegrád,not_found,,,
+130399,Szob,not_found,,,
+13052,Namyślin,found,52.67815,14.57045,52.75_14.50
+13078,Ługi Górzyckie,found,52.51538,14.65095,52.50_14.75
+13086,Górzyca,found,52.49934,14.65749,52.50_14.75
+13094,Laski Lubuskie,found,52.45983,14.71267,52.50_14.75
+130963,Kúty,not_found,,,
+130985,Bratislava hlavná stanica,not_found,,,
+131012,Nové Zámky,not_found,,,
+131023,Štúrovo,not_found,,,
+13110,Radów,found,52.43191,14.7424,52.50_14.75
+13128,Kowalów,found,52.39732,14.75982,52.50_14.75
+13250,Godków,found,52.90122,14.45858,53.00_14.50
+13334,Chojna,found,52.96386,14.44396,53.00_14.50
+13359,Lisie Pole,found,53.0224,14.45067,53.00_14.50
+13375,Witnica Chojeńska,found,52.86615,14.45115,52.75_14.50
+13417,Mieszkowice,found,52.78174,14.48587,52.75_14.50
+13425,Boleszkowice,found,52.7365,14.51894,52.75_14.50
+13433,Bielin,found,52.82227,14.46685,52.75_14.50
+13904,Gorzów Wielkopolski,found,52.72765,15.22864,52.75_15.25
+13938,Gorzów Wielkopolski Zieleniec,found,52.6995,15.26203,52.75_15.25
+13946,Gorzów Wielkopolski Karnin,found,52.68922,15.28056,52.75_15.25
+13953,Gorzów Wielkopolski Zamoście,found,52.72267,15.23909,52.75_15.25
+13961,Gorzów Wielkopolski Wieprzyce,found,52.71815,15.18164,52.75_15.25
+140168,Berlin Ostkreuz,not_found,,,
+14019,Łupowo,found,52.70087,15.12348,52.75_15.00
+140231,Werbig,not_found,,,
+14027,Bogdaniec,found,52.68934,15.0794,52.75_15.00
+140277,Berlin Mahlsdorf,not_found,,,
+140282,Strausberg,not_found,,,
+140286,Rehfelde,not_found,,,
+140288,Müncheberg (Mark),not_found,,,
+140292,Obersdorf,not_found,,,
+140293,Trebnitz (Mark),not_found,,,
+140294,Seelow-Gusow,not_found,,,
+140296,Golzow (Oderbruch),not_found,,,
+140297,Gorgast,not_found,,,
+140299,Alt Rosenthal,not_found,,,
+140304,Herrensee,not_found,,,
+14035,Nowiny Wielkie,found,52.67265,15.00289,52.75_15.00
+1404,Goleniów,found,53.55946,14.83959,53.50_14.75
+14043,Witnica,found,52.66737,14.89605,52.75_15.00
+14050,Kamień Mały,found,52.64164,14.78018,52.75_14.75
+140533,Berlin-Lichtenberg,not_found,,,
+140581,Cottbus Hauptbahnhof,not_found,,,
+14068,Dąbroszyn,found,52.61887,14.71235,52.50_14.75
+140685,Ruhland,not_found,,,
+140707,Hoyerswerda,not_found,,,
+140727,Klinge,not_found,,,
+140730,Elsterwerda,not_found,,,
+1412,Rurka,found,53.49357,14.79587,53.50_14.75
+141249,Dresden Hauptbahnhof,not_found,,,
+141285,Görlitz-Rauschwalde,not_found,,,
+141286,Gersdorf (bei Görlitz),not_found,,,
+141287,Reichenbach (Oberlausitz),not_found,,,
+141288,Zoblitz,not_found,,,
+141290,Löbau (Sachs),not_found,,,
+141291,Breitendorf,not_found,,,
+141292,Pommritz,not_found,,,
+141294,Kubschütz,not_found,,,
+141295,Bautzen,not_found,,,
+141297,Seitschen,not_found,,,
+141298,Demitz-Thumitz,not_found,,,
+141299,Bischofswerda,not_found,,,
+141300,Weickersdorf (Sachs),not_found,,,
+141301,Großharthau,not_found,,,
+141371,Arnsdorf (bei Dresden),not_found,,,
+141388,Radeberg,not_found,,,
+141406,Langebrück (Sachs),not_found,,,
+141407,Dresden-Klotzsche,not_found,,,
+141408,Dresden-Industriegelände,not_found,,,
+141410,Dresden-Neustadt,not_found,,,
+141412,Dresden Mitte,not_found,,,
+141427,Riesa,not_found,,,
+1420,Białuń,found,53.61524,14.84103,53.50_14.75
+14308,Zwierzyn,found,52.8365,15.58377,52.75_15.50
+14324,Stare Kurowo,found,52.85448,15.67809,52.75_15.75
+14332,Sarbiewo,found,52.82208,15.55077,52.75_15.50
+14340,Górki Noteckie,found,52.79341,15.48879,52.75_15.50
+14357,Santok,found,52.74304,15.41527,52.75_15.50
+1438,Łoźnica,found,53.69019,14.86619,53.75_14.75
+14407,Piła Główna,found,53.14307,16.7448,53.25_16.75
+14431,Dziembówko,found,53.07049,16.8156,53.00_16.75
+14456,Piła Kalina,found,53.10136,16.78806,53.00_16.75
+14464,Kaczory,found,53.10543,16.88165,53.00_17.00
+14472,Miasteczko Krajeńskie,found,53.0926,17.02076,53.00_17.00
+14480,Białośliwie,found,53.09776,17.12428,53.00_17.00
+14498,Krostkowo,found,53.10778,17.20736,53.00_17.25
+14514,Wyrzysk Osiek,found,53.11917,17.29505,53.00_17.25
+14522,Stobno,found,53.10871,16.62488,53.00_16.50
+14530,Biała Pilska,found,53.06128,16.51703,53.00_16.50
+14548,Trzcianka,found,53.03284,16.465,53.00_16.50
+146599,Rosenheim,not_found,,,
+146771,München Hauptbahnhof,not_found,,,
+14704,Wałcz,found,53.27489,16.4843,53.25_16.50
+14738,Wałcz Raduń,found,53.27682,16.45736,53.25_16.50
+14746,Strączno,found,53.24357,16.36163,53.25_16.25
+14753,Rutwica,found,53.22928,16.28343,53.25_16.25
+14761,Tuczno Krajeńskie,found,53.21896,16.17542,53.25_16.25
+14779,Dobino Wałeckie,found,53.22687,16.52491,53.25_16.50
+14811,Szydłowo Krajeńskie,found,53.16672,16.6069,53.25_16.50
+148445,Leipzig Hauptbahnhof,not_found,,,
+15008,Kalisz Pomorski,found,53.27758,15.88143,53.25_16.00
+150198,Bützow,not_found,,,
+150200,Güstrow,not_found,,,
+150202,Priemerburg,not_found,,,
+150205,Lalendorf,not_found,,,
+150206,Neu Wokern,not_found,,,
+150207,Teterow,not_found,,,
+15032,Biały Zdrój Południowy,found,53.25655,15.95452,53.25_16.00
+15057,Krępa Krajeńska,found,53.22773,16.05794,53.25_16.00
+150594,Neubrandenburg,not_found,,,
+150616,Mölln (Meckl),not_found,,,
+150620,Reuterstadt Stavenhagen,not_found,,,
+150622,Malchin,not_found,,,
+15065,Jeziorki Wałeckie,found,53.22558,16.10748,53.25_16.00
+150692,Angermünde,not_found,,,
+150716,Passow (Uckermark),not_found,,,
+150717,Schönow (Uckermark),not_found,,,
+150718,Casekow,not_found,,,
+150719,Petershagen (Uckermark),not_found,,,
+150748,Pasewalk,not_found,,,
+150750,Pasewalk Ost,not_found,,,
+150751,Zerrenthin,not_found,,,
+150760,Oertzenhof,not_found,,,
+150761,Neetzka,not_found,,,
+150763,Sponholz,not_found,,,
+150780,Blumenhagen,not_found,,,
+15131,Prostynia,found,53.30521,15.77397,53.25_15.75
+15149,Cybowo,found,53.2931,15.8166,53.25_15.75
+15156,Żółwino,found,53.2889,15.69048,53.25_15.75
+15354,Złotów,found,53.35907,17.0531,53.25_17.00
+15511,Zakrzewo Złotowskie,found,53.41645,17.14086,53.50_17.25
+15529,Lipka Krajeńska,found,53.49728,17.25728,53.50_17.25
+15537,Krajenka,found,53.28908,16.99154,53.25_17.00
+15545,Dolnik,found,53.25554,16.92985,53.25_17.00
+15552,Skórka,found,53.21925,16.87121,53.25_16.75
+15560,Piła Podlasie,found,53.16289,16.77707,53.25_16.75
+15586,Brzeźno Człuchowskie,found,53.6709,17.4822,53.75_17.50
+155861,Wien Westbahnhof,not_found,,,
+155886,St. Pölten Hauptbahnhof,not_found,,,
+155921,Linz Hauptbahnhof,not_found,,,
+155936,Attnang-Puchheim,not_found,,,
+15594,Człuchów,found,53.65711,17.37039,53.75_17.25
+155955,Salzburg Hauptbahnhof,not_found,,,
+1560,Wysoka Kamieńska,found,53.82597,14.83201,53.75_14.75
+15602,Chojnice,found,53.68907,17.57775,53.75_17.50
+15610,Powałki,found,53.7434,17.59979,53.75_17.50
+15644,Męcikał,found,53.83234,17.67126,53.75_17.75
+15651,Żabno koło Chojnic,found,53.8544,17.70703,53.75_17.75
+15669,Brusy,found,53.88251,17.72799,54.00_17.75
+15677,Lubnia,found,53.93561,17.74231,54.00_17.75
+15693,Racławki,found,53.66821,17.65392,53.75_17.75
+157114,Wien Meidling,not_found,,,
+157163,Bruck an der Mur,not_found,,,
+157172,Graz Hauptbahnhof,not_found,,,
+15727,Silno,found,53.64417,17.69335,53.75_17.75
+15735,Piastoszyn,found,53.62097,17.72979,53.50_17.75
+15743,Żalno,found,53.59765,17.75967,53.50_17.75
+15750,Tuchola,found,53.58359,17.86061,53.50_17.75
+15768,Cekcyn,found,53.57635,18.02758,53.50_18.00
+1578,Parłówko,found,53.84568,14.74918,53.75_14.75
+1586,Troszyn,found,53.84416,14.71729,53.75_14.75
+15875,Wierzchowo Człuchowskie,found,53.6179,17.4473,53.50_17.50
+15883,Moszczenica Pomorska,found,53.64233,17.48879,53.75_17.50
+15891,Bukowo Człuchowskie,found,53.57348,17.37224,53.50_17.25
+1610,Warnowo,found,53.92834,14.53524,54.00_14.50
+16139,Rogoźno Wielkopolskie,found,52.75524,16.97215,52.75_17.00
+16147,Tarnowo Rogozińskie,found,52.80393,16.97529,52.75_17.00
+16154,Sokołowo Budzyńskie,found,52.83848,16.96925,52.75_17.00
+16162,Budzyń,found,52.8936,16.9662,53.00_17.00
+16170,Ostrówki koło Chodzieży,found,52.93322,16.92675,53.00_17.00
+16188,Chodzież,found,52.99392,16.90957,53.00_17.00
+16196,Milcz,found,53.04177,16.85816,53.00_16.75
+1628,Ładzin,found,53.91111,14.56248,54.00_14.50
+1636,Mokrzyca Wielka,found,53.87444,14.58043,53.75_14.50
+16402,Jastrowie,found,53.40826,16.7982,53.50_16.75
+16428,Ptusza,found,53.36467,16.78387,53.25_16.75
+16436,Płytnica,found,53.295,16.75031,53.25_16.75
+1644,Wolin,found,53.84871,14.60955,53.75_14.50
+16444,Stara Łubianka,found,53.23193,16.70537,53.25_16.75
+16501,Maksymilianowo,found,53.21456,18.02946,53.25_18.00
+1651,Kamień Pomorski,found,53.96624,14.77416,54.00_14.75
+16527,Stronno,found,53.28572,18.05922,53.25_18.00
+16535,Wudzyn,found,53.32291,18.07582,53.25_18.00
+16543,Serock,found,53.36105,18.08973,53.25_18.00
+16550,Lubania-Lipiny,found,53.3885,18.097,53.50_18.00
+16568,Świekatowo,found,53.41666,18.10488,53.50_18.00
+16576,Lipienica,found,53.44637,18.11252,53.50_18.00
+16584,Błądzim,found,53.47628,18.1152,53.50_18.00
+16592,Wierzchucin,found,53.54815,18.11283,53.50_18.00
+16618,Wierzchucin Stary,found,53.55713,18.09094,53.50_18.00
+16626,Zielonka Pomorska,found,53.57752,18.10928,53.50_18.00
+16634,Małe Gacno,found,53.60992,18.1095,53.50_18.00
+16642,Zarośle,found,53.66439,18.11744,53.75_18.00
+16659,Rosochatka,found,53.7054,18.11462,53.75_18.00
+16667,Lipowa Tucholska,found,53.75393,18.10887,53.75_18.00
+16691,Kotomierz,found,53.28439,18.12088,53.25_18.00
+16717,Bydgoszcz Wschód,found,53.1279,18.08273,53.25_18.00
+16725,Bydgoszcz Bielawy,found,53.13188,18.05293,53.25_18.00
+16741,Bydgoszcz Brdyujście,found,53.13354,18.11126,53.25_18.00
+16758,Bydgoszcz Politechnika,found,53.14086,18.13763,53.25_18.25
+1677,Jarszewo,found,53.92982,14.79978,54.00_14.75
+16782,Bydgoszcz Łęgnowo,found,53.10715,18.11264,53.00_18.00
+1685,Górki Pomorskie,found,53.89844,14.82441,54.00_14.75
+16907,Terespol Pomorski,found,53.40951,18.35138,53.50_18.25
+17079,Parlin,found,53.3706,18.2691,53.25_18.25
+17087,Pruszcz Pomorski,found,53.33412,18.19854,53.25_18.25
+1719,Rokita,found,53.76655,14.85486,53.75_14.75
+17202,Laskowice Pomorskie,found,53.49105,18.45591,53.50_18.50
+17210,Warlubie,found,53.58908,18.62316,53.50_18.50
+17228,Twarda Góra,found,53.68248,18.67152,53.75_18.75
+17269,Czersk Świecki,found,53.55143,18.46758,53.50_18.50
+1727,Stawno,found,53.86679,14.82777,53.75_14.75
+17285,Dąbrowy,found,53.51737,18.48951,53.50_18.50
+17293,Kwiatki,found,53.57836,18.42155,53.50_18.50
+17319,Osie,found,53.5937,18.34716,53.50_18.25
+17327,Tleń,found,53.61439,18.26635,53.50_18.25
+17335,Łążek,found,53.6408,18.21529,53.75_18.25
+17343,Śliwiczki,found,53.68718,18.19301,53.75_18.25
+17350,Śliwice,found,53.71295,18.18222,53.75_18.25
+17368,Laski Tucholskie,found,53.66627,18.20805,53.75_18.25
+17434,Jeżewo,found,53.50731,18.48875,53.50_18.50
+17442,Dubielno,found,53.50876,18.55659,53.50_18.50
+17459,Grupa,found,53.50396,18.6295,53.50_18.75
+17467,Dolna Grupa,found,53.49874,18.67722,53.50_18.75
+17509,Kościerzyna,found,54.12045,17.995,54.00_18.00
+17582,Łubiana,found,54.11482,17.86661,54.00_17.75
+17590,Garczyn,found,54.12374,17.91089,54.00_18.00
+17608,Lipusz,found,54.09675,17.78039,54.00_17.75
+17616,Lipuska Huta,found,54.07025,17.76727,54.00_17.75
+17624,Kalisz Kaszubski,found,54.04511,17.78615,54.00_17.75
+17632,Dziemiany Kaszubskie,found,54.00996,17.77394,54.00_17.75
+17640,Raduń,found,53.96961,17.77853,54.00_17.75
+17731,Skorzewo,found,54.16577,17.98096,54.25_18.00
+17749,Gołubie Kaszubskie,found,54.21252,18.0368,54.25_18.00
+17756,Krzeszna,found,54.23375,18.08295,54.25_18.00
+17764,Wieżyca,found,54.23485,18.12546,54.25_18.25
+17772,Sławki,found,54.25673,18.17556,54.25_18.25
+17780,Somonino,found,54.26944,18.19272,54.25_18.25
+177923,Siedlce Wschodnie,found,52.14431,22.29786,52.25_22.25
+177959,Łódź Arturówek,found,51.81545,19.45663,51.75_19.50
+177961,Łódź Stoki,found,51.77656,19.51056,51.75_19.50
+177962,Łódź Marysin,found,51.80017,19.48616,51.75_19.50
+177968,Łódź Olechów Wiadukt,found,51.72369,19.54369,51.75_19.50
+177969,Łódź Olechów Wschód,found,51.72979,19.59477,51.75_19.50
+17798,Kiełpino Kartuskie,found,54.28707,18.22999,54.25_18.25
+177980,Łódź Andrzejów Szosa,found,51.74156,19.61291,51.75_19.50
+177993,Radzice,found,51.46661,20.39738,51.50_20.50
+178019,Witowo,found,52.6392,23.48447,52.75_23.50
+178068,Barwałd Średni,found,49.86934,19.60276,49.75_19.50
+178077,Podolany,found,49.89821,19.75342,50.00_19.75
+178079,Dębica Wschodnia,found,50.06245,21.44886,50.00_21.50
+178108,Leźno,found,54.34782,18.45932,54.25_18.50
+178111,Brzezie,found,52.69651,18.9644,52.75_19.00
+178137,Olsztyn Likusy,found,53.78952,20.44495,53.75_20.50
+178222,Brzeszcze,found,49.99583,19.15472,50.00_19.25
+178226,Słone,found,51.92874,15.3898,52.00_15.50
+178278,Rajcza Centrum,found,49.50689,19.10061,49.50_19.00
+178279,Cięcina Dolna,found,49.62153,19.15199,49.50_19.25
+178290,Bielawa Centralna,found,50.69278,16.62078,50.75_16.50
+178345,Szklarska Poręba Huta,found,50.82666,15.49706,50.75_15.50
+178392,Hurko,found,49.78571,22.85841,49.75_22.75
+178406,Kraków Nowa Huta,found,50.09036,20.12825,50.00_20.25
+178452,Opole Zachodnie,found,50.66085,17.89852,50.75_18.00
+178473,Kłokowa,found,49.95311,20.95714,50.00_21.00
+178476,Żurawica Rozrządowa,found,49.83264,22.83744,49.75_22.75
+17848,Borkowo,found,54.33347,18.33344,54.25_18.25
+17855,Żukowo Wschodnie,found,54.35068,18.37705,54.25_18.50
+178587,Czyżowice,found,49.97406,18.42544,50.00_18.50
+178588,Poręba,found,50.48396,19.33205,50.50_19.25
+178592,Czerwionka Dębieńsko,found,50.15669,18.6643,50.25_18.75
+17863,Pępowo Kartuskie,found,54.36646,18.40115,54.25_18.50
+178633,Chotomów,found,52.4157,20.88469,52.50_21.00
+178637,Dobroń,found,51.62936,19.24084,51.75_19.25
+178639,Kolumna,found,51.61489,19.19594,51.50_19.25
+178662,Wrocław Brochów,found,51.06428,17.08462,51.00_17.00
+178685,Spała,found,51.55206,20.13525,51.50_20.25
+17871,Rębiechowo,found,54.38706,18.41902,54.50_18.50
+178829,Gdynia Cisowa,found,54.54981,18.44719,54.50_18.50
+178885,Jezierzany,found,51.23568,16.09759,51.25_16.00
+178887,Dąbrowa Oleśnicka,found,51.23008,17.36892,51.25_17.25
+178892,Koźlice,found,51.45113,16.233,51.50_16.25
+178896,Ludwikowice Kłodzkie,found,50.61947,16.4813,50.50_16.50
+179080,Łuków Zapowiednik,found,51.93197,22.41459,52.00_22.50
+179081,Nowe Dębe Wielkie,found,52.19337,21.4402,52.25_21.50
+179200,Mockava,not_found,,,
+179210,Forst (Lausitz),not_found,,,
+179212,Frankfurt (Oder),not_found,,,
+179213,Guben,not_found,,,
+179214,Küstrien-Kietz,not_found,,,
+179216,Görlitz,not_found,,,
+179217,Tantow,not_found,,,
+179218,Grambow,not_found,,,
+179221,Petrovice u Karviné,not_found,,,
+179223,Bohumín,not_found,,,
+179225,Český Těšín,not_found,,,
+179228,Lichkov,not_found,,,
+179234,Královec,not_found,,,
+179240,Basznia,found,50.1786,23.25006,50.25_23.25
+179282,Skalité,not_found,,,
+18002,Kartuzy,found,54.33489,18.20669,54.25_18.25
+18051,Żukowo Zachodnie,found,54.33249,18.34775,54.25_18.25
+18200,Nakło nad Notecią,found,53.14257,17.6072,53.25_17.50
+18234,Samostrzel,found,53.12778,17.43474,53.25_17.50
+18242,Anieliny,found,53.1291,17.48655,53.25_17.50
+18259,Jadwiżyn,found,53.12392,17.3718,53.00_17.25
+18374,Bydgoszcz Leśna,found,53.14432,18.03091,53.25_18.00
+18408,Bydgoszcz Główna,found,53.13529,17.9916,53.25_18.00
+18432,Rynkowo Wiadukt,found,53.15206,18.00539,53.25_18.00
+18499,Zielonczyn,found,53.151,17.80799,53.25_17.75
+18515,Bydgoszcz Zachód,found,53.13613,17.94872,53.25_18.00
+18523,Bydgoszcz Osowa Góra,found,53.14816,17.91215,53.25_18.00
+18531,Pawłówek,found,53.15224,17.85682,53.25_17.75
+18549,Ślesin,found,53.15609,17.70016,53.25_17.75
+18564,Trzciniec,found,53.0858,17.94804,53.00_18.00
+18572,Brzoza Bydgoska,found,53.02728,18.02057,53.00_18.00
+18580,Bydgoszcz Fordon,found,53.14634,18.15687,53.25_18.25
+1859,Nowogard,found,53.66612,15.12108,53.75_15.00
+18598,Ostromecko,found,53.14358,18.21419,53.25_18.25
+18614,Dąbrowa Chełmińska,found,53.17525,18.28197,53.25_18.25
+18622,Gzin,found,53.19201,18.33158,53.25_18.25
+1867,Wyszomierz,found,53.62585,15.06349,53.75_15.00
+18705,Inowrocław,found,52.80519,18.24394,52.75_18.25
+1875,Osina,found,53.60885,15.0124,53.50_15.00
+18770,Więcławice,found,52.84104,18.30428,52.75_18.25
+18788,Wierzchosławice,found,52.86835,18.35824,52.75_18.25
+18796,Gniewkowo,found,52.88807,18.40395,53.00_18.50
+18812,Suchatówka,found,52.91037,18.48003,53.00_18.50
+1883,Mosty,found,53.57442,14.94064,53.50_15.00
+18838,Inowrocław Rąbinek,found,52.76939,18.24316,52.75_18.25
+190012,Geniusze,found,53.38225,23.43531,53.50_23.50
+190033,Skalité-Serafínov,not_found,,,
+190034,Skalité-Kudlov,not_found,,,
+190035,Skalité pod Poľanou,not_found,,,
+190042,Рава-Руська,not_found,,,
+19034,Jaksice,found,52.85587,18.19947,52.75_18.25
+19042,Złotniki Kujawskie,found,52.90364,18.14733,53.00_18.25
+19059,Nowa Wieś Wielka,found,52.96851,18.09654,53.00_18.00
+19075,Chmielniki Bydgoskie,found,53.00162,18.05014,53.00_18.00
+19091,Janikowo,found,52.74887,18.11605,52.75_18.00
+19125,Kołodziejewo,found,52.71352,18.03603,52.75_18.00
+19174,Babiak,found,52.35354,18.67018,52.25_18.75
+19190,Piotrków Kujawski,found,52.53777,18.51947,52.50_18.50
+19406,Zduńska Wola Karsznice,found,51.58902,18.99473,51.50_19.00
+19414,Zduńska Wola Południowa,found,51.58034,19.00525,51.50_19.00
+19430,Zduńska Wola,found,51.61136,18.94721,51.50_19.00
+19471,Męcka Wola,found,51.60911,18.84666,51.50_18.75
+19489,Sieradz,found,51.59765,18.71364,51.50_18.75
+19505,Sieradz Męka,found,51.61517,18.77657,51.50_18.75
+19513,Sieradz Warta,found,51.60301,18.73037,51.50_18.75
+19547,Kozuby,found,51.49385,19.0229,51.50_19.00
+19554,Siedlce Łaskie,found,51.45695,19.01544,51.50_19.00
+19562,Chociw Łaski,found,51.40651,18.98254,51.50_19.00
+19570,Rusiec Łódzki,found,51.31696,18.96943,51.25_19.00
+1958,Płoty,found,53.80787,15.26153,53.75_15.25
+19588,Huta,found,51.27039,18.96337,51.25_19.00
+19612,Tarnobrzeg Wielowieś,found,50.6252,21.75851,50.75_21.75
+19703,Toruń Główny,found,53.00012,18.61465,53.00_18.50
+1974,Żabowo,found,53.71719,15.18992,53.75_15.25
+19752,Toruń Czerniewice,found,52.9747,18.67413,53.00_18.75
+19760,Brzoza Toruńska,found,52.96139,18.68531,53.00_18.75
+19778,Otłoczyn,found,52.91256,18.6926,53.00_18.75
+19786,Toruń Kluczyki,found,52.99001,18.57834,53.00_18.50
+19794,Toruń Miasto,found,53.01231,18.61972,53.00_18.50
+19810,Cierpice,found,52.98892,18.4686,53.00_18.50
+19828,Przyłubie,found,53.04974,18.32427,53.00_18.25
+19844,Solec Kujawski,found,53.07845,18.22464,53.00_18.25
+19901,Toruń Wschodni,found,53.02676,18.63391,53.00_18.75
+19935,Lubicz,found,53.02797,18.74527,53.00_18.75
+19943,Grębocin,found,53.04582,18.69004,53.00_18.75
+19950,Dobrzejewice,found,52.9991,18.8221,53.00_18.75
+19968,Obrowo,found,52.96824,18.88294,53.00_19.00
+19976,Czernikowo,found,52.93947,18.95104,53.00_19.00
+19984,Ograszka,found,52.90581,19.02612,53.00_19.00
+20016,Konotopie,found,52.86998,19.10275,52.75_19.00
+20024,Lipno,found,52.85415,19.17904,52.75_19.25
+20032,Karnkowo,found,52.86705,19.26467,52.75_19.25
+20040,Skępe,found,52.87211,19.3418,52.75_19.25
+20057,Czermno,found,52.8637,19.42479,52.75_19.50
+20065,Papowo Toruńskie,found,53.06839,18.69374,53.00_18.75
+201092,Warszawa Praga,found,52.27751,21.02235,52.25_21.00
+20164,Chełmża,found,53.18519,18.59791,53.25_18.50
+20255,Wrocławki,found,53.24145,18.61054,53.25_18.50
+20263,Kornatowo,found,53.29644,18.64715,53.25_18.75
+20271,Firlus,found,53.26961,18.62955,53.25_18.75
+20370,Ostaszewo Toruńskie,found,53.11036,18.62727,53.00_18.75
+20388,Grzywna,found,53.15516,18.61701,53.25_18.50
+20396,Łysomice,found,53.08463,18.61991,53.00_18.50
+20412,Unisław Pomorski,found,53.20617,18.38266,53.25_18.50
+20420,Grzybno,found,53.20348,18.44669,53.25_18.50
+20446,Nawra,found,53.2032,18.48484,53.25_18.50
+20453,Głuchowo,found,53.20207,18.54371,53.25_18.50
+20503,Grudziądz,found,53.48198,18.76155,53.50_18.75
+20537,Grudziądz Owczarki,found,53.5032,18.84783,53.50_18.75
+20545,Rogóźno Pomorskie,found,53.54352,18.91099,53.50_19.00
+20552,Gardeja,found,53.59136,18.93339,53.50_19.00
+20560,Nicwałd,found,53.45978,18.87995,53.50_19.00
+20578,Mełno,found,53.43691,18.9474,53.50_19.00
+20628,Grudziądz Mniszek,found,53.43341,18.72544,53.50_18.75
+20636,Grudziądz Przedmieście,found,53.47419,18.74885,53.50_18.75
+20644,Wałdowo Szlacheckie,found,53.38792,18.72276,53.50_18.75
+20651,Gorzuchowo Chełmińskie,found,53.35074,18.69344,53.25_18.75
+20669,Dragacz,found,53.49153,18.71008,53.50_18.75
+20719,Kowalewo Pomorskie,found,53.16361,18.8686,53.25_18.75
+20727,Zieleń,found,53.21675,18.93124,53.25_19.00
+20743,Wąbrzeźno,found,53.26524,18.98212,53.25_19.00
+20768,Rychnowo Wielkie,found,53.14251,18.81446,53.25_18.75
+20776,Kamionki Jezioro,found,53.12977,18.77973,53.25_18.75
+20784,Turzno,found,53.10014,18.73562,53.00_18.75
+208,Szczecin Gumieńce,found,53.398,14.49762,53.50_14.50
+20909,Jabłonowo Pomorskie,found,53.39345,19.16292,53.50_19.25
+20933,Książki,found,53.3307,19.06835,53.25_19.00
+20941,Bursztynowo,found,53.40139,19.07,53.50_19.00
+20958,Linowo,found,53.41118,19.03313,53.50_19.00
+20966,Boguszewo,found,53.42204,19.00073,53.50_19.00
+209839,Знам’янка-Пасажирська,not_found,,,
+209910,Кам'янське-Пасажирське,not_found,,,
+21055,Konojady,found,53.3494,19.22766,53.25_19.25
+21063,Ostrowite koło Jabłonowa,found,53.43312,19.26726,53.50_19.25
+21071,Biskupiec Pomorski,found,53.48949,19.38931,53.50_19.50
+21097,Lipinki,found,53.46395,19.31723,53.50_19.25
+21204,Brodnica,found,53.26367,19.40592,53.25_19.50
+21352,Najmowo,found,53.30676,19.32179,53.25_19.25
+21428,Rypin,found,53.06859,19.42762,53.00_19.50
+2147,Trzebiatów,found,54.06032,15.27754,54.00_15.25
+21501,Aleksandrów Kujawski,found,52.87586,18.69639,53.00_18.75
+21535,Nieszawa Waganiec,found,52.80303,18.87022,52.75_18.75
+2154,Gąbin,found,54.01071,15.28686,54.00_15.25
+21543,Turzno Kujawskie,found,52.83339,18.78123,52.75_18.75
+21550,Ciechocinek,found,52.88113,18.7876,53.00_18.75
+21568,Odolion,found,52.86984,18.74669,52.75_18.75
+21600,Włocławek,found,52.65303,19.0589,52.75_19.00
+216137,Borucice,found,50.98193,17.55677,51.00_17.50
+2162,Górzyca Reska,found,53.96946,15.23352,54.00_15.25
+21642,Włocławek Zazamcze,found,52.66861,19.03718,52.75_19.00
+21659,Lubanie,found,52.74299,18.92414,52.75_19.00
+21683,Czerniewice,found,52.50893,19.08936,52.50_19.00
+216857,Kazlų Rūda,not_found,,,
+216859,Marijampolė,not_found,,,
+2170,Gryfice,found,53.91441,15.19146,54.00_15.25
+21717,Warząchewka,found,52.58474,19.08075,52.50_19.00
+21733,Gołaszewo Kujawskie,found,52.54682,19.09112,52.50_19.00
+21741,Wiktorowo,found,52.46425,19.10632,52.50_19.00
+21758,Kaliska Kujawskie,found,52.41271,19.12332,52.50_19.00
+21766,Rutkowice,found,52.36147,19.15908,52.25_19.25
+21808,Iława Główna,found,53.58108,19.57312,53.50_19.50
+21816,Iława Miasto,found,53.59558,19.54881,53.50_19.50
+21824,Rudzienice Suskie,found,53.63861,19.66961,53.75_19.75
+21832,Pikus,found,53.65593,19.73694,53.75_19.75
+21840,Samborowo,found,53.67184,19.82074,53.75_19.75
+21857,Smolniki,found,53.54054,19.60413,53.50_19.50
+21865,Rakowice,found,53.47814,19.64153,53.50_19.75
+21873,Zajączkowo Lubawskie,found,53.44439,19.71276,53.50_19.75
+2188,Baszewice,found,53.86271,15.19236,53.75_15.25
+21881,Montowo,found,53.41586,19.78047,53.50_19.75
+21899,Hartowiec,found,53.39615,19.84516,53.50_19.75
+21923,Jeglia,found,53.39105,19.87619,53.50_20.00
+21931,Jamielnik,found,53.52907,19.50167,53.50_19.50
+22004,Ostróda,found,53.69946,19.94971,53.75_20.00
+2204,Stargard,found,53.33929,15.03117,53.25_15.00
+220591,Łódź Olechów Zachód,found,51.72491,19.55902,51.75_19.50
+22079,Stare Jabłonki,found,53.6914,20.09391,53.75_20.00
+22087,Lubajny,found,53.70003,20.02684,53.75_20.00
+22095,Biesal,found,53.72009,20.19267,53.75_20.25
+221068,Kaišiadorys,not_found,,,
+2212,Ulikowo,found,53.34837,15.11692,53.25_15.00
+2220,Gogolewo,found,53.37198,15.17592,53.25_15.25
+22202,Nidzica,found,53.35851,20.41412,53.25_20.50
+22236,Kozłowo,found,53.30878,20.31117,53.25_20.25
+22244,Zakrzów-Sarnowo,found,53.28273,20.28415,53.25_20.25
+22400,Iłowo,found,53.16583,20.29331,53.25_20.25
+22434,Narzym,found,53.18991,20.2537,53.25_20.25
+22442,Działdowo,found,53.23886,20.16732,53.25_20.25
+22459,Burkat,found,53.27506,20.13537,53.25_20.25
+22467,Turza Wielka,found,53.30724,20.08398,53.25_20.00
+22475,Gralewo,found,53.32013,20.03509,53.25_20.00
+22483,Żabiny,found,53.34213,19.98321,53.25_20.00
+22491,Tuczki,found,53.35184,19.95512,53.25_20.00
+22517,Rybno Pomorskie,found,53.38098,19.91317,53.50_20.00
+2253,Reptowo,found,53.37225,14.86501,53.25_14.75
+2279,Miedwiecko,found,53.36468,14.9247,53.25_15.00
+22905,Prabuty,found,53.75731,19.21081,53.75_19.25
+22939,Susz,found,53.71114,19.32919,53.75_19.25
+22954,Redaki,found,53.67108,19.40816,53.75_19.50
+22962,Ząbrowo,found,53.6373,19.46084,53.75_19.50
+23044,Mikołajki Pomorskie,found,53.84979,19.15829,53.75_19.25
+23051,Gdakowo,found,53.81647,19.17013,53.75_19.25
+23101,Kwidzyn,found,53.73068,18.93339,53.75_19.00
+2311,Grzędzice,found,53.35826,14.97251,53.25_15.00
+23143,Sadlinki,found,53.66691,18.87995,53.75_19.00
+23168,Dziwno,found,53.61887,18.90142,53.50_19.00
+23192,Brachlewo,found,53.8023,18.96129,53.75_19.00
+23218,Ryjewo,found,53.84223,18.95661,53.75_19.00
+23226,Sztumska Wieś,found,53.89514,19.0017,54.00_19.00
+2329,Kolin,found,53.245,15.12388,53.25_15.00
+23309,Ostrołęka,found,53.05616,21.61711,53.00_21.50
+233169,Słubice,found,52.33607,14.59535,52.25_14.50
+233222,Siedlce Zachodnie,found,52.17352,22.23551,52.25_22.25
+23333,Grabowo,found,53.07262,21.53389,53.00_21.50
+23341,Nowa Wieś Kościelna,found,53.08476,21.41258,53.00_21.50
+23358,Zabiele Wielkie,found,53.08505,21.34021,53.00_21.25
+23366,Jastrząbka,found,53.13198,21.24947,53.25_21.25
+23374,Parciaki,found,53.17501,21.14095,53.25_21.25
+23382,Olszewka,found,53.21718,21.0545,53.25_21.00
+23390,Raszujka,found,53.24586,21.00421,53.25_21.00
+23416,Chorzele,found,53.28189,20.93955,53.25_21.00
+23432,Wielbark,found,53.40065,20.953,53.50_21.00
+23440,Kurpie,found,53.05583,21.75495,53.00_21.75
+2345,Witkowo,ambiguous,,,
+23465,Śniadowo,found,53.04385,21.99093,53.00_22.00
+23531,Kulesze Kościelne,found,53.01976,22.52013,53.00_22.50
+23549,Sokoły,found,53.00002,22.71865,53.00_22.75
+235669,Lewin Brzeski,found,50.75815,17.61532,50.75_17.50
+235879,Kraków Lotnisko,found,50.07094,19.80128,50.00_19.75
+2360,Morzyca,found,53.21862,15.15528,53.25_15.25
+236232,Zabierzów Rząska,found,50.10561,19.82361,50.00_19.75
+236483,Löcknitz,not_found,,,
+23655,Gierwaty,found,52.99261,21.60396,53.00_21.50
+23663,Goworowo,found,52.92104,21.58193,53.00_21.50
+23671,Pasieki,found,52.85397,21.56052,52.75_21.50
+23689,Prabuty Góry,found,52.80638,21.56992,52.75_21.50
+23697,Przetycz,found,52.76906,21.55113,52.75_21.50
+23713,Dalekie,found,52.68247,21.49435,52.75_21.50
+23721,Leszczydół,found,52.64633,21.46949,52.75_21.50
+23739,Zygmuntowo Mazowieckie,found,52.72754,21.52571,52.75_21.50
+23804,Łomża,found,53.17177,22.06426,53.25_22.00
+2386,Dolice,found,53.19895,15.20964,53.25_15.25
+239138,Kraków Podgórze,found,50.04116,19.95922,50.00_20.00
+239140,Kraków Grzegórzki,found,50.05708,19.94803,50.00_20.00
+24000,Białystok,found,53.13362,23.13544,53.25_23.25
+24042,Białystok Starosielce,found,53.12119,23.08678,53.00_23.00
+24059,Białystok Bacieczki,found,53.15052,23.07199,53.25_23.00
+24067,Fasty,found,53.17672,23.02504,53.25_23.00
+240720,Warszawa Żwirki i Wigury,found,52.19342,20.98031,52.25_21.00
+24075,Dobrzyniewo Duże,found,53.19439,23.00283,53.25_23.00
+24083,Borsukówka,found,53.22733,22.93095,53.25_23.00
+24091,Knyszyn,found,53.28463,22.89608,53.25_23.00
+24117,Zastocze,found,53.31239,22.85744,53.25_22.75
+24125,Czechowizna,found,53.35118,22.83685,53.25_22.75
+24133,Mońki,found,53.40225,22.79682,53.50_22.75
+24141,Goniądz,found,53.45939,22.72632,53.50_22.75
+241558,Cygany,found,50.51277,21.69701,50.50_21.75
+241559,Tarnowska Wola,found,50.4516,21.73574,50.50_21.75
+241560,Rogoźnica koło Rzeszowa,found,50.11685,21.96887,50.00_22.00
+241561,Rzeszów Miłocin,found,50.07562,21.98721,50.00_22.00
+24158,Osowiec,found,53.47289,22.65683,53.50_22.75
+24166,Podlasek,found,53.55806,22.53472,53.50_22.50
+241701,Port Lotniczy Szczecin Goleniów,found,53.59373,14.89695,53.50_15.00
+241793,Harrachov,not_found,,,
+24182,Ruda,found,53.58932,22.52069,53.50_22.50
+24190,Wasilków,found,53.19832,23.17704,53.25_23.25
+241960,Wieliczka Rynek-Kopalnia,found,49.98565,20.05665,50.00_20.00
+241966,Wrocław Stadion,found,51.13703,16.94063,51.25_17.00
+241994,Warszawa Lotnisko Chopina,found,52.16963,20.97533,52.25_21.00
+24216,Czarny Blok,found,53.24843,23.20914,53.25_23.25
+242218,Kotowo,found,52.22832,16.48337,52.25_16.50
+242219,Zielone Wzgórza,found,52.56523,17.00853,52.50_17.00
+242220,Czerwonak Osiedle,found,52.48001,16.9781,52.50_17.00
+24224,Wólka Ratowiecka,found,53.27989,23.24394,53.25_23.25
+24232,Czarna Białostocka,found,53.3057,23.27976,53.25_23.25
+24240,Machnacz,found,53.33172,23.31812,53.25_23.25
+24257,Rozedranka,found,53.35907,23.36547,53.25_23.25
+2428,Tarnowo Pomorskie,found,53.30635,15.36605,53.25_15.25
+242822,Wieliczka Bogucice,found,49.99847,20.0367,50.00_20.00
+242837,Tychy Grota Roweckiego,found,50.11415,18.98604,50.00_19.00
+242838,Tychy Aleja Bielska,found,50.11734,18.98238,50.00_19.00
+242839,Tychy Lodowisko,found,50.10774,19.00088,50.00_19.00
+242843,Glinnik Wieś,found,51.88254,19.48164,52.00_19.50
+242844,Domaniewice Centrum,found,52.01191,19.7919,52.00_19.75
+242927,Pierwoszów Miłocin,found,51.25522,17.09891,51.25_17.00
+242953,Zagrody Kościół,found,51.07853,23.19041,51.00_23.25
+242954,Lublin Ponikwoda,found,51.26608,22.60597,51.25_22.50
+242955,Lublin Zadębie,found,51.25793,22.61004,51.25_22.50
+242974,Niemce,found,51.36265,22.64653,51.25_22.75
+242975,Lubartów Lipowa,found,51.46422,22.59951,51.50_22.50
+242976,Lubartów Słowackiego,found,51.47325,22.6052,51.50_22.50
+242977,Parczew Kolejowa,found,51.63449,22.88097,51.75_23.00
+243081,Lublin Airport,found,51.23496,22.71542,51.25_22.75
+243509,Wien Hauptbahnhof,not_found,,,
+2436,Barzkowice,found,53.32702,15.26401,53.25_15.25
+24364,Lewickie,found,53.02788,23.12482,53.00_23.00
+24372,Białystok Stadion,found,53.0978,23.12954,53.00_23.25
+24380,Hołówki Duże,found,52.97144,23.0953,53.00_23.00
+24398,Zimnochy,found,52.95482,23.08537,53.00_23.00
+24414,Strabla,found,52.90172,23.11329,53.00_23.00
+24422,Rajsk,found,52.84352,23.14121,52.75_23.25
+24430,Bielsk Podlaski,found,52.76138,23.18815,52.75_23.25
+2444,Sulino,found,53.31802,15.31499,53.25_15.25
+24455,Lewki,found,52.73021,23.21155,52.75_23.25
+2451,Ognica,found,53.31605,15.45377,53.25_15.50
+24513,Gregorowce,found,52.66249,23.24161,52.75_23.25
+24521,Podbiele,found,52.69179,23.21047,52.75_23.25
+24539,Łapy,found,52.98992,22.88351,53.00_23.00
+24547,Uhowo,found,53.00499,22.90993,53.00_23.00
+24554,Bojary,found,53.02771,22.94964,53.00_23.00
+24562,Baciuty,found,53.0464,22.98241,53.00_23.00
+24570,Trypucie,found,53.07071,23.02486,53.00_23.00
+24596,Niewodnica,found,53.0827,23.04576,53.00_23.00
+24612,Klepacze,found,53.10228,23.07984,53.00_23.00
+24638,Szepietowo,found,52.87026,22.54147,52.75_22.50
+24646,Łapy Osse,found,52.9735,22.83846,53.00_22.75
+24653,Zdrody Nowe,found,52.95404,22.78219,53.00_22.75
+24661,Racibory,found,52.92958,22.71161,53.00_22.75
+24687,Jabłoń Kościelna,found,52.90799,22.64949,53.00_22.75
+2469,Sokoliniec,found,53.29399,15.50552,53.25_15.50
+246940,Strasburg (Uckermark),not_found,,,
+24695,Szymbory,found,52.89403,22.60944,53.00_22.50
+24711,Dąbrowa-Łazy,found,52.84013,22.45582,52.75_22.50
+24729,Kity,found,52.82825,22.42216,52.75_22.50
+24737,Czyżew,found,52.80022,22.34348,52.75_22.25
+24745,Szulborze Wielkie,found,52.7606,22.22746,52.75_22.25
+247482,Berlin Hauptbahnhof,not_found,,,
+247495,Cottbus-Sandow,not_found,,,
+2477,Recz Pomorski,found,53.27094,15.56306,53.25_15.50
+247858,Jablonec nad Nisou centrum,not_found,,,
+247860,Smržovka-Luční,not_found,,,
+24802,Sokółka,found,53.40312,23.50642,53.50_23.50
+248058,Berlin Gesundbrunnen,not_found,,,
+24836,Kundzin,found,53.43923,23.59055,53.50_23.50
+24844,Czuprynowo,found,53.47223,23.63163,53.50_23.75
+2485,Pęzino,found,53.33554,15.19538,53.25_15.25
+24851,Gliniszcze,found,53.46581,23.50109,53.50_23.50
+24869,Racewo,found,53.49803,23.48451,53.50_23.50
+24877,Sidra,found,53.54452,23.44802,53.50_23.50
+24885,Różanystok,found,53.62327,23.3922,53.50_23.50
+24893,Dąbrowa Białostocka,found,53.64712,23.36554,53.75_23.25
+24919,Kamienna Nowa,found,53.6917,23.26257,53.75_23.25
+24927,Ostrowie Biebrzańskie,found,53.71952,23.244,53.75_23.25
+24935,Jastrzębna,found,53.74583,23.19825,53.75_23.25
+24943,Balinka,found,53.76793,23.1612,53.75_23.25
+249946,Desná-Pustinská,not_found,,,
+249949,Desná-Riedlova vila,not_found,,,
+25007,Kuźnica Białostocka,found,53.51194,23.64237,53.50_23.75
+251555,Łódź Pabianicka,found,51.72622,19.4453,51.75_19.50
+251556,Łódź Radogoszcz Zachód,found,51.82197,19.41575,51.75_19.50
+251557,Ozorków Nowe Miasto,found,51.9589,19.2696,52.00_19.25
+251558,Zgierz Jaracza,found,51.86395,19.42213,51.75_19.50
+251561,Łódź Dąbrowa,found,51.73589,19.51061,51.75_19.50
+251562,Ramiszów,found,51.1932,17.09834,51.25_17.00
+251565,Warszawa Zacisze - Wilno,found,52.27794,21.08021,52.25_21.00
+251575,Małaszewicze,found,52.02734,23.53167,52.00_23.50
+251584,Kołobrzeg Stadion,found,54.17503,15.55917,54.25_15.50
+251603,Warszawa Ursus Niedźwiadek,found,52.19146,20.87002,52.25_20.75
+251842,Pałecznica,found,51.49041,22.65912,51.50_22.75
+251843,Zabiele,found,51.54337,22.76325,51.50_22.75
+25205,Czeremcha,found,52.51875,23.35351,52.50_23.25
+25254,Dobrowoda,found,52.56179,23.39159,52.50_23.50
+25262,Policzna,found,52.58905,23.42335,52.50_23.50
+25296,Kleszczele,found,52.56432,23.31898,52.50_23.25
+25312,Suchowolce,found,52.61736,23.28365,52.50_23.25
+25320,Borowiki,found,52.48353,23.22285,52.50_23.25
+25346,Nowy Nurzec,found,52.47259,23.17688,52.50_23.25
+25353,Nurzec,found,52.46006,23.08298,52.50_23.00
+25361,Sycze,found,52.42922,22.99843,52.50_23.00
+25387,Siemiatycze,found,52.39076,22.94471,52.50_23.00
+25403,Hajnówka,found,52.73355,23.58307,52.75_23.50
+25437,Orzeszkowo,found,52.68232,23.53419,52.75_23.50
+254531,Lębork Mosty,found,54.55008,17.79288,54.50_17.75
+254532,Wrocław Grabiszyn,found,51.09663,16.97426,51.00_17.00
+254539,Izbica,found,50.89057,23.15545,51.00_23.25
+254692,Grąblewo,found,52.23527,16.39089,52.25_16.50
+254956,Kobylany,found,52.03766,23.56099,52.00_23.50
+257521,Gdańsk Rębiechowo,found,54.38743,18.44651,54.50_18.50
+257530,Gdańsk Port Lotniczy,found,54.38273,18.46654,54.50_18.50
+257531,Gdańsk Matarnia,found,54.37349,18.50638,54.25_18.50
+257532,Gdańsk Jasień,found,54.35371,18.5503,54.25_18.50
+257533,Gdańsk Brętowo,found,54.36513,18.57355,54.25_18.50
+257534,Gdańsk Niedźwiednik,found,54.37816,18.57208,54.50_18.50
+257535,Gdańsk Strzyża,found,54.39175,18.57883,54.50_18.50
+257540,Gdańsk Firoga,found,54.37828,18.48713,54.50_18.50
+257542,Gdańsk Kiełpinek,found,54.35536,18.52856,54.25_18.50
+257551,Żukowo,found,54.34438,18.36193,54.25_18.25
+25809,Rzepin,found,52.34992,14.81529,52.25_14.75
+258130,Wrocław Różanka,found,51.13799,17.00371,51.25_17.00
+258457,Zielona Góra Nowy Kisielin,found,51.91575,15.62647,52.00_15.75
+258458,Gdańsk Śródmieście,found,54.34688,18.64435,54.25_18.75
+258460,Kraków Sanktuarium,found,50.01392,19.93432,50.00_20.00
+258461,Kraków Zakliki,found,50.07979,19.8494,50.00_19.75
+258462,Kraków Młynówka,found,50.08179,19.85847,50.00_19.75
+258463,Kraków Olszanica,found,50.07649,19.82552,50.00_19.75
+258467,Zamość Starówka,found,50.71662,23.26245,50.75_23.25
+258468,Zamość Wschód,found,50.72265,23.27542,50.75_23.25
+258646,Warszawa Mokry Ług,found,52.27728,21.17046,52.25_21.25
+258708,Sucha Beskidzka Zamek,found,49.74338,19.60335,49.75_19.50
+258734,Łopuchowo Osiedle,found,52.61899,17.10978,52.50_17.00
+258735,Przebędowo,found,52.58364,17.0237,52.50_17.00
+25874,Drzeńsko,found,52.36982,14.77142,52.25_14.75
+25890,Jerzmanice Lubuskie,found,52.30665,14.8674,52.25_14.75
+258924,Bydgoszcz Błonie,found,53.11834,17.95163,53.00_18.00
+25908,Gądków Wielki,found,52.24615,14.96364,52.25_15.00
+259135,Cierpice Kąkol,found,52.9919,18.44654,53.00_18.50
+259152,Szymany Lotnisko,found,53.48912,20.94754,53.50_21.00
+259156,Chmielów Zagumnie,found,50.52334,21.68582,50.50_21.75
+25924,Kunowice,found,52.34179,14.63844,52.25_14.75
+259546,Mokre,found,50.70799,23.20536,50.75_23.25
+259553,Wólka Orłowska,found,50.92697,23.18344,51.00_23.25
+25973,Boczów,found,52.32675,14.94624,52.25_15.00
+25981,Torzym,found,52.31244,15.05951,52.25_15.00
+260653,Gorzów Wielkopolski Wschodni,found,52.73184,15.2492,52.75_15.25
+260659,Wrocław Popowice,found,51.12736,17.00142,51.25_17.00
+260710,Gdynia Stadion,found,54.49615,18.53322,54.50_18.50
+260711,Gdynia Karwiny,found,54.46988,18.50885,54.50_18.50
+260715,Ryki,found,51.60635,21.92255,51.50_22.00
+260901,Zaborów Błonia,found,49.92402,21.8197,50.00_21.75
+260902,Jasło Fabryczne,found,49.7494,21.53397,49.75_21.50
+260937,Kraków Bronowice,found,50.08299,19.89261,50.00_20.00
+26104,Zbąszynek,found,52.24261,15.81818,52.25_15.75
+261229,Subkowy Centrum,found,54.0025,18.76072,54.00_18.75
+261233,Warszawa Koło,found,52.24622,20.95901,52.25_21.00
+261251,Rzeszów Zachodni,found,50.05297,21.99413,50.00_22.00
+261252,Markuszowa,found,49.87404,21.70569,49.75_21.75
+261289,Jelenia Góra Przemysłowa,found,50.88766,15.70523,51.00_15.75
+261290,Jelenia Góra Zabobrze,found,50.9099,15.7431,51.00_15.75
+26146,Zbąszyń,found,52.25941,15.89476,52.25_16.00
+26153,Zbąszyń Przedmieście,found,52.25688,15.92686,52.25_16.00
+26161,Babimost,found,52.16957,15.81608,52.25_15.75
+26187,Chrośnica,found,52.28138,15.99173,52.25_16.00
+26195,Jastrzębsko,found,52.29515,16.06123,52.25_16.00
+26211,Nowy Tomyśl,found,52.30412,16.13304,52.25_16.25
+262191,Majdan Królewski Podlasek,found,50.36282,21.73666,50.25_21.75
+262192,Huta Komorowska,found,50.38944,21.71579,50.50_21.75
+262206,Radziszów Centrum,found,49.93694,19.80692,50.00_19.75
+26237,Sątopy,found,52.3033,16.20352,52.25_16.25
+26245,Porażyn,found,52.30228,16.28686,52.25_16.25
+262505,Nysa Wschodnia,found,50.46585,17.3586,50.50_17.25
+262506,Goszczowice,found,50.57306,17.62216,50.50_17.50
+262507,Bogdanowo,found,52.62734,16.81817,52.75_16.75
+262509,Złotkowo,found,52.50985,16.83063,52.50_16.75
+262510,Złotniki Grzybowe,found,52.4847,16.84374,52.50_16.75
+26252,Lutol Suchy,found,52.34399,15.75442,52.25_15.75
+26260,Panowice,found,52.36048,15.73495,52.25_15.75
+262771,Parzniew,found,52.15644,20.76312,52.25_20.75
+26278,Bukowiec Międzyrzecki,found,52.38526,15.70641,52.50_15.75
+262829,Zaklików Miasto,found,50.75478,22.09334,50.75_22.00
+262832,Skawina Jagielnia,found,49.98131,19.8416,50.00_19.75
+262833,Kraków Opatkowice,found,49.98837,19.89835,50.00_20.00
+262834,Wałbrzych Centrum,found,50.77337,16.26986,50.75_16.25
+262848,Lublin Zachodni,found,51.21893,22.50893,51.25_22.50
+26286,Stefanowo,found,52.23615,15.97206,52.25_16.00
+262870,Kraków Złocień,found,50.01816,20.05074,50.00_20.00
+26294,Chociszewo Rogoziniec,found,52.30709,15.76998,52.25_15.75
+26310,Dąbrówka Wielkopolska,found,52.27772,15.80014,52.25_15.75
+26336,Belęcin Wielkopolski,found,52.20383,16.00814,52.25_16.00
+263396,Grabniak,found,51.71244,21.70527,51.75_21.75
+263407,Pisz Wschodni,found,53.62739,21.83006,53.75_21.75
+26344,Tuchorza,found,52.16784,16.04746,52.25_16.00
+263440,Olsztyn Śródmieście,found,53.78274,20.48257,53.75_20.50
+263441,Olsztyn Dajtki,found,53.76584,20.43838,53.75_20.50
+263452,Warszawa Targówek,found,52.26425,21.05174,52.25_21.00
+263500,Iwiny,found,51.05467,17.06881,51.00_17.00
+263501,Mokronos Górny,found,51.07888,16.90874,51.00_17.00
+263502,Laski,found,51.60795,22.84121,51.50_22.75
+263503,Berejów,found,51.51422,22.72152,51.50_22.75
+263506,Wrocław Popiele,found,51.12245,17.11427,51.00_17.00
+263507,Wrocław Strachocin,found,51.10981,17.14567,51.00_17.25
+263508,Wrocław Wojnów Wschodni,found,51.09804,17.16821,51.00_17.25
+263509,Nadolice Małe,found,51.08179,17.21947,51.00_17.25
+263510,Chrząstawa Mała,found,51.07349,17.27614,51.00_17.25
+263625,Szydłów Centrum,found,50.60525,17.7183,50.50_17.75
+263905,Słupsk Północny,found,54.4835,17.0144,54.50_17.00
+264159,Ustka Uroczysko,found,54.57982,16.84559,54.50_16.75
+264491,Goleniów Park Przemysłowy,found,53.52968,14.81018,53.50_14.75
+264492,Szczecin Trzebusz,found,53.41175,14.71302,53.50_14.75
+264493,Szczecin Dunikowo,found,53.3859,14.73839,53.50_14.75
+264494,Szczecin Żydowce,found,53.35248,14.57391,53.25_14.50
+264495,Szczecin Łasztownia,found,53.41823,14.55977,53.50_14.50
+264520,Warszawa Powązki,found,52.25608,20.97238,52.25_21.00
+264544,Białystok Nowe Miasto,found,53.10644,23.11371,53.00_23.00
+264545,Hryniewicze,found,53.07272,23.12808,53.00_23.25
+264546,Orzechowicze,found,52.81081,23.15882,52.75_23.25
+264547,Mikłasze,found,52.7269,23.31588,52.75_23.25
+264634,Lubin Stadion,found,51.40863,16.19926,51.50_16.25
+264717,Burkatów,found,50.79349,16.47338,50.75_16.50
+264718,Jedlina-Zdrój Centrum,found,50.72115,16.34464,50.75_16.25
+264894,Szaniawy,found,51.94693,22.54489,52.00_22.50
+264895,Kotuń,found,52.17627,22.06783,52.25_22.00
+264896,Sokule,found,51.99794,22.95719,52.00_23.00
+264901,Wrocław Szczepin,found,51.12295,17.01424,51.00_17.00
+264913,Sieniawa Żarska,found,51.63656,15.06138,51.75_15.00
+264914,Rzozów Centrum,found,49.95796,19.80328,50.00_19.75
+264915,Wola Radziszowska Lipki,found,49.91067,19.79467,50.00_19.75
+264927,Poraj,found,50.67694,19.21918,50.75_19.25
+264952,Wadowice Osiedle Podhalanin,found,49.88781,19.48222,50.00_19.50
+264954,Łódź Retkinia,found,51.74035,19.40658,51.75_19.50
+264955,Łódź Warszawska,found,51.808,19.47123,51.75_19.50
+264956,Łódź Radogoszcz Wschód,found,51.82666,19.44338,51.75_19.50
+264957,Skoczów Bajerki,found,49.7989,18.80125,49.75_18.75
+264958,Cieszyn Uniwersytet,found,49.75071,18.64875,49.75_18.75
+264959,Ustroń Brzegi,found,49.70968,18.82128,49.75_18.75
+264960,Wisła Jawornik,found,49.66967,18.84746,49.75_18.75
+264969,Radom Północny,found,51.41958,21.18649,51.50_21.25
+264970,Radom Gołębiów,found,51.41241,21.18793,51.50_21.25
+26500,Skwierzyna,found,52.59045,15.49977,52.50_15.50
+265022,Biała Podlaska Wschodnia,found,52.02064,23.16153,52.00_23.25
+265023,Wieliszew Centrum,found,52.44336,20.99517,52.50_21.00
+265053,Olsztyn Redykajny,found,53.79652,20.43532,53.75_20.50
+265125,Miasteczko Śląskie Centrum,found,50.48695,18.91929,50.50_19.00
+265126,Pyrzowice Lotnisko,found,50.46812,19.07672,50.50_19.00
+265127,Mierzęcice,found,50.46306,19.12855,50.50_19.25
+265130,Olsztyn Jezioro Ukiel,found,53.7837,20.44967,53.75_20.50
+265204,Warka Miasto,found,51.78132,21.17731,51.75_21.25
+265250,Warszawa Grochów,found,52.2555,21.08424,52.25_21.00
+265251,Chabówka Stadion,found,49.58975,19.92034,49.50_20.00
+265252,Bańska Niżna,found,49.39723,20.01604,49.50_20.00
+265253,Poronin Misiagi,found,49.3295,19.99601,49.25_20.00
+26534,Brzozowiec Gorzowski,found,52.6533,15.36739,52.75_15.25
+265356,Nowy Sącz Dąbrówka,found,49.59731,20.67897,49.50_20.75
+265357,Nowy Sącz Gorzków,found,49.59931,20.72253,49.50_20.75
+265358,Dąbrówka Jezioro Mucharskie,found,49.81472,19.59974,49.75_19.50
+26542,Trzebiszewo,found,52.62553,15.40546,52.75_15.50
+26559,Deszczno,found,52.67173,15.3067,52.75_15.25
+265648,Nowy Dwór koło Ornety,found,54.14604,20.14245,54.25_20.25
+265664,Otomino,found,54.3305,18.37684,54.25_18.50
+26567,Popowo Skwierzyńskie,found,52.53599,15.52212,52.50_15.50
+265740,Częstochowa Gnaszyn,found,50.79159,19.02919,50.75_19.00
+265741,Blachownia,found,50.77389,18.96959,50.75_19.00
+265743,Świdnica Zawiszów,found,50.86006,16.47937,50.75_16.50
+26583,Głębokie Międzyrzeckie,found,52.48475,15.53401,52.50_15.50
+26708,Międzyrzecz,found,52.44495,15.59362,52.50_15.50
+27201,Opalenica,found,52.30974,16.40031,52.25_16.50
+27235,Buk,found,52.34348,16.52068,52.25_16.50
+27243,Wojnowice Wielkopolskie,found,52.32689,16.46664,52.25_16.50
+27250,Otusz,found,52.34669,16.59739,52.25_16.50
+27268,Dopiewo,found,52.35375,16.67797,52.25_16.75
+273,Szczecin Główny,found,53.41824,14.54941,53.50_14.50
+27300,Sulechów,found,52.09167,15.61679,52.00_15.50
+27334,Łęgowo Sulechowskie,found,52.13244,15.6745,52.25_15.75
+27508,Czerwieńsk,found,52.01515,15.4125,52.00_15.50
+27524,Będów,found,52.07341,15.31123,52.00_15.25
+27532,Nietkowice,found,52.0578,15.35064,52.00_15.25
+27540,Radnica,found,52.09055,15.26795,52.00_15.25
+27557,Bytnica,found,52.13169,15.1474,52.25_15.25
+27565,Budachów,found,52.15303,15.08149,52.25_15.00
+27573,Pliszka,found,52.2047,15.01675,52.25_15.00
+27615,Szczawno - Ciemnice,found,52.0395,15.23383,52.00_15.25
+27623,Laski Odrzańskie,found,52.03605,15.30578,52.00_15.25
+27631,Nietków,found,52.02592,15.34341,52.00_15.25
+27656,Krosno Odrzańskie,found,52.03194,15.09367,52.00_15.00
+27698,Wężyska,found,52.01283,14.95204,52.00_15.00
+27805,Zielona Góra Główna,found,51.94738,15.51113,52.00_15.50
+27839,Buchałów,found,51.91701,15.36303,52.00_15.25
+27862,Letnica,found,51.89006,15.31879,52.00_15.25
+27870,Koźla Kożuchowska,found,51.87245,15.31882,51.75_15.25
+27888,Bogaczów,found,51.84412,15.26803,51.75_15.25
+27896,Nowogród Bobrzański,found,51.812,15.2444,51.75_15.25
+27912,Nowogród Osiedle,found,51.79496,15.22548,51.75_15.25
+27920,Zielona Góra Stary Kisielin,found,51.93712,15.58916,52.00_15.50
+279321,Toruń Katarzynka,found,53.05556,18.61803,53.00_18.50
+279322,Wietrzychowo,found,53.41874,20.40039,53.50_20.50
+279350,Somonino Bernardyno,found,54.28705,18.20193,54.25_18.25
+27938,Zielona Góra Przylep,found,51.97793,15.43883,52.00_15.50
+279409,Mirków,found,51.16549,17.16547,51.25_17.25
+279428,Koniecpol Centrum,found,50.77744,19.67262,50.75_19.75
+279429,Dąbrówka Zabłotnia,found,51.30931,21.0459,51.25_21.00
+279430,Kosów,found,51.34652,21.0637,51.25_21.00
+279431,Tomaszówek,found,51.44963,20.12118,51.50_20.00
+279432,Groszowice Wrzosów,found,51.42955,21.30204,51.50_21.25
+279438,Oława Zachodnia,found,50.94502,17.26871,51.00_17.25
+279439,Nikielkowo,found,53.80275,20.56481,53.75_20.50
+279440,Kolno,found,53.99426,20.99149,54.00_21.00
+27946,Niedoradz,found,51.86542,15.66437,51.75_15.75
+279503,Legnica Strefa,found,51.16524,16.18531,51.25_16.25
+279914,Wolbrom Zachodni,found,50.37954,19.75456,50.50_19.75
+279915,Zator Park Rozrywki,found,50.00532,19.4063,50.00_19.50
+279919,Białystok Zielone Wzgórza,found,53.1155,23.10301,53.00_23.00
+28001,Gubin,found,51.97851,14.72136,52.00_14.75
+280148,Radziszewo,found,53.32,14.53344,53.25_14.50
+280149,Piła Fabryczna,found,53.13912,16.77202,53.25_16.75
+280150,Szczecinek Bugno,found,53.72318,16.68436,53.75_16.75
+280151,Świdwin Zamek,found,53.77065,15.76536,53.75_15.75
+280152,Kołobrzeg Ogrody,found,54.17645,15.59729,54.25_15.50
+280153,Kołobrzeg Amfiteatr,found,54.18112,15.59555,54.25_15.50
+280154,Kołobrzeg Radzikowo,found,54.16232,15.54357,54.25_15.50
+280155,Koszalin Wschodni,found,54.21223,16.18501,54.25_16.25
+280166,Koszalin Politechnika,found,54.20415,16.17402,54.25_16.25
+280181,Jastrowie Miasto,found,53.42494,16.8115,53.50_16.75
+280182,Mielec Południowy,found,50.25795,21.48381,50.25_21.50
+280183,Przemyśl Wschodni,found,49.78461,22.80455,49.75_22.75
+280236,Wodzisław Śląski Centrum,found,49.99843,18.46391,50.00_18.50
+280237,Pawłowice Śląskie Centrum,found,49.96379,18.72493,50.00_18.75
+280239,Żarnowa,found,49.87753,21.81904,50.00_21.75
+280244,Lutoryż,found,49.9657,21.9226,50.00_22.00
+280245,Boguchwała Dolna,found,49.99459,21.9439,50.00_22.00
+280246,Rzeszów Politechnika,found,50.02716,21.98365,50.00_22.00
+280247,Rzeszów Centrum,found,50.0431,21.9981,50.00_22.00
+280253,Kolbuszowa Górna,found,50.22276,21.80533,50.25_21.75
+280254,Rzeszów Staromieście,found,50.06283,21.9924,50.00_22.00
+280255,Głogów Małopolski Niwa,found,50.13632,21.96489,50.25_22.00
+280256,Rzeszów Pobitno,found,50.05243,22.03061,50.00_22.00
+280257,Rzeszów Baranówka,found,50.06437,21.98908,50.00_22.00
+280258,Rzeszów Dworzysko,found,50.07792,21.9684,50.00_22.00
+280259,Sędziszów Małopolski Wschodni,found,50.07006,21.72821,50.00_21.75
+280295,Chorzelów Południowy,found,50.33038,21.44342,50.25_21.50
+280299,Strzyżów Zachodni,found,49.86867,21.77135,49.75_21.75
+280301,Błonie Rokitno,found,52.18898,20.64007,52.25_20.75
+280327,Tuchola Rudzki Most,found,53.57652,17.8915,53.50_18.00
+280328,Grudziądz Śródmieście,found,53.4824,18.7475,53.50_18.75
+280329,Grudziądz Tuszewo,found,53.48633,18.81207,53.50_18.75
+280330,Gregorowce Południowe,found,52.6478,23.2581,52.75_23.25
+280343,Jedlicze koło Zgierza,found,51.86939,19.32074,51.75_19.25
+280344,Zgierz Rudunki,found,51.86118,19.43746,51.75_19.50
+280345,Studniska,found,51.10961,15.08581,51.00_15.00
+280346,Pabianice Północne,found,51.66985,19.3419,51.75_19.25
+280347,Wronki Zamość,found,52.71013,16.36168,52.75_16.25
+280387,Żurawnica,found,50.64242,22.9598,50.75_23.00
+280388,Aleksandrów,found,51.90426,22.48226,52.00_22.50
+280397,Szczebrzeszyn,found,50.68084,22.98749,50.75_23.00
+280410,Piekoszów,found,50.8755,20.48228,51.00_20.50
+280416,Adamowo,found,52.10386,16.15492,52.00_16.25
+280417,Izabelów,found,51.61013,18.91422,51.50_19.00
+280420,Jasionka Lotnisko,found,50.11555,22.02182,50.00_22.00
+280424,Głogów Małopolski Południowy,found,50.11351,21.98641,50.00_22.00
+280427,Obłaczkowo,found,52.29393,17.53402,52.25_17.50
+280442,Łagiewniki,ambiguous,,,
+280443,Chorzów Uniwersytet,found,50.29286,18.94131,50.25_19.00
+280444,Bytom Stroszek,found,50.3841,18.884,50.50_19.00
+280447,Trzeciewnica,found,53.15318,17.64121,53.25_17.75
+280448,Grudziądz Rządz,found,53.45075,18.73328,53.50_18.75
+280478,Rzepin Miasto,found,52.34663,14.82464,52.25_14.75
+280487,Żary Muzyków,found,51.64124,15.11652,51.75_15.00
+280494,Podchojny,found,50.66391,20.32087,50.75_20.25
+280495,Józefin,found,52.22905,21.33329,52.25_21.25
+28050,Wałowice,found,51.98455,14.79283,52.00_14.75
+280514,Mnichów,found,50.70789,20.33361,50.75_20.25
+280600,Grabik,found,51.65364,15.11633,51.75_15.00
+280601,Ustrzesz,found,51.80234,22.72955,51.75_22.75
+280602,Pisary,found,50.12853,19.68318,50.25_19.75
+280603,Kraków Piastów,found,50.10696,20.01421,50.00_20.00
+280604,Kraków Przylasek,found,50.05208,20.16363,50.00_20.25
+280605,Kraków Kościelniki,found,50.0874,20.16893,50.00_20.25
+280623,Medyka,found,49.80248,22.93929,49.75_23.00
+280628,Dąbrowa Chełmińska Centrum,found,53.18133,18.29397,53.25_18.25
+280915,Łódź Zarzew,found,51.75171,19.51324,51.75_19.50
+280916,Kunice,found,51.21501,16.25463,51.25_16.25
+280933,Głowno Północne,found,51.97901,19.72202,52.00_19.75
+280949,Bezwola,found,51.77186,22.80423,51.75_22.75
+280951,Biała Szlachecka,found,51.17524,19.02496,51.25_19.00
+280952,Stary Broniszew,found,50.98364,19.16076,51.00_19.25
+280953,Cykarzew Północny,found,50.9644,19.16345,51.00_19.25
+280954,Nowa Brzeźnica,found,51.07543,19.14665,51.00_19.25
+280955,Sosnowiec Jęzor Południowy,found,50.22865,19.16542,50.25_19.25
+280983,Widzów Teklinów,found,50.98104,19.36722,51.00_19.25
+28100,Świebodzin,found,52.24525,15.53996,52.25_15.50
+281040,Zabrze Maciejów,found,50.30613,18.74752,50.25_18.75
+281058,Repczyce,found,52.54656,23.35571,52.50_23.25
+281131,Mielec Wolności,found,50.27993,21.44589,50.25_21.50
+281226,Radom Wschodni,found,51.39908,21.17372,51.50_21.25
+28134,Szczaniec,found,52.26438,15.69395,52.25_15.75
+281370,Radom Południowy,found,51.36349,21.13684,51.25_21.25
+281383,Śniadowo Stara Stacja,found,53.04495,22.02332,53.00_22.00
+281389,Konarzyce,found,53.14446,22.04599,53.25_22.00
+281391,Tarnobrzeg Sobów,found,50.60467,21.74863,50.50_21.75
+281392,Tarnobrzeg Ocice,found,50.5439,21.68812,50.50_21.75
+281393,Tarnobrzeg Olszynka,found,50.60157,21.75579,50.50_21.75
+281404,Bielawa Góry Sowie,found,50.6632,16.59963,50.75_16.50
+281405,Bielawa Jezioro,found,50.67942,16.58851,50.75_16.50
+28142,Kupienino,found,52.25739,15.61401,52.25_15.50
+281430,Kępie Zaleszańskie,found,50.63287,21.90197,50.75_22.00
+28159,Wilkowo Świebodzińskie,found,52.25639,15.46906,52.25_15.50
+28167,Mostki,found,52.2689,15.39576,52.25_15.50
+28183,Toporów,found,52.26013,15.26056,52.25_15.25
+28233,Drzewce,found,52.26944,15.1617,52.25_15.25
+28464,Poznań Antoninek,found,52.40966,17.02817,52.50_17.00
+28472,Swarzędz,found,52.40427,17.07445,52.50_17.00
+28498,Paczkowo,found,52.39693,17.15896,52.50_17.25
+28522,Poznań Starołęka,found,52.36623,16.93428,52.25_17.00
+28555,Poznań Dębina,found,52.37346,16.91061,52.25_17.00
+28563,Poznań Krzesiny,found,52.3417,16.97554,52.25_17.00
+28647,Złotniki,found,52.49525,16.83639,52.50_16.75
+28654,Poznań Podolany,found,52.44728,16.88094,52.50_17.00
+28670,Wargowo,found,52.58515,16.8226,52.50_16.75
+28688,Golęczewo,found,52.53491,16.82798,52.50_16.75
+28696,Chludowo,found,52.56007,16.8253,52.50_16.75
+28720,Poznań Górczyn,found,52.38021,16.88149,52.50_17.00
+28738,Poznań Junikowo,found,52.37786,16.82547,52.50_16.75
+28753,Palędzie,found,52.37455,16.74889,52.25_16.75
+28803,Szamotuły,found,52.60205,16.58826,52.50_16.50
+28936,Baborówko,found,52.58033,16.63183,52.50_16.75
+28944,Pamiątkowo,found,52.55367,16.68506,52.50_16.75
+28951,Pęckowo,found,52.66426,16.48883,52.75_16.50
+28969,Wronki,found,52.70503,16.38619,52.75_16.50
+28985,Mokrz,found,52.74108,16.27819,52.75_16.25
+28993,Miały,found,52.80884,16.17666,52.75_16.25
+29017,Drawski Młyn,found,52.86084,16.09306,52.75_16.00
+29108,Krzyż,found,52.87764,16.01942,53.00_16.00
+29132,Stare Bielice,found,52.85345,15.92176,52.75_16.00
+29157,Drawiny,found,52.89685,15.95046,53.00_16.00
+29165,Podlesiec,found,52.93674,15.87647,53.00_16.00
+29173,Mierzęcin,found,52.95099,15.82725,53.00_15.75
+29181,Dobiegniew,found,52.96897,15.74543,53.00_15.75
+29199,Bierzwnik,found,53.02406,15.65812,53.00_15.75
+29215,Nowe Drezdenko,found,52.8538,15.83394,52.75_15.75
+29223,Wieleń,found,52.90738,16.17995,53.00_16.25
+29231,Biernatowo,found,52.95711,16.34282,53.00_16.25
+29249,Siedlisko Czarnkowskie,found,52.98364,16.39858,53.00_16.50
+29405,Choszczno,found,53.16485,15.40403,53.25_15.50
+29439,Stary Klukom,found,53.13193,15.45508,53.25_15.50
+29447,Słonice,found,53.0922,15.51536,53.00_15.50
+29454,Rębusz,found,53.05405,15.59037,53.00_15.50
+29488,Ziemomyśl,found,53.16707,15.30219,53.25_15.25
+29603,Oborniki Wielkopolskie,found,52.65806,16.83068,52.75_16.75
+29637,Parkowo,found,52.70793,16.91463,52.75_17.00
+29645,Oborniki Wielkopolskie Miasto,found,52.64656,16.82046,52.75_16.75
+29652,Rożnowo,found,52.67922,16.87175,52.75_16.75
+29801,Poznań Wschód,found,52.41822,16.97148,52.50_17.00
+29835,Poznań Karolin,found,52.43842,16.98141,52.50_17.00
+29843,Czerwonak,found,52.46857,16.97962,52.50_17.00
+29850,Owińska,found,52.51143,16.98754,52.50_17.00
+29868,Bolechowo,found,52.53947,16.97927,52.50_17.00
+29876,Murowana Goślina,found,52.5748,17.01554,52.50_17.00
+29884,Łopuchowo,found,52.61371,17.09535,52.50_17.00
+29892,Poznań Garbary,found,52.41644,16.93684,52.50_17.00
+2998,Szczecinek Chyże,found,53.71818,16.69719,53.75_16.75
+30007,Września,found,52.32691,17.55524,52.25_17.50
+30031,Podstolice,found,52.34131,17.48152,52.25_17.50
+3004,Szczecinek,found,53.69382,16.70551,53.75_16.75
+30049,Nekla,found,52.35436,17.4018,52.25_17.50
+30064,Kostrzyn Wielkopolski,found,52.39325,17.22547,52.50_17.25
+30072,Gutowo Wielkopolskie,found,52.3324,17.64377,52.25_17.75
+30080,Otoczna,found,52.32532,17.69149,52.25_17.75
+30098,Wólka,found,52.32168,17.75339,52.25_17.75
+30114,Strzałkowo,found,52.31069,17.80578,52.25_17.75
+3012,Iwin,found,53.79507,16.51547,53.75_16.50
+30122,Słupca,found,52.28738,17.85208,52.25_17.75
+30148,Gułtowy,found,52.36812,17.3166,52.25_17.25
+3020,Łubowo,found,53.58383,16.38943,53.50_16.50
+30205,Środa Wielkopolska,found,52.21833,17.2742,52.25_17.25
+30221,Pierzchno,found,52.26333,17.15735,52.25_17.25
+30239,Gądki,found,52.30196,17.0455,52.25_17.00
+30247,Kórnik,found,52.28207,17.10319,52.25_17.00
+30262,Sulęcinek,found,52.1387,17.30881,52.25_17.25
+30270,Solec Wielkopolski,found,52.10974,17.3196,52.00_17.25
+30288,Chocicza,found,52.07025,17.34957,52.00_17.25
+3038,Dalęcino,found,53.74788,16.60847,53.75_16.50
+30403,Luboń koło Poznania,found,52.34398,16.89282,52.25_17.00
+30411,Puszczykowo,found,52.29561,16.87112,52.25_16.75
+30429,Puszczykówko,found,52.27299,16.86378,52.25_16.75
+30452,Mosina,found,52.24037,16.85165,52.25_16.75
+3046,Przeradz,found,53.77024,16.53708,53.75_16.50
+30460,Drużyna Poznańska,found,52.21016,16.82375,52.25_16.75
+30478,Iłowiec,found,52.18374,16.79942,52.25_16.75
+30486,Szreniawa,found,52.31777,16.80088,52.25_16.75
+30494,Wiry,found,52.31545,16.86888,52.25_16.75
+30510,Trzebaw Rosnówko,found,52.29651,16.76717,52.25_16.75
+3053,Gwda Mała,found,53.73201,16.82793,53.75_16.75
+30536,Stęszew,found,52.28079,16.71021,52.25_16.75
+30585,Poznań Dębiec,found,52.36818,16.90108,52.25_17.00
+30601,Poznań Główny,found,52.40163,16.91158,52.50_17.00
+30643,Poznań Strzeszyn,found,52.46014,16.86616,52.50_16.75
+30650,Poznań Wola,found,52.43356,16.85037,52.50_16.75
+30668,Kiekrz,found,52.47635,16.78923,52.50_16.75
+30676,Rokietnica,found,52.51064,16.75616,52.50_16.75
+3079,Drzonowo,found,53.80683,16.86617,53.75_16.75
+30809,Gniezno,found,52.52967,17.60323,52.50_17.50
+3087,Biały Bór,found,53.88672,16.85538,54.00_16.75
+30874,Gębarzewo,found,52.48337,17.57027,52.50_17.50
+30882,Żydowo,found,52.45369,17.56811,52.50_17.50
+30890,Czerniejewo,found,52.42454,17.56518,52.50_17.50
+30916,Marzenin,found,52.38531,17.56127,52.50_17.50
+30932,Pierzyska,found,52.50568,17.48262,52.50_17.50
+30940,Fałkowo,found,52.49846,17.42399,52.50_17.50
+3095,Silnowo,found,53.63515,16.49223,53.75_16.50
+30957,Lednogóra,found,52.49092,17.36315,52.50_17.25
+30965,Pobiedziska,found,52.4793,17.27785,52.50_17.25
+30973,Biskupice Wielkopolskie,found,52.46682,17.16858,52.50_17.25
+30981,Pobiedziska Letnisko,found,52.47429,17.23975,52.50_17.25
+30999,Promno,found,52.47168,17.21483,52.50_17.25
+31021,Kobylnica,found,52.44581,17.07947,52.50_17.00
+31039,Ligowiec,found,52.43509,17.03699,52.50_17.00
+3111,Jelenino,found,53.65935,16.62536,53.75_16.75
+31203,Sława Wielkopolska,found,52.63469,17.14399,52.75_17.25
+31252,Skoki,found,52.6743,17.16201,52.75_17.25
+31302,Wągrowiec,found,52.80964,17.20355,52.75_17.25
+31336,Kobylec,found,52.84865,17.2016,52.75_17.25
+31344,Grylewo,found,52.88892,17.22787,53.00_17.25
+31351,Laskownica,found,52.91618,17.25129,53.00_17.25
+31369,Gołańcz,found,52.94732,17.30521,53.00_17.25
+3137,Czarne,found,53.67999,16.93857,53.75_17.00
+3145,Czarnobór,found,53.69978,16.76792,53.75_16.75
+31468,Przysieczyn,found,52.75397,17.18394,52.75_17.25
+31476,Roszkowo Wągrowieckie,found,52.70883,17.1762,52.75_17.25
+3152,Żółtnica,found,53.69517,16.81258,53.75_16.75
+3160,Domisław,found,53.66781,17.033,53.75_17.00
+3178,Bińcze,found,53.66012,17.12944,53.75_17.25
+3186,Biskupnica,found,53.65507,17.21163,53.75_17.25
+3194,Lotyń,found,53.59984,16.77983,53.50_16.75
+32003,Mogilno,found,52.65859,17.94618,52.75_18.00
+32045,Wydartowo,found,52.61105,17.90382,52.50_18.00
+32060,Jankowo Dolne,found,52.53884,17.71959,52.50_17.75
+32078,Trzemeszno,found,52.56987,17.81784,52.50_17.75
+3210,Turowo Pomorskie,found,53.64718,16.72288,53.75_16.75
+32201,Kutno,found,52.22709,19.34814,52.25_19.25
+32227,Krzewie,found,52.23545,19.1669,52.25_19.25
+32235,Nowe Kutnowskie,found,52.23773,19.22651,52.25_19.25
+32243,Turzynów,found,52.23046,19.0259,52.25_19.00
+32250,Kłodawa,found,52.22738,18.89053,52.25_19.00
+32276,Ostrowy,found,52.29886,19.19229,52.25_19.25
+3228,Brokęcino,found,53.5628,16.8175,53.50_16.75
+32318,Strzelce Kujawskie,found,52.32292,19.3688,52.25_19.25
+32326,Kutno Azory,found,52.23972,19.3047,52.25_19.25
+32334,Raciborów Kutnowski,found,52.28034,19.34166,52.25_19.25
+32342,Sierakówek,found,52.37072,19.4205,52.25_19.50
+32359,Gostynin,found,52.43342,19.47617,52.50_19.50
+3236,Okonek,found,53.52014,16.83059,53.50_16.75
+32367,Rogożew,found,52.46183,19.54132,52.50_19.50
+32383,Łąck,found,52.48703,19.59605,52.50_19.50
+32417,Płock Radziwie,found,52.52425,19.67226,52.50_19.75
+32433,Żychlin,found,52.2131,19.61887,52.25_19.50
+32441,Sklęczki,found,52.22538,19.40544,52.25_19.50
+32458,Złotniki Kutnowskie,found,52.22503,19.49221,52.25_19.50
+32466,Zosinów,found,52.18573,19.71618,52.25_19.75
+32474,Jackowice,found,52.15693,19.79584,52.25_19.75
+32482,Niedźwiada Łowicka,found,52.14029,19.88429,52.25_20.00
+3251,Rzęśnica,found,53.52447,15.95178,53.50_16.00
+32516,Witonia,found,52.15682,19.27659,52.25_19.25
+32524,Łęczyca,found,52.04924,19.19325,52.00_19.25
+32532,Sierpów,found,52.01824,19.22274,52.00_19.25
+32540,Ozorków,found,51.9715,19.26622,52.00_19.25
+32557,Chociszew,found,51.92345,19.26739,52.00_19.25
+32581,Gawrony,found,52.11234,19.21956,52.00_19.25
+32607,Płock,found,52.55271,19.71265,52.50_19.75
+32623,Płock Trzepowo,found,52.58872,19.73383,52.50_19.75
+32706,Sierpc,found,52.84801,19.65313,52.75_19.75
+32722,Koziołek,found,52.86589,19.49868,52.75_19.50
+32748,Podwierzbie,found,52.86487,19.57879,52.75_19.50
+3277,Jankowo Pomorskie,found,53.5166,15.77432,53.50_15.75
+32805,Zawidz,found,52.8295,19.84367,52.75_19.75
+32821,Mieszaki,found,52.83678,19.74524,52.75_19.75
+32839,Zawidz Kościelny,found,52.82412,19.87805,52.75_20.00
+32847,Gozdowo,found,52.72936,19.69564,52.75_19.75
+32862,Susk,found,52.78523,19.68303,52.75_19.75
+32870,Proboszczewice Płockie,found,52.66026,19.71384,52.75_19.75
+32904,Łowicz Główny,found,52.10473,19.95562,52.00_20.00
+32953,Bednary,found,52.10554,20.06478,52.00_20.00
+32961,Jasionna Łowicka,found,52.12462,20.12367,52.00_20.00
+32979,Kęszyce,found,52.13822,20.14796,52.25_20.25
+33001,Nowa Sucha,found,52.16139,20.17216,52.25_20.25
+3301,Złocieniec,found,53.52787,16.0187,53.50_16.00
+33019,Bobrowniki,found,52.05858,20.01041,52.00_20.00
+33027,Bełchów,found,52.02677,20.03299,52.00_20.00
+33035,Mokra,found,51.97878,20.09952,52.00_20.00
+33043,Sierakowice Skierniewickie,found,51.99867,20.06165,52.00_20.00
+33050,Łowicz Przedmieście,found,52.09305,19.94669,52.00_20.00
+33068,Mysłaków,found,52.0924,20.01623,52.00_20.00
+33100,Konin,found,52.2311,18.2541,52.25_18.25
+33142,Patrzyków,found,52.22938,18.36703,52.25_18.25
+33159,Kramsk,found,52.24518,18.47669,52.25_18.50
+33175,Budki Nowe,found,52.24445,18.56345,52.25_18.50
+33191,Koło,found,52.21097,18.63215,52.25_18.75
+33217,Barłogi,found,52.21592,18.7679,52.25_18.75
+3327,Suliszewo Drawskie,found,53.51715,15.89296,53.50_16.00
+33324,Spławie,found,52.2577,18.09112,52.25_18.00
+33332,Kawnice,found,52.24985,18.15088,52.25_18.25
+3335,Drawsko Pomorskie,found,53.52304,15.82303,53.50_15.75
+33357,Konin Zachód,found,52.2369,18.22174,52.25_18.25
+33365,Cienin,found,52.27256,17.96599,52.25_18.00
+33373,Cienin Kościelny,found,52.27006,18.00953,52.25_18.00
+3343,Bobrowo Pomorskie,found,53.52828,16.07833,53.50_16.00
+33449,Warszawa Gołąbki,found,52.2084,20.86406,52.25_20.75
+33456,Warszawa Aleje Jerozolimskie,found,52.20606,20.94084,52.25_21.00
+33472,Warszawa Główna,found,52.22504,20.98504,52.25_21.00
+33498,Warszawa Ochota,found,52.22583,20.99084,52.25_21.00
+3350,Żelisławie Pomorskie,found,53.52409,16.14991,53.50_16.25
+33506,Warszawa Zachodnia,found,52.22016,20.96517,52.25_21.00
+33514,Warszawa Włochy,found,52.20608,20.91457,52.25_21.00
+33530,Warszawa Ursus,found,52.1964,20.88525,52.25_21.00
+33548,Warszawa Ursus Północny,found,52.20575,20.88962,52.25_21.00
+33555,Warszawa Rakowiec,found,52.19678,20.96618,52.25_21.00
+33563,Warszawa Służewiec,found,52.18075,20.98704,52.25_21.00
+33571,Warszawa Śródmieście,found,52.2294,21.00759,52.25_21.00
+33605,Warszawa Centralna,found,52.22882,21.00316,52.25_21.00
+33639,Warszawa Powiśle,found,52.23371,21.02813,52.25_21.00
+33647,Warszawa Stadion,found,52.2448,21.04396,52.25_21.00
+3368,Czaplinek,found,53.53724,16.23803,53.50_16.25
+3376,Czarne Małe,found,53.55744,16.31911,53.50_16.25
+33803,Warszawa Okęcie,found,52.16574,20.98736,52.25_21.00
+33845,Warszawa Dawidy,found,52.12856,20.99112,52.25_21.00
+33878,Warszawa Jeziorki,found,52.11031,20.99313,52.00_21.00
+33902,Piaseczno,found,52.06653,21.01729,52.00_21.00
+33910,Nowa Iwiczna,found,52.09141,20.99523,52.00_21.00
+33928,Zalesie Górne,found,52.02652,21.04178,52.00_21.00
+33936,Ustanówek,found,51.99678,21.06007,52.00_21.00
+34108,Pruszków,found,52.16822,20.79893,52.25_20.75
+34124,Piastów,found,52.18258,20.84272,52.25_20.75
+34132,Brwinów,found,52.14191,20.71901,52.25_20.75
+34140,Milanówek,found,52.12515,20.66818,52.25_20.75
+34165,Grodzisk Mazowiecki,found,52.1104,20.62346,52.00_20.50
+34207,Żyrardów,found,52.05246,20.44898,52.00_20.50
+34223,Sucha Żyrardowska,found,52.02288,20.35937,52.00_20.25
+34231,Jesionka,found,52.01482,20.33472,52.00_20.25
+34249,Radziwiłłów Mazowiecki,found,52.00029,20.29035,52.00_20.25
+34322,Jaktorów,found,52.08667,20.55188,52.00_20.50
+34330,Międzyborów,found,52.06361,20.48247,52.00_20.50
+34348,Ożarów Mazowiecki,found,52.20745,20.79581,52.25_20.75
+34355,Płochocin,found,52.20006,20.70199,52.25_20.75
+34363,Błonie,found,52.18652,20.6074,52.25_20.50
+34371,Witanów,found,52.18594,20.57411,52.25_20.50
+34397,Boża Wola,found,52.18989,20.52687,52.25_20.50
+34439,Seroki,found,52.19648,20.46758,52.25_20.50
+34447,Teresin-Niepokalanów,found,52.20221,20.4164,52.25_20.50
+34462,Piasecznica,found,52.21002,20.34436,52.25_20.25
+34603,Sochaczew,found,52.21505,20.23866,52.25_20.25
+34629,Kornelin,found,52.18316,20.20623,52.25_20.25
+3467,Runowo Pomorskie,found,53.55576,15.52945,53.50_15.50
+3475,Worowo,found,53.68853,15.63549,53.75_15.75
+3483,Klępnica,found,53.71756,15.655,53.75_15.75
+34835,Warszawa Młynów,found,52.23914,20.95847,52.25_21.00
+34850,Warszawa Wola,found,52.2298,20.95784,52.25_21.00
+34868,Warszawa Zachodnia (Peron 9),found,52.22016,20.96517,52.25_21.00
+3509,Łobez,found,53.63665,15.62773,53.75_15.75
+3517,Chociwel,found,53.47058,15.33579,53.50_15.25
+3525,Lisowo,found,53.43098,15.29731,53.50_15.25
+3541,Trąbki,found,53.3955,15.23835,53.50_15.25
+3558,Cieszyno Łobeskie,found,53.52067,15.46919,53.50_15.50
+3574,Węgorzyno,found,53.54347,15.56029,53.50_15.50
+3582,Wiewiecko,found,53.52623,15.6507,53.50_15.75
+36103,Warszawa Gdańska,found,52.2591,20.99236,52.25_21.00
+36111,Warszawa ZOO,found,52.26352,21.01782,52.25_21.00
+36137,Warszawa Toruńska,found,52.29418,21.01304,52.25_21.00
+36145,Warszawa Żerań,found,52.31422,20.99887,52.25_21.00
+36152,Warszawa Płudy,found,52.33403,20.98591,52.25_21.00
+36160,Warszawa Choszczówka,found,52.35771,20.97238,52.25_21.00
+36228,Zielonka,found,52.31181,21.15766,52.25_21.25
+36236,Zielonka Bankowa,found,52.29145,21.15402,52.25_21.25
+3624,Lesięcin,found,53.58626,15.57096,53.50_15.50
+3632,Świdwin,found,53.78114,15.77272,53.75_15.75
+36327,Kobyłka-Ossów,found,52.3273,21.19331,52.25_21.25
+36335,Kobyłka,found,52.33695,21.21557,52.25_21.25
+36343,Wołomin,found,52.34663,21.23807,52.25_21.25
+36350,Wołomin Słoneczna,found,52.35433,21.25572,52.25_21.25
+36368,Zagościniec,found,52.36488,21.28058,52.25_21.25
+36384,Dobczyn,found,52.3789,21.31319,52.50_21.25
+36418,Klembów,found,52.39602,21.35314,52.50_21.25
+36426,Jasienica Mazowiecka,found,52.41543,21.39857,52.50_21.50
+36459,Nowy Dwór Mazowiecki,found,52.42528,20.72399,52.50_20.75
+36467,Modlin,found,52.44395,20.70499,52.50_20.75
+36475,Pomiechówek,found,52.47326,20.74332,52.50_20.75
+36483,Brody Warszawskie,found,52.5138,20.74804,52.50_20.75
+36491,Studzianki Nowe,found,52.53788,20.7515,52.50_20.75
+36509,Legionowo,found,52.40191,20.941,52.50_21.00
+36517,Legionowo Przystanek,found,52.41128,20.91423,52.50_21.00
+36525,Legionowo Piaski,found,52.41261,20.94271,52.50_21.00
+36541,Janówek,ambiguous,,,
+36574,Michałów-Reginów,found,52.42257,20.96274,52.50_21.00
+36582,Wieliszew,found,52.4282,20.97475,52.50_21.00
+36624,Nieporęt,found,52.43064,21.0322,52.50_21.00
+36640,Dąbkowizna,found,52.42379,21.08611,52.50_21.00
+36707,Nasielsk,found,52.57219,20.76774,52.50_20.75
+36731,Wkra,found,52.58479,20.57183,52.50_20.50
+36749,Cieksyn,found,52.57744,20.66418,52.50_20.75
+36756,Dalanówek,found,52.59447,20.4639,52.50_20.50
+36764,Płońsk,found,52.6157,20.36683,52.50_20.25
+36772,Arcelin,found,52.65986,20.31828,52.75_20.25
+36780,Baboszewo,found,52.68331,20.25993,52.75_20.25
+36798,Kaczorowo,found,52.72699,20.17322,52.75_20.25
+36814,Raciąż,found,52.77891,20.10491,52.75_20.00
+36822,Koziebrody,found,52.79888,19.99227,52.75_20.00
+36830,Świercze,found,52.67038,20.76285,52.75_20.75
+36848,Kątne,found,52.60669,20.76225,52.50_20.75
+36855,Jackowo Dworskie,found,52.63116,20.77501,52.75_20.75
+36863,Kałęczyn,found,52.70738,20.74739,52.75_20.75
+36871,Gąsocin,found,52.73847,20.72049,52.75_20.75
+36889,Gołotczyzna,found,52.78457,20.68183,52.75_20.75
+36913,Ciechanów Przemysłowy,found,52.86465,20.61541,52.75_20.50
+36939,Ciechanów,found,52.88376,20.59077,53.00_20.50
+36947,Czeruchy,found,52.93611,20.506,53.00_20.50
+36962,Krośnice Mazowieckie,found,52.96803,20.49075,53.00_20.50
+36970,Konopki,found,52.99674,20.45963,53.00_20.50
+36988,Stupsk Mazowiecki,found,53.02114,20.43401,53.00_20.50
+37028,Wyszyny,found,53.06121,20.39208,53.00_20.50
+37218,Mława Miasto,found,53.10899,20.36394,53.00_20.25
+37226,Mława,found,53.12608,20.35096,53.25_20.25
+37440,Warszawa Wileńska,found,52.2558,21.03855,52.25_21.00
+37457,Ząbki,found,52.29247,21.1134,52.25_21.00
+37507,Tłuszcz,found,52.43112,21.4354,52.50_21.50
+37622,Krusze,found,52.42716,21.35857,52.50_21.25
+37762,Wyszków,found,52.60173,21.44661,52.50_21.50
+37770,Jarzębia Łąka,found,52.45782,21.4477,52.50_21.50
+37788,Grzegorzewo,found,52.4855,21.42875,52.50_21.50
+37796,Mostówka,found,52.51907,21.44207,52.50_21.50
+37820,Lucynów,found,52.55322,21.45927,52.50_21.50
+37838,Rybienko,found,52.58221,21.45838,52.50_21.50
+37911,Łochów,found,52.53397,21.68752,52.50_21.75
+37929,Barchów,found,52.51767,21.64758,52.50_21.75
+37937,Urle,found,52.50739,21.62235,52.50_21.50
+37945,Szewnica,found,52.48335,21.56334,52.50_21.50
+37994,Mokra Wieś,found,52.45749,21.5,52.50_21.50
+38125,Chrzęsne,found,52.44713,21.4747,52.50_21.50
+38133,Ostrówek Węgrowski,found,52.55968,21.75069,52.50_21.75
+38141,Topór,found,52.58449,21.81177,52.50_21.75
+38158,Sadowne Węgrowskie,found,52.60507,21.85806,52.50_21.75
+38174,Radzymin,found,52.42429,21.17744,52.50_21.25
+3830,Rąbino,found,53.86941,15.95236,53.75_16.00
+38307,Małkinia,found,52.6946,22.03486,52.75_22.00
+38323,Kietlanka,found,52.74397,22.17876,52.75_22.25
+38356,Zaręby Kościelne,found,52.73097,22.14077,52.75_22.25
+38372,Prostyń,found,52.65923,21.96101,52.75_22.00
+38539,Warszawa Gocławek,found,52.23867,21.13264,52.25_21.25
+38653,Warszawa Wschodnia,found,52.25159,21.05237,52.25_21.00
+38661,Warszawa Rembertów,found,52.25711,21.15848,52.25_21.25
+38679,Warszawa Wesoła,found,52.25409,21.22409,52.25_21.25
+38687,Warszawa Wola Grzybowska,found,52.25282,21.25086,52.25_21.25
+38711,Sulejówek,found,52.24778,21.27696,52.25_21.25
+38729,Sulejówek Miłosna,found,52.24065,21.29865,52.25_21.25
+38737,Warszawa Wawer,found,52.22335,21.14961,52.25_21.25
+38745,Warszawa Olszynka Grochowska,found,52.24988,21.10649,52.25_21.00
+38760,Warszawa Anin,found,52.21299,21.15994,52.25_21.25
+38778,Warszawa Międzylesie,found,52.20392,21.16898,52.25_21.25
+38786,Warszawa Radość,found,52.18161,21.19122,52.25_21.25
+38810,Warszawa Miedzeszyn,found,52.17012,21.20262,52.25_21.25
+38836,Warszawa Falenica,found,52.15838,21.21429,52.25_21.25
+38844,Michalin,found,52.15123,21.22152,52.25_21.25
+38851,Józefów,found,52.13867,21.234,52.25_21.25
+38869,Otwock Świder,found,52.121,21.25162,52.00_21.25
+38885,Otwock,found,52.10956,21.2631,52.00_21.25
+38919,Otwock Śródborów,found,52.10122,21.29438,52.00_21.25
+38927,Pogorzel Warszawska,found,52.0947,21.34056,52.00_21.25
+38935,Stara Wieś,found,52.08427,21.35879,52.00_21.25
+38943,Celestynów,found,52.05765,21.39409,52.00_21.50
+38950,Kołbiel,found,52.04025,21.43436,52.00_21.50
+38968,Chrosna,found,52.03144,21.44851,52.00_21.50
+38976,Zabieżki,found,52.01242,21.47196,52.00_21.50
+38984,Augustówka,found,51.98702,21.51383,52.00_21.50
+39008,Mińsk Mazowiecki,found,52.17586,21.55222,52.25_21.50
+3905,Białogard,found,54.00999,15.97765,54.00_16.00
+39073,Mienia,found,52.14933,21.68712,52.25_21.75
+39081,Barcząca,found,52.15683,21.62625,52.25_21.75
+39123,Dębe Wielkie,found,52.1992,21.42278,52.25_21.50
+3913,Kościernica,found,54.05384,16.01047,54.00_16.00
+39131,Halinów,found,52.22338,21.35028,52.25_21.25
+39149,Cisie,found,52.20997,21.39049,52.25_21.50
+39156,Wrzosów,found,52.18439,21.48269,52.25_21.50
+39206,Pilawa,found,51.95485,21.53402,52.00_21.50
+3921,Nosówko,found,54.09253,16.05231,54.00_16.00
+39263,Garwolin,found,51.9019,21.55347,52.00_21.50
+39271,Wola Rowska,found,51.82211,21.60095,51.75_21.50
+39297,Łaskarzew Przystanek,not_found,,,
+39313,Leokadia,found,51.76803,21.63167,51.75_21.75
+39321,Sobolew,found,51.74166,21.67249,51.75_21.75
+39339,Wygoda,ambiguous,,,
+39347,Mika,found,51.67334,21.74739,51.75_21.75
+39354,Życzyn,found,51.64771,21.7604,51.75_21.75
+39370,Ruda Talubska,found,51.85285,21.58977,51.75_21.50
+3939,Dunowo,found,54.12184,16.09126,54.00_16.00
+39404,Siedlce,found,52.16179,22.27192,52.25_22.25
+39438,Stok Lacki,found,52.16159,22.38651,52.25_22.50
+39453,Krzymosze,found,52.17798,22.43918,52.25_22.50
+39461,Białki Siedleckie,found,52.12868,22.30937,52.25_22.25
+39479,Kosiorki,found,52.1071,22.33601,52.00_22.25
+39487,Borki-Kosy,found,52.08904,22.35833,52.00_22.25
+39495,Dziewule,found,52.05541,22.38622,52.00_22.50
+39529,Radomyśl,found,52.03118,22.38102,52.00_22.50
+3954,Podborsko,found,53.93417,16.13882,54.00_16.25
+3962,Tychowo,found,53.92148,16.23507,54.00_16.25
+39693,Mordy,found,52.1959,22.49691,52.25_22.50
+3970,Wielanowo,found,53.87366,16.32646,53.75_16.25
+39719,Mordy Miasto,found,52.20281,22.51956,52.25_22.50
+39727,Cierpigórz,found,52.22606,22.59478,52.25_22.50
+39743,Niemojki,found,52.25875,22.7015,52.25_22.75
+39750,Patków,found,52.2709,22.74549,52.25_22.75
+39768,Platerów,found,52.30116,22.82111,52.25_22.75
+39776,Sarnaki,found,52.32511,22.8795,52.25_23.00
+39784,Fronołów,found,52.36082,22.92905,52.25_23.00
+39800,Mińsk Mazowiecki Anielina,found,52.16779,21.58553,52.25_21.50
+39818,Sabinka,found,52.17315,22.17264,52.25_22.25
+39834,Koszewnica,found,52.1691,21.98688,52.25_22.00
+39842,Sosnowe,found,52.17588,21.94056,52.25_22.00
+39867,Grodziszcze Mazowieckie,found,52.16083,21.87233,52.25_21.75
+39875,Mrozy,found,52.16395,21.80054,52.25_21.75
+3988,Grzmiąca,found,53.83246,16.41977,53.75_16.50
+39883,Cegłów,found,52.14847,21.73632,52.25_21.75
+39909,Łuków,found,51.94048,22.39286,52.00_22.50
+39925,Krynka Łukowska,found,52.00671,22.37578,52.00_22.50
+39958,Matysy,found,51.93999,22.49385,52.00_22.50
+3996,Nielep,found,53.82954,15.87062,53.75_15.75
+39974,Radzyń Podlaski,found,51.82711,22.66883,51.75_22.75
+39990,Jaski,found,51.85965,22.59097,51.75_22.50
+40022,Milanów,found,51.70209,22.87516,51.75_23.00
+40030,Parczew,found,51.6262,22.87161,51.75_22.75
+40048,Gródek,found,51.57971,22.7942,51.50_22.75
+40055,Brzeźnica Bychawska,found,51.5289,22.74255,51.50_22.75
+40071,Tarło,found,51.50637,22.68653,51.50_22.75
+4010,Czarnowęsy Pomorskie,found,53.93991,15.98145,54.00_16.00
+40113,Łuków Łapiguz,found,51.92451,22.35981,52.00_22.25
+40121,Sarnów,found,51.84284,22.29587,51.75_22.25
+40139,Borowina,found,51.82502,22.27026,51.75_22.25
+40147,Hordzieżka,found,51.75464,22.16094,51.75_22.25
+40154,Krzywda,found,51.79527,22.20564,51.75_22.25
+40162,Okrzeja,found,51.73162,22.13592,51.75_22.25
+4028,Karlino,found,54.0453,15.88323,54.00_16.00
+40345,Góra Kalwaria,found,51.98924,21.19295,52.00_21.25
+4036,Daszewo,found,54.07733,15.87478,54.00_15.75
+40360,Czachówek Wschodni,found,51.97347,21.10421,52.00_21.00
+40436,Czachówek Górny,found,51.96771,21.07773,52.00_21.00
+40444,Czachówek Południowy,found,51.95823,21.08157,52.00_21.00
+40808,Biała Podlaska,found,52.02025,23.13041,52.00_23.25
+40832,Międzyrzec Podlaski,found,51.97603,22.7856,52.00_22.75
+40865,Brzozowica,found,51.95371,22.60754,52.00_22.50
+40873,Misie,found,51.95931,22.6882,52.00_22.75
+40881,Sitno,found,51.98578,22.86605,52.00_22.75
+40899,Szachy,found,51.99172,22.91054,52.00_23.00
+40923,Porosiuki,found,52.01183,23.06215,52.00_23.00
+40949,Chotyłów,found,51.99684,23.35582,52.00_23.25
+40956,Ogrodniki,found,52.00079,23.23971,52.00_23.25
+40972,Perkowice,found,51.99661,23.27987,52.00_23.25
+40980,Dobrynka,found,51.99857,23.44138,52.00_23.50
+40998,Terespol,found,52.07433,23.60125,52.00_23.50
+4101,Kołobrzeg,found,54.18225,15.57155,54.25_15.50
+41202,Żagań,found,51.60376,15.31542,51.50_15.25
+4127,Wrzosowo,found,54.11429,15.83788,54.00_15.75
+41277,Małomice,found,51.54969,15.44694,51.50_15.50
+41285,Leszno Górne,found,51.46688,15.61605,51.50_15.50
+4135,Ustronie Morskie,found,54.20021,15.74678,54.25_15.75
+41368,Bieniów,found,51.71599,15.17941,51.75_15.25
+4143,Dygowo,found,54.14083,15.72681,54.25_15.75
+4150,Jazy,found,54.12924,15.78997,54.25_15.75
+41558,Żary,found,51.63447,15.1377,51.75_15.25
+41582,Lubanice,found,51.69236,15.12065,51.75_15.00
+41608,Lipinki Łużyckie,found,51.64888,15.00976,51.75_15.00
+41632,Żary Kunice,found,51.59934,15.16569,51.50_15.25
+41640,Konin Żagański,found,51.54596,15.19151,51.50_15.25
+41657,Jankowa Żagańska,found,51.56733,15.18086,51.50_15.25
+41673,Iłowa Żagańska,found,51.50209,15.18864,51.50_15.25
+4168,Stramnica,found,54.1549,15.65012,54.25_15.75
+41707,Tuplice,found,51.67159,14.83803,51.75_14.75
+41715,Zasieki,found,51.73552,14.66927,51.75_14.75
+41749,Tuplice Dębinka,found,51.6661,14.91037,51.75_15.00
+4176,Głowaczewo,found,54.13073,15.43863,54.25_15.50
+4192,Stary Borek,found,54.13792,15.4814,54.25_15.50
+42002,Nowa Sól,found,51.79896,15.7088,51.75_15.75
+42127,Bytom Odrzański,found,51.72676,15.81989,51.75_15.75
+4218,Karcino,found,54.10876,15.39698,54.00_15.50
+42200,Głogów,found,51.66961,16.07987,51.75_16.00
+4226,Bieczyno Pomorskie,found,54.09581,15.35327,54.00_15.25
+42432,Głogów Krzepów,found,51.64478,16.13359,51.75_16.25
+42440,Grębocice,found,51.5935,16.18487,51.50_16.25
+42457,Głogów Wróblin,found,51.68659,15.95438,51.75_16.00
+42465,Głogów Huta,found,51.67542,15.99225,51.75_16.00
+42473,Brzeg Głogowski,found,51.69107,15.91797,51.75_16.00
+42481,Czerna,found,51.70225,15.88458,51.75_16.00
+42499,Głogówko,found,51.73514,16.09548,51.75_16.00
+42606,Leszno,found,51.84597,16.56547,51.75_16.50
+42648,Lipno Nowe,found,51.91916,16.57063,52.00_16.50
+42655,Górka Duchowna,found,51.95422,16.57691,52.00_16.50
+42671,Stare Bojanowo,found,51.99598,16.58497,52.00_16.50
+42689,Przysieka Stara,found,52.03627,16.60437,52.00_16.50
+42697,Kąkolewo,found,51.85782,16.68663,51.75_16.75
+42754,Leszno Grzybowo,found,51.86025,16.6121,51.75_16.50
+42770,Pawłowice,found,51.8198,16.7592,51.75_16.75
+42788,Poniec,found,51.76153,16.8081,51.75_16.75
+42796,Dzięczyn,found,51.75724,16.85477,51.75_16.75
+42820,Karzec,found,51.75476,16.90434,51.75_17.00
+42838,Krobia,found,51.75901,16.97151,51.75_17.00
+42853,Rydzyna,found,51.77126,16.64642,51.75_16.75
+42861,Kaczkowo,found,51.74262,16.68102,51.75_16.75
+42879,Lasocice,found,51.81589,16.48595,51.75_16.50
+42887,Wschowa,found,51.7939,16.31669,51.75_16.25
+42937,Stare Drzewce,found,51.7767,16.1957,51.75_16.25
+42952,Wilkowice,found,51.88674,16.54122,52.00_16.50
+42960,Krzycko Wielkie,found,51.90421,16.45255,52.00_16.50
+42978,Włoszakowice,found,51.93274,16.37368,52.00_16.25
+43000,Wolsztyn,found,52.11145,16.10831,52.00_16.00
+43026,Rostarzewo,found,52.13495,16.20701,52.25_16.25
+43034,Tłoki,found,52.11626,16.17232,52.00_16.25
+43042,Rakoniewice,found,52.13829,16.26397,52.25_16.25
+43059,Drzymałowo,found,52.15695,16.29694,52.25_16.25
+43067,Ruchocice,found,52.17727,16.3418,52.25_16.25
+43075,Ptaszkowo,found,52.22918,16.44137,52.25_16.50
+43091,Grodzisk Wielkopolski,found,52.23047,16.36389,52.25_16.25
+43125,Granowo,found,52.22543,16.53124,52.25_16.50
+43133,Strykowo Poznańskie,found,52.24345,16.61366,52.25_16.50
+43190,Powodowo,found,52.12331,16.05452,52.00_16.00
+43265,Wroniawy,found,52.05982,16.16499,52.00_16.25
+43273,Nowy Widzim,found,52.0807,16.14273,52.00_16.25
+43281,Nowy Solec,found,52.0306,16.19502,52.00_16.25
+43299,Nowawieś Mochy,found,52.01462,16.21608,52.00_16.25
+43323,Perkowo,found,52.00363,16.26961,52.00_16.25
+43331,Błotnica,found,51.993,16.30047,52.00_16.25
+43349,Starkowo,found,51.97899,16.31233,52.00_16.25
+43356,Boszkowo,found,51.96088,16.33532,52.00_16.25
+43406,Kościan,found,52.0778,16.64056,52.00_16.75
+43430,Oborzyska Stare,found,52.11046,16.70126,52.00_16.75
+43448,Czempiń,found,52.13852,16.7519,52.25_16.75
+44008,Krotoszyn,found,51.70168,17.42619,51.75_17.50
+44040,Biadki,found,51.67735,17.56578,51.75_17.50
+44057,Gorzupia,found,51.69184,17.50413,51.75_17.50
+44073,Łąkociny,found,51.65678,17.66895,51.75_17.75
+4408,Koszalin,found,54.19068,16.16972,54.25_16.25
+44081,Daniszyn,found,51.66746,17.61427,51.75_17.50
+44115,Dzierżanów Wielkopolski,found,51.71217,17.35372,51.75_17.25
+44123,Kuklinów,found,51.71916,17.31883,51.75_17.25
+44131,Kobylin,found,51.72006,17.22387,51.75_17.25
+44156,Czeluścin,found,51.72793,17.16381,51.75_17.25
+4416,Mścice,found,54.21427,16.07328,54.25_16.00
+44164,Pępowo,found,51.73706,17.11271,51.75_17.00
+44172,Włostowo,found,51.75283,17.02622,51.75_17.00
+44180,Zduny,found,51.64642,17.36627,51.75_17.25
+44222,Cieszków,found,51.63136,17.35262,51.75_17.25
+4424,Będzino,found,54.21119,15.99278,54.25_16.00
+44305,Rawicz,found,51.60925,16.83944,51.50_16.75
+4440,Słowienkowo,found,54.20718,15.94197,54.25_16.00
+44420,Żmigród,found,51.47533,16.90187,51.50_17.00
+44438,Garbce,found,51.51256,16.89026,51.50_17.00
+44453,Korzeńsko,found,51.5446,16.87224,51.50_16.75
+44511,Bojanowo,found,51.70068,16.744,51.75_16.75
+44529,Zaborowice,not_found,,,
+44537,Borszyn Wielki,not_found,,,
+44545,Borszyn Mały,not_found,,,
+44552,Góra Śląska,not_found,,,
+4457,Miłogoszcz,found,54.20532,15.90938,54.25_16.00
+4465,Tymień,found,54.20537,15.84533,54.25_15.75
+44701,Jarocin,found,51.96831,17.49472,52.00_17.50
+44727,Radlin Wielkopolski,found,52.03354,17.49947,52.00_17.50
+44735,Mieszków,found,52.02316,17.44059,52.00_17.50
+44750,Żerków,found,52.06984,17.49765,52.00_17.50
+44768,Orzechowo,found,52.12691,17.47782,52.25_17.50
+44776,Miłosław,found,52.20884,17.47677,52.25_17.50
+44784,Książno,found,52.24573,17.49345,52.25_17.50
+44792,Chwalibogowo,found,52.28324,17.52505,52.25_17.50
+4481,Skibno,found,54.24951,16.30469,54.25_16.25
+44826,Witaszyce,found,51.93603,17.56278,52.00_17.50
+44834,Kotlin,found,51.9146,17.64896,52.00_17.75
+44842,Pleszew,found,51.89259,17.73222,52.00_17.75
+44859,Taczanów,found,51.84096,17.75614,51.75_17.75
+44867,Bronów,found,51.7945,17.77431,51.75_17.75
+44883,Biniew,found,51.73895,17.7924,51.75_17.75
+4499,Wiekowo,found,54.30427,16.38812,54.25_16.50
+45203,Nowe Skalmierzyce,found,51.70806,17.99791,51.75_18.00
+45229,Ociąż,found,51.70205,17.93355,51.75_18.00
+45245,Kalisz,found,51.74283,18.07137,51.75_18.00
+45278,Kalisz Szczypiorno,found,51.72593,18.02727,51.75_18.00
+45294,Kalisz Winiary,found,51.73349,18.14132,51.75_18.25
+45310,Opatówek,found,51.74337,18.22747,51.75_18.25
+45328,Radliczyce,found,51.72326,18.35003,51.75_18.25
+45336,Skalmierz,found,51.69729,18.43026,51.75_18.50
+45344,Błaszki,found,51.67368,18.47109,51.75_18.50
+45351,Sędzice,found,51.62889,18.57001,51.75_18.50
+45401,Kępno,found,51.29195,18.00141,51.25_18.00
+45468,Domanin,found,51.34436,17.99533,51.25_18.00
+45476,Ostrzeszów,found,51.42952,17.94056,51.50_18.00
+45526,Niedźwiedź Wielkopolski,found,51.48595,17.88373,51.50_18.00
+4556,Miastko,found,53.99833,16.96535,54.00_17.00
+45617,Wieruszów Miasto,found,51.29955,18.16459,51.25_18.25
+4564,Słosinko,found,53.94158,16.9773,54.00_17.00
+45674,Wieluń Dąbrowa,found,51.23964,18.55021,51.25_18.50
+45682,Wieluń,found,51.22353,18.58249,51.25_18.50
+45690,Pątnów Wieluński,found,51.16052,18.63369,51.25_18.75
+4572,Kawcze,found,54.07195,16.88389,54.00_17.00
+45724,Słupia,found,51.25196,18.04129,51.25_18.00
+45732,Łęka Opatowska,found,51.21718,18.09154,51.25_18.00
+45815,Syców,not_found,,,
+45823,Stradomia,not_found,,,
+45906,Ostrów Wielkopolski,found,51.64923,17.80524,51.75_17.75
+45963,Ostrów Wielkopolski Gorzyce,found,51.64749,17.73146,51.75_17.75
+45971,Czekanów,found,51.68547,17.8606,51.75_17.75
+4598,Przytocko,found,54.12331,16.85747,54.00_16.75
+45989,Janków Przygodzki,found,51.60919,17.8096,51.50_17.75
+46003,Przygodzice,found,51.56996,17.83,51.50_17.75
+46011,Antonin,found,51.5125,17.86118,51.50_17.75
+46037,Topola-Osiedle,found,51.61285,17.7619,51.50_17.75
+46045,Tarchały Wielkie,found,51.58699,17.70146,51.50_17.75
+46052,Odolanów,found,51.57459,17.66772,51.50_17.75
+46060,Garki,found,51.53988,17.64868,51.50_17.75
+46078,Granowiec,found,51.51168,17.64518,51.50_17.75
+46086,Sośnie Ostrowskie,found,51.47154,17.63945,51.50_17.75
+46094,Pawłów Wielkopolski,found,51.42185,17.65472,51.50_17.75
+46128,Międzybórz Sycowski,not_found,,,
+46136,Bukowina Sycowska,found,51.38817,17.58322,51.50_17.50
+46201,Koźmin Wielkopolski,found,51.83197,17.44375,51.75_17.50
+4622,Ciecholub,found,54.17253,16.88774,54.25_17.00
+46227,Obra Stara,found,51.88729,17.44929,52.00_17.50
+46235,Golina,found,51.90627,17.4596,52.00_17.50
+46243,Wolenice,found,51.76523,17.43715,51.75_17.50
+46250,Bożacin,found,51.73241,17.43393,51.75_17.50
+4630,Biesowice,found,54.19358,16.88778,54.25_17.00
+46409,Łódź Widzew,found,51.7631,19.54381,51.75_19.50
+46433,Łódź Niciarniana,found,51.76682,19.50744,51.75_19.50
+46458,Łódź Fabryczna,found,51.76955,19.46961,51.75_19.50
+46466,Bedoń,found,51.732,19.64235,51.75_19.75
+4648,Kępka,found,54.21618,16.89738,54.25_17.00
+46490,Łódź Andrzejów,found,51.74103,19.61715,51.75_19.50
+46516,Gałkówek,found,51.72982,19.73182,51.75_19.75
+46524,Justynów,found,51.73086,19.68352,51.75_19.75
+46532,Żakowice,found,51.73218,19.791,51.75_19.75
+46565,Łódź Chojny,found,51.72641,19.4842,51.75_19.50
+46573,Łódź Lublinek,found,51.72091,19.35928,51.75_19.25
+46581,Pabianice,found,51.66093,19.32498,51.75_19.25
+46615,Chechło,found,51.64495,19.28652,51.75_19.25
+46649,Łask,found,51.60374,19.11179,51.50_19.00
+46656,Borszewice,found,51.60975,19.03566,51.50_19.00
+46706,Łódź Kaliska,found,51.75782,19.43054,51.75_19.50
+46789,Łódź Żabieniec,found,51.79355,19.40702,51.75_19.50
+46805,Zgierz,found,51.84946,19.42579,51.75_19.50
+46813,Zgierz Północ,found,51.86915,19.38375,51.75_19.50
+46821,Zgierz Kontrewers,found,51.8648,19.34032,51.75_19.25
+46839,Grotniki,found,51.88724,19.31104,52.00_19.25
+46847,Stryków,found,51.91058,19.59342,52.00_19.50
+46854,Bratoszewice,found,51.93851,19.65279,52.00_19.75
+46862,Głowno,found,51.9614,19.70302,52.00_19.75
+46870,Domaniewice,found,52.02057,19.82106,52.00_19.75
+46888,Grudze,not_found,,,
+46912,Kamień Łowicki,found,51.9887,19.75315,52.00_19.75
+46920,Swędów,found,51.9061,19.5406,52.00_19.50
+46938,Glinnik,found,51.88694,19.4972,52.00_19.50
+46946,Smardzew,found,51.87098,19.46748,51.75_19.50
+4697,Gałęzinowo,found,54.52297,16.93974,54.50_17.00
+47001,Skierniewice,found,51.96762,20.15144,52.00_20.25
+47035,Skierniewice Rawka,found,51.97759,20.2213,52.00_20.25
+4705,Słupsk,found,54.46822,17.01645,54.50_17.00
+4713,Kobylnica Słupska,found,54.44244,16.98602,54.50_17.00
+4721,Widzino,found,54.42874,16.96262,54.50_17.00
+47258,Koluszki,found,51.74347,19.81845,51.75_19.75
+47282,Żakowice Południowe,found,51.73013,19.78627,51.75_19.75
+47316,Rogów,found,51.8183,19.88652,51.75_20.00
+47324,Wągry,found,51.79105,19.84927,51.75_19.75
+47332,Przyłęk Duży,found,51.84097,19.91736,51.75_20.00
+47340,Krosnowa,found,51.86341,19.9232,51.75_20.00
+47357,Lipce Reymontowskie,found,51.90523,19.94324,52.00_20.00
+47365,Płyćwia,found,51.91756,20.00346,52.00_20.00
+47373,Maków,found,51.94224,20.04563,52.00_20.00
+47381,Dąbrowice Skierniewickie,found,51.93337,20.10231,52.00_20.00
+4739,Słonowice,found,54.38366,16.92663,54.50_17.00
+47399,Baby,found,51.53693,19.71676,51.50_19.75
+47415,Chrusty Nowe,found,51.69487,19.79433,51.75_19.75
+47423,Rokiciny,found,51.66755,19.78068,51.75_19.75
+47431,Łaznów,found,51.6312,19.75485,51.75_19.75
+47449,Wolbórka,found,51.59331,19.72347,51.50_19.75
+4747,Wrząca Pomorska,found,54.34346,16.91721,54.25_17.00
+47506,Słotwiny,found,51.72261,19.8387,51.75_19.75
+47548,Wykno,found,51.66064,19.90464,51.75_20.00
+47555,Zaosie,found,51.63355,19.93357,51.75_20.00
+47563,Skrzynki,found,51.60219,19.96697,51.50_20.00
+47605,Tomaszów Mazowiecki,found,51.54694,20.03362,51.50_20.00
+47704,Piotrków Trybunalski,found,51.41047,19.68464,51.50_19.75
+47738,Milejów,found,51.35533,19.67571,51.25_19.75
+47746,Jarosty,found,51.46153,19.69314,51.50_19.75
+47787,Moszczenica,found,51.50348,19.70042,51.50_19.75
+47795,Rozprza,found,51.30159,19.66014,51.25_19.75
+47803,Luciążanka,found,51.27722,19.64817,51.25_19.75
+47811,Wilkoszewice,found,51.25159,19.63043,51.25_19.75
+47829,Gorzkowice,found,51.21829,19.60324,51.25_19.50
+47837,Gorzędów,found,51.19705,19.54402,51.25_19.50
+47845,Kamieńsk,found,51.1863,19.49914,51.25_19.50
+47852,Gomunice,found,51.16356,19.48679,51.25_19.50
+47860,Dobryszyce koło Radomska,found,51.12429,19.44432,51.00_19.50
+47878,Bobry,found,51.02872,19.40482,51.00_19.50
+47886,Radomsko,found,51.07453,19.43761,51.00_19.50
+48009,Skarżysko-Kamienna,found,51.11619,20.88201,51.00_21.00
+48033,Skarżysko Kościelne,found,51.12215,20.91766,51.00_21.00
+48058,Skarżysko Zachodnie,found,51.10044,20.85957,51.00_20.75
+48082,Szydłowiec,found,51.208,20.92345,51.25_21.00
+48124,Lipowe Pole,found,51.15524,20.90109,51.25_21.00
+48132,Marcinków,found,51.09333,20.97998,51.00_21.00
+48165,Wąchock,found,51.07971,21.01635,51.00_21.00
+48173,Starachowice,found,51.05153,21.05805,51.00_21.00
+48181,Starachowice Wschodnie,found,51.04191,21.07879,51.00_21.00
+48199,Starachowice Michałów,found,51.01501,21.10845,51.00_21.00
+48231,Suchedniów,found,51.04656,20.8497,51.00_20.75
+48249,Suchedniów Północny,found,51.06528,20.84915,51.00_20.75
+48264,Berezów,found,51.0234,20.83576,51.00_20.75
+48272,Bliżyn,found,51.11044,20.75729,51.00_20.75
+48298,Gilów,found,51.1199,20.72883,51.00_20.75
+48306,Brzask,found,51.09723,20.80321,51.00_20.75
+48314,Skarżysko Milica,found,51.10809,20.85059,51.00_20.75
+48355,Radom Główny,found,51.39092,21.15538,51.50_21.25
+48363,Radom Stara Wola,found,51.43931,21.18485,51.50_21.25
+48371,Lesiów,found,51.47922,21.19373,51.50_21.25
+48413,Trablice,found,51.34948,21.10111,51.25_21.00
+48421,Bartodzieje,found,51.52513,21.17802,51.50_21.25
+48447,Wola Bierwiecka,found,51.54319,21.17731,51.50_21.25
+48454,Wolanów,found,51.35329,21.00017,51.25_21.00
+48462,Radom Potkanów,found,51.35297,21.10211,51.25_21.00
+48470,Kończyce Radomskie,found,51.3491,21.04534,51.25_21.00
+48504,Warka,found,51.79385,21.16867,51.75_21.25
+48520,Dobieszyn,found,51.63104,21.17635,51.75_21.25
+4853,Sycewice,found,54.41466,16.8501,54.50_16.75
+48546,Grabów nad Pilicą,found,51.74208,21.18211,51.75_21.25
+48561,Strzyżyna,found,51.69365,21.17269,51.75_21.25
+48587,Kruszyna,found,51.57983,21.17897,51.50_21.25
+48595,Chynów,found,51.90273,21.10069,52.00_21.00
+4861,Reblino,found,54.43066,16.91823,54.50_17.00
+48611,Sułkowice,found,51.92696,21.09235,52.00_21.00
+48629,Krężel,found,51.87153,21.11141,51.75_21.00
+48637,Michalczew,found,51.84388,21.12089,51.75_21.00
+48645,Gośniewice,found,51.81629,21.13986,51.75_21.25
+48702,Pionki,found,51.47978,21.46203,51.50_21.50
+48736,Pionki Zachodnie,found,51.47193,21.44126,51.50_21.50
+48744,Jedlnia Kościelna,found,51.45512,21.40778,51.50_21.50
+48751,Jedlnia Letnisko,found,51.42966,21.32764,51.50_21.25
+48769,Antoniówka,found,51.42479,21.27882,51.50_21.25
+48777,Rajec Poduchowny,found,51.41507,21.2534,51.50_21.25
+48785,Żytkowice,found,51.483,21.55654,51.50_21.50
+4879,Wrześnica,found,54.40294,16.77819,54.50_16.75
+48801,Przysucha,found,51.37775,20.65972,51.50_20.75
+48827,Drzewica,found,51.43699,20.4657,51.50_20.50
+48835,Smogorzów Przysuski,found,51.39491,20.60516,51.50_20.50
+48843,Zygmuntów,found,51.40874,20.57183,51.50_20.50
+48850,Bieliny Opoczyńskie,found,51.424,20.50207,51.50_20.50
+48868,Dęba Opoczyńska,found,51.48192,20.25828,51.50_20.25
+4887,Jezierzyce Słupskie,found,54.50429,17.12187,54.50_17.00
+48884,Tomaszów Mazowiecki Białobrzegi,found,51.52453,20.06602,51.50_20.00
+48892,Antoniów,found,51.4758,20.19835,51.50_20.25
+48918,Brzustów,found,51.4935,20.1467,51.50_20.25
+4895,Damnica,found,54.4976,17.2733,54.50_17.25
+48959,Opoczno Południe,found,51.35918,20.23244,51.25_20.25
+49049,Wieniawa,found,51.36347,20.78961,51.25_20.75
+49056,Chronów,found,51.35813,20.92988,51.25_21.00
+49064,Podbór,found,51.36045,20.87571,51.25_21.00
+49072,Skrzynno,found,51.36521,20.7214,51.25_20.75
+49106,Jastrząb,found,51.24881,20.98456,51.25_21.00
+4911,Strzyżyno Słupskie,found,54.49093,17.37378,54.50_17.25
+49130,Ruda Wielka,found,51.29254,21.04023,51.25_21.00
+49148,Wola Lipieniecka,found,51.27707,21.02655,51.25_21.00
+49155,Gąsawy Plebańskie,found,51.23181,20.94733,51.25_21.00
+49163,Rożki,found,51.33884,21.05407,51.25_21.00
+49205,Ostrowiec Świętokrzyski,found,50.93299,21.37966,51.00_21.50
+49254,Kunów,found,50.96786,21.29535,51.00_21.25
+49262,Boksycka,found,50.95023,21.32207,51.00_21.25
+49270,Staw Kunowski,found,51.00528,21.24566,51.00_21.25
+49288,Brody Iłżeckie,found,51.02151,21.2003,51.00_21.25
+4929,Głuszyno Pomorskie,found,54.48988,17.42389,54.50_17.50
+49296,Styków Iłżecki,found,51.01086,21.15137,51.00_21.25
+49320,Bodzechów,found,50.91347,21.4344,51.00_21.50
+49346,Brzóstowa,found,50.89837,21.48288,51.00_21.50
+49353,Ćmielów,found,50.88787,21.52921,51.00_21.50
+4937,Potęgowo,found,54.48495,17.4881,54.50_17.50
+49437,Jasice,found,50.85245,21.62762,50.75_21.75
+49445,Drygulec,found,50.87563,21.57818,51.00_21.50
+4945,Kępice,found,54.24148,16.89068,54.25_17.00
+49452,Jakubowice,found,50.81093,21.66479,50.75_21.75
+49502,Końskie,found,51.1902,20.42285,51.25_20.50
+49510,Czesławice,found,51.30764,22.263,51.25_22.25
+4952,Ustka,found,54.57825,16.86215,54.50_16.75
+49536,Kornica,found,51.21693,20.40519,51.25_20.50
+49544,Stąporków,found,51.14351,20.57355,51.25_20.50
+49551,Wąsosz Konecki,found,51.14517,20.47762,51.25_20.50
+49577,Czarniecka Góra,found,51.14368,20.51855,51.25_20.50
+49585,Sołtyków,found,51.138,20.69092,51.25_20.75
+49619,Wólka Plebańska,found,51.15337,20.63206,51.25_20.75
+49700,Opoczno,found,51.37286,20.27151,51.25_20.25
+49726,Słomianka,found,51.40182,20.20375,51.50_20.25
+49734,Szadkowice,found,51.41965,20.16846,51.50_20.25
+49742,Bratków,found,51.45537,20.115,51.50_20.00
+49759,Jeleń,found,51.50205,20.07299,51.50_20.00
+49767,Petrykozy,found,51.29552,20.3634,51.25_20.25
+49775,Sitowa,found,51.33895,20.32443,51.25_20.25
+4978,Charnowo Słupskie,found,54.53193,16.92043,54.50_17.00
+49783,Ruda Białaczowska,found,51.26236,20.38235,51.25_20.50
+49809,Dęblin,found,51.57978,21.83177,51.50_21.75
+49841,Rokitnia Stara,found,51.61202,21.79828,51.50_21.75
+4986,Strzelinko,found,54.51306,16.96322,54.50_17.00
+49882,Leopoldów,found,51.66825,22.01257,51.75_22.00
+49890,Grabów Szlachecki,found,51.70383,22.09664,51.75_22.00
+49916,Zajezierze koło Dęblina,found,51.54205,21.81726,51.50_21.75
+50005,Puławy Azoty,found,51.47502,21.94909,51.50_22.00
+50013,Puławy Chemia,found,51.44651,21.96827,51.50_22.00
+50021,Puławy Miasto,found,51.42779,21.98423,51.50_22.00
+50039,Puławy,found,51.41046,22.01142,51.50_22.00
+50047,Skoki-Borowa,found,51.54014,21.84841,51.50_21.75
+50054,Gołąb,found,51.50529,21.90995,51.50_22.00
+50088,Końskowola,found,51.39847,22.04831,51.50_22.00
+50104,Nałęczów,found,51.31804,22.21318,51.25_22.25
+50138,Sadurki,found,51.28627,22.2844,51.25_22.25
+50146,Miłocin Lubelski,found,51.26893,22.31226,51.25_22.25
+50153,Motycz,found,51.22142,22.4235,51.25_22.50
+50161,Motycz Leśny,found,51.23779,22.37216,51.25_22.25
+50179,Klementowice,found,51.36271,22.11017,51.25_22.00
+50195,Łopatki,found,51.32971,22.15153,51.25_22.25
+50203,Bąkowiec,found,51.51783,21.7255,51.50_21.75
+50286,Garbatka Letnisko,found,51.4948,21.63006,51.50_21.75
+50468,Lublin Północny,found,51.24228,22.59954,51.25_22.50
+50484,Świdnik Miasto,found,51.2238,22.69492,51.25_22.75
+50492,Świdnik Wschód,found,51.22104,22.71438,51.25_22.75
+50500,Lublin Główny,found,51.23129,22.56896,51.25_22.50
+50518,Podzamcze,found,51.20968,22.78742,51.25_22.75
+50542,Stasin Polny,found,51.21326,22.4737,51.25_22.50
+50609,Lubartów,found,51.44564,22.60823,51.50_22.50
+50617,Wandzin,found,51.39848,22.6299,51.50_22.75
+50625,Bystrzyca koło Lublina,found,51.34939,22.63866,51.25_22.75
+50633,Ciecierzyn,found,51.31894,22.60813,51.25_22.50
+50641,Rudnik,found,51.28764,22.62254,51.25_22.50
+50658,Jaszczów,found,51.20212,22.91061,51.25_23.00
+50666,Trawniki,found,51.13637,22.99259,51.25_23.00
+50674,Biskupice,found,51.16056,22.94748,51.25_23.00
+50682,Minkowice,found,51.21733,22.76406,51.25_22.75
+50690,Dominów,found,51.21232,22.84359,51.25_22.75
+50807,Rejowiec,found,51.1177,23.23834,51.00_23.25
+50831,Wólka Kańska,found,51.12841,23.06641,51.25_23.00
+50856,Kanie,found,51.12465,23.10407,51.00_23.00
+50864,Zalesie Krasieńskie,found,51.1217,23.16646,51.00_23.25
+50906,Chełm,found,51.14132,23.4942,51.25_23.50
+50930,Zawadówka,found,51.12411,23.35503,51.00_23.25
+50948,Chełm Miasto,found,51.13805,23.45832,51.25_23.50
+5108,Sławno,found,54.35567,16.66963,54.25_16.75
+51102,Dorohusk,found,51.17208,23.78418,51.25_23.75
+51177,Krasnystaw Miasto,found,50.98504,23.18295,51.00_23.25
+51219,Krasnystaw Fabryczny,found,51.02442,23.18273,51.00_23.25
+51227,Tarzymiechy,found,50.85457,23.12208,50.75_23.00
+51235,Żulin,found,51.06188,23.17198,51.00_23.25
+51300,Niedrzwica,found,51.11405,22.37661,51.00_22.50
+5132,Korzybie,found,54.29652,16.87384,54.25_16.75
+51326,Niedrzwica Kościelna,found,51.07977,22.36371,51.00_22.25
+51334,Leśniczówka,found,51.04954,22.35665,51.00_22.25
+51342,Wilkołaz Wieś,found,51.00702,22.336,51.00_22.25
+51359,Wilkołaz,found,50.98612,22.32943,51.00_22.25
+51367,Pułankowice,found,50.95908,22.30639,51.00_22.25
+51375,Lublin Zemborzyce,found,51.1715,22.50289,51.25_22.50
+51383,Krężnica Jara,found,51.15319,22.46634,51.25_22.50
+51391,Majdan,ambiguous,,,
+5140,Karwice,found,54.34502,16.53526,54.25_16.50
+51508,Kraśnik,found,50.92965,22.28299,51.00_22.25
+51532,Szastarka,found,50.85332,22.33184,50.75_22.25
+51540,Sulów,found,50.9054,22.33327,51.00_22.25
+51557,Polichna Kraśnicka,found,50.83106,22.30648,50.75_22.25
+5157,Darłowo,found,54.41698,16.40439,54.50_16.50
+51573,Rzeczyca-Kolonia,found,50.84168,22.26714,50.75_22.25
+5165,Sińczyca,found,54.3995,16.48744,54.50_16.50
+5173,Nowy Jarosław,found,54.39247,16.52586,54.50_16.50
+51805,Węgliniec,found,51.2901,15.22297,51.25_15.25
+5181,Boleszewo,found,54.3727,16.5841,54.25_16.50
+51821,Stary Węgliniec,found,51.30765,15.1951,51.25_15.25
+51839,Zagajnik,found,51.27012,15.29948,51.25_15.25
+51847,Zgorzelec,found,51.14017,15.00304,51.25_15.00
+51862,Zgorzelec Miasto,found,51.1548,15.02012,51.25_15.00
+51920,Gierałtów Wykroty,found,51.21681,15.28457,51.25_15.25
+51938,Gierałtów,found,51.19206,15.29986,51.25_15.25
+51946,Pieńsk,found,51.24521,15.04689,51.25_15.00
+51953,Lasów,found,51.22519,15.0351,51.25_15.00
+51961,Jędrzychowice,found,51.17409,15.01773,51.25_15.00
+51995,Jerzmanki,found,51.12776,15.06096,51.25_15.00
+52027,Ruszów,found,51.40106,15.17663,51.50_15.25
+52035,Jagodzin,found,51.35588,15.17027,51.25_15.25
+52043,Okrąglica,found,51.4372,15.18161,51.50_15.25
+52100,Zebrzydowa,found,51.25468,15.38917,51.25_15.50
+52357,Gryfów Śląski,found,51.03398,15.42898,51.00_15.50
+52365,Rębiszów,found,50.94822,15.45603,51.00_15.50
+52373,Młyńsko,found,50.98954,15.45045,51.00_15.50
+52381,Proszówka,found,51.01002,15.42454,51.00_15.50
+52415,Mirsk,found,50.97316,15.38033,51.00_15.50
+52423,Mroczkowice,found,50.94752,15.36166,51.00_15.25
+52431,Orłowice,found,50.93183,15.35211,51.00_15.25
+52449,Świeradów-Zdrój,found,50.91143,15.34351,51.00_15.25
+52506,Lubań Śląski,found,51.11136,15.29354,51.00_15.25
+52522,Zaręba,found,51.09812,15.21957,51.00_15.25
+52530,Batowice Lubańskie,found,51.09085,15.1557,51.00_15.25
+5256,Lębork,found,54.53362,17.75024,54.50_17.75
+52589,Olszyna Lubańska,found,51.06969,15.38065,51.00_15.50
+52597,Ubocze,found,51.05632,15.42003,51.00_15.50
+52902,Miłkowice,found,51.25556,16.05461,51.25_16.00
+53009,Legnica,found,51.21409,16.16965,51.25_16.25
+53124,Szczedrzykowice,found,51.21515,16.35069,51.25_16.25
+53132,Jaśkowice Legnickie,found,51.2151,16.31414,51.25_16.25
+53165,Legnica Piekary,found,51.20168,16.19797,51.25_16.25
+53231,Raszówka,found,51.30153,16.18164,51.25_16.25
+53249,Rzeszotary,found,51.24962,16.16585,51.25_16.25
+53264,Gorzelin,found,51.32832,16.18104,51.25_16.25
+53272,Chróstnik,found,51.3554,16.18093,51.25_16.25
+53280,Lubin,found,51.39578,16.19344,51.50_16.25
+53330,Rynarcice,found,51.47255,16.22737,51.50_16.25
+53405,Malczyce,found,51.21569,16.48597,51.25_16.50
+53553,Jawor,found,51.05505,16.19844,51.00_16.25
+53587,Przybyłowice,found,51.12514,16.15869,51.25_16.25
+53611,Stary Jawor,found,51.07898,16.16124,51.00_16.25
+5363,Pogorzelice,found,54.50407,17.64325,54.50_17.75
+5371,Leśnice,found,54.51393,17.66886,54.50_17.75
+53850,Bolesławiec,found,51.26608,15.56953,51.25_15.50
+53868,Tomaszów Bolesławiecki,found,51.28608,15.68007,51.25_15.75
+54007,Chojnów,found,51.27769,15.93766,51.25_16.00
+54031,Okmiany,found,51.27096,15.77857,51.25_15.75
+54056,Osetnica,found,51.26181,15.84727,51.25_15.75
+54064,Biała Górna,found,51.29751,15.92847,51.25_16.00
+5413,Godętowo,found,54.58192,17.86323,54.50_17.75
+54205,Rokitki,found,51.33543,15.89325,51.25_16.00
+5421,Bożepole Wielkie,found,54.56885,17.96776,54.50_18.00
+54239,Modła,found,51.37568,15.81342,51.50_15.75
+54247,Studzianka,found,51.42708,15.69509,51.50_15.75
+54254,Wierzbowa Śląska,found,51.39694,15.75878,51.50_15.75
+54262,Chocianów,found,51.41642,15.91207,51.50_16.00
+5439,Strzebielino Morskie,found,54.56289,18.02879,54.50_18.00
+54403,Jaworzyna Śląska,found,50.91249,16.42888,51.00_16.50
+54429,Stanowice,found,50.92994,16.37488,51.00_16.25
+5447,Luzino,found,54.56695,18.10257,54.50_18.00
+54528,Świebodzice,found,50.85997,16.33505,50.75_16.25
+54544,Wałbrzych Szczawienko,found,50.81639,16.30271,50.75_16.25
+54551,Wałbrzych Miasto,found,50.78623,16.28523,50.75_16.25
+54619,Żarów,found,50.9395,16.49278,51.00_16.50
+54627,Imbramowice,found,50.96337,16.57814,51.00_16.50
+54692,Bolesławice Świdnickie,found,50.88769,16.46463,51.00_16.50
+54700,Świdnica Przedmieście,found,50.83504,16.50391,50.75_16.50
+54759,Bystrzyca Górna,found,50.78129,16.45613,50.75_16.50
+54767,Lubachów,found,50.77431,16.43454,50.75_16.50
+54775,Zagórze Śląskie,found,50.75374,16.4036,50.75_16.50
+54783,Jugowice,found,50.73213,16.40531,50.75_16.50
+54817,Świdnica Miasto,found,50.84122,16.48151,50.75_16.50
+54825,Pszenno,found,50.85604,16.53016,50.75_16.50
+54833,Marcinowice Świdnickie,found,50.87687,16.58681,51.00_16.50
+54858,Szczepanów,found,50.89833,16.62518,51.00_16.75
+54866,Strzelce Świdnickie,found,50.91099,16.66099,51.00_16.75
+54908,Dzierżoniów Śląski,found,50.72424,16.64091,50.75_16.75
+54940,Bielawa Zachodnia,found,50.68587,16.60672,50.75_16.50
+54973,Mościsko Dzierżoniowskie,found,50.77206,16.5804,50.75_16.50
+54981,Krzyżowa,found,50.79394,16.5301,50.75_16.50
+54999,Piława Górna,found,50.67877,16.77326,50.75_16.75
+55103,Wałbrzych Główny,found,50.74339,16.28069,50.75_16.25
+55145,Jedlina-Zdrój,found,50.71154,16.34302,50.75_16.25
+55178,Jedlina-Zdrój Borowa,found,50.7299,16.3221,50.75_16.25
+55186,Głuszyca,found,50.68787,16.35399,50.75_16.25
+55194,Bartnica,found,50.64194,16.40795,50.75_16.50
+55210,Głuszyca Górna,found,50.67285,16.37139,50.75_16.25
+55228,Boguszów-Gorce,found,50.75038,16.20172,50.75_16.25
+55251,Boguszów-Gorce Wschód,found,50.74792,16.22176,50.75_16.25
+55269,Boguszów-Gorce Zachód,found,50.76238,16.16723,50.75_16.25
+55277,Kamienna Góra,found,50.78525,16.02282,50.75_16.00
+55327,Wałbrzych Fabryczny,found,50.76139,16.26705,50.75_16.25
+55491,Błażkowa,found,50.74424,15.99003,50.75_16.00
+55509,Lubawka,found,50.70585,16.00304,50.75_16.00
+55608,Marciszów,found,50.8515,16.0076,50.75_16.00
+55632,Sędzisław,found,50.81342,16.06985,50.75_16.00
+55657,Witków Śląski,found,50.79383,16.12747,50.75_16.25
+55665,Janowice Wielkie,found,50.8785,15.91876,51.00_16.00
+55673,Ciechanowice,found,50.86542,15.97986,50.75_16.00
+55806,Jelenia Góra,found,50.90259,15.75599,51.00_15.75
+55848,Stara Kamienica,found,50.91399,15.56591,51.00_15.50
+55855,Kwieciszowice,found,50.92421,15.50368,51.00_15.50
+55863,Rybnica,found,50.91048,15.64584,51.00_15.75
+55954,Wojanów,found,50.88475,15.82129,51.00_15.75
+55962,Trzcińsko,found,50.88322,15.87203,51.00_15.75
+55970,Mysłakowice,found,50.83533,15.78802,50.75_15.75
+55988,Mysłakowice Orzeł,found,50.82508,15.78641,50.75_15.75
+56010,Miłków,found,50.80985,15.76389,50.75_15.75
+56028,Karpacz,found,50.7825,15.76165,50.75_15.75
+56036,Łomnica,found,50.86237,15.79778,50.75_15.75
+56051,Łomnica Dolna,found,50.87816,15.80127,51.00_15.75
+56069,Łomnica Średnia,found,50.88682,15.79441,51.00_15.75
+56077,Jelenia Góra Zachodnia,found,50.9006,15.71946,51.00_15.75
+56093,Jelenia Góra Cieplice,found,50.86975,15.68524,50.75_15.75
+56119,Jelenia Góra Orle,found,50.86399,15.65736,50.75_15.75
+56127,Jelenia Góra Sobieszów,found,50.85173,15.64529,50.75_15.75
+56135,Piechowice Dolne,found,50.85042,15.61667,50.75_15.50
+56143,Piechowice,found,50.85172,15.59147,50.75_15.50
+56150,Górzyniec,found,50.8602,15.56759,50.75_15.50
+56168,Szklarska Poręba Dolna,found,50.84836,15.55696,50.75_15.50
+56176,Szklarska Poręba Średnia,found,50.83847,15.53998,50.75_15.50
+56184,Szklarska Poręba Górna,found,50.83261,15.51868,50.75_15.50
+56226,Polana Jakuszycka,found,50.81463,15.42952,50.75_15.50
+56309,Strzegom,found,50.97457,16.35895,51.00_16.25
+56358,Rogoźnica,found,51.01453,16.30193,51.00_16.25
+56366,Goczałków,found,51.00843,16.32533,51.00_16.25
+56408,Kamieniec Ząbkowicki,found,50.53614,16.89898,50.50_17.00
+56424,Ziębice,found,50.60865,17.03389,50.50_17.00
+56432,Starczów,found,50.56344,16.94676,50.50_17.00
+56457,Henryków,found,50.66308,17.03014,50.75_17.00
+56473,Doboszowice,found,50.50729,16.94269,50.50_17.00
+56481,Bardo Przyłęk,found,50.50952,16.75796,50.50_16.75
+56515,Suszka,found,50.53084,16.82437,50.50_16.75
+56523,Bardo Śląskie,found,50.50485,16.73408,50.50_16.75
+56531,Ławica,found,50.47767,16.67087,50.50_16.75
+56606,Nysa,found,50.47765,17.34195,50.50_17.25
+56622,Nowy Świętów,found,50.37767,17.36956,50.50_17.25
+56655,Nowy Las,found,50.36211,17.41366,50.25_17.50
+56671,Goświnowice,found,50.47852,17.25717,50.50_17.25
+56689,Wójcice,found,50.46841,17.22085,50.50_17.25
+56697,Otmuchów,found,50.47413,17.15256,50.50_17.25
+56705,Otmuchów Jezioro,found,50.48138,17.11057,50.50_17.00
+56713,Paczków,found,50.47842,17.01106,50.50_17.00
+56721,Jasienica Dolna,found,50.50416,17.5039,50.50_17.50
+56739,Budziszowice,found,50.52285,17.53337,50.50_17.50
+56747,Łambinowice,found,50.53763,17.5653,50.50_17.50
+56754,Sowin,found,50.55551,17.60908,50.50_17.50
+56762,Tułowice,found,50.59817,17.64946,50.50_17.75
+56770,Mańkowice,found,50.48915,17.47703,50.50_17.50
+56788,Kubice,found,50.47576,17.44286,50.50_17.50
+56812,Wyszków Śląski,found,50.46645,17.39088,50.50_17.50
+56820,Myśliczyn,found,50.52562,17.32826,50.50_17.25
+56838,Pakosławice,found,50.54529,17.35332,50.50_17.25
+56846,Skoroszyce,found,50.59324,17.37506,50.50_17.50
+56853,Chróścina Nyska,found,50.61677,17.37826,50.50_17.50
+56903,Prudnik,found,50.32918,17.57766,50.25_17.50
+56937,Szybowice,found,50.34459,17.48112,50.25_17.50
+56945,Dytmarów,found,50.32983,17.67656,50.25_17.75
+57109,Głuchołazy,found,50.33044,17.39458,50.25_17.50
+57133,Głuchołazy Miasto,found,50.31662,17.38964,50.25_17.50
+57208,Międzylesie,found,50.14451,16.65499,50.25_16.75
+57307,Kłodzko Główne,found,50.45133,16.65677,50.50_16.75
+57349,Gorzuchów Kłodzki,found,50.48974,16.57179,50.50_16.50
+57356,Bierkowice,found,50.47554,16.60505,50.50_16.50
+57364,Krosnowice Kłodzkie,found,50.39235,16.63689,50.50_16.75
+57380,Gorzanów,found,50.35442,16.64084,50.25_16.75
+57398,Bystrzyca Kłodzka Przedmieście,found,50.28556,16.64699,50.25_16.75
+57414,Bystrzyca Kłodzka,found,50.2969,16.65496,50.25_16.75
+57422,Długopole Zdrój,found,50.23847,16.63786,50.25_16.75
+57430,Domaszków,found,50.21315,16.65524,50.25_16.75
+57448,Roztoki Bystrzyckie,found,50.1877,16.66577,50.25_16.75
+57455,Kłodzko Książek,found,50.4157,16.64092,50.50_16.75
+57463,Kłodzko Miasto,found,50.4346,16.65824,50.50_16.75
+57471,Kłodzko Zagórze,found,50.41503,16.61294,50.50_16.50
+57489,Stary Wielisław,found,50.40518,16.57627,50.50_16.50
+57497,Polanica Zdrój,found,50.39759,16.51441,50.50_16.50
+57513,Szczytna,found,50.40837,16.44979,50.50_16.50
+57521,Duszniki-Zdrój,found,50.40903,16.38581,50.50_16.50
+57547,Lewin Kłodzki,found,50.40554,16.27469,50.50_16.25
+57554,Kudowa-Zdrój,found,50.4298,16.2441,50.50_16.25
+57562,Ołdrzychowice Kłodzkie,not_found,,,
+57570,Trzebieszowice,not_found,,,
+57588,Radochów,not_found,,,
+57612,Lądek-Zdrój,not_found,,,
+57620,Lądek Stójków,not_found,,,
+57638,Stronie Śląskie,not_found,,,
+57646,Żelazno,not_found,,,
+57703,Ząbkowice Śląskie,found,50.5973,16.81277,50.50_16.75
+57901,Ścinawka Średnia,found,50.52636,16.50544,50.50_16.50
+57943,Nowa Ruda,found,50.5773,16.49681,50.50_16.50
+57950,Nowa Ruda Przedmieście,found,50.58842,16.51604,50.50_16.50
+57968,Nowa Ruda Zdrojowisko,found,50.61205,16.50958,50.50_16.50
+57984,Świerki Dolne,found,50.63239,16.4325,50.75_16.50
+58172,Jelcz Miłoszyce,found,51.04457,17.3054,51.00_17.25
+58214,Nadolice Wielkie,found,51.07986,17.25083,51.00_17.25
+58222,Dobrzykowice Wrocławskie,found,51.08755,17.18003,51.00_17.25
+58230,Święta Katarzyna,found,51.02956,17.12314,51.00_17.00
+58255,Zębice Wrocławskie,found,51.00667,17.16207,51.00_17.25
+58263,Lizawice,found,50.97226,17.21439,51.00_17.25
+58271,Oława,found,50.93058,17.29776,51.00_17.25
+58289,Lipki,found,50.89825,17.37252,51.00_17.25
+58297,Siechnice,found,51.03826,17.14254,51.00_17.25
+58313,Zakrzów Kotowice,found,51.03575,17.21007,51.00_17.25
+58321,Czernica Wrocławska,found,51.04968,17.23581,51.00_17.25
+58347,Jelcz-Laskowice,found,51.03702,17.34541,51.00_17.25
+58354,Kopalina,found,51.02108,17.40412,51.00_17.50
+58362,Minkowice Oławskie,found,51.01183,17.45706,51.00_17.50
+58388,Biskupice Oławskie,found,50.99399,17.51554,51.00_17.50
+58412,Kobierzyce,found,50.97426,16.92659,51.00_17.00
+58420,Wierzbice,found,50.96509,16.89923,51.00_17.00
+58438,Pustków Żurawski,found,50.95413,16.85731,51.00_16.75
+58479,Rogów Sobócki,found,50.9341,16.75914,51.00_16.75
+58487,Sobótka,found,50.90532,16.7401,51.00_16.75
+58495,Sobótka Zachodnia,found,50.90784,16.70077,51.00_16.75
+58636,Wrocław Nowy Dwór,found,51.11968,16.95518,51.00_17.00
+58651,Wrocław Mikołajów,found,51.1163,16.99839,51.00_17.00
+58719,Wrocław Osobowice,found,51.16709,16.9966,51.25_17.00
+58743,Wrocław Świniary,found,51.19808,16.96976,51.25_17.00
+58768,Szewce,found,51.21614,16.95408,51.25_17.00
+58776,Pęgów,found,51.24719,16.92712,51.25_17.00
+58784,Oborniki Śląskie,found,51.29961,16.90733,51.25_17.00
+58792,Osola,found,51.33833,16.86563,51.25_16.75
+58826,Skokowa,found,51.38708,16.84894,51.50_16.75
+58867,Wrocław Muchobór,found,51.11114,16.97477,51.00_17.00
+58875,Wrocław Zachodni,found,51.08995,16.9495,51.00_17.00
+58883,Smolec,found,51.07159,16.88196,51.00_17.00
+58925,Sadowice Wrocławskie,found,51.05601,16.82469,51.00_16.75
+58933,Kąty Wrocławskie,found,51.03799,16.74997,51.00_16.75
+58941,Mietków,found,50.98519,16.65609,51.00_16.75
+58966,Wrocław Żerniki,found,51.12615,16.91641,51.25_17.00
+58974,Wrocław Leśnica,found,51.14196,16.86728,51.25_16.75
+58990,Mrozów,found,51.18366,16.79396,51.25_16.75
+5900,Gdynia Główna,found,54.52179,18.52683,54.50_18.50
+59022,Miękinia,found,51.18826,16.73964,51.25_16.75
+59030,Przedmoście Święte,found,51.1905,16.66465,51.25_16.75
+59048,Środa Śląska,found,51.18943,16.60654,51.25_16.50
+59055,Wrocław Kuźniki,found,51.12804,16.95221,51.25_17.00
+59071,Wrocław Pracze,found,51.17002,16.90313,51.25_17.00
+59105,Wrocław Nadodrze,found,51.12566,17.03299,51.25_17.00
+5918,Gdynia Redłowo,found,54.49158,18.53835,54.50_18.50
+59204,Wrocław Sołtysowice,found,51.14255,17.08354,51.25_17.00
+59238,Wrocław Kowale,found,51.13498,17.10017,51.25_17.00
+59246,Wrocław Psie Pole,found,51.15045,17.11854,51.25_17.00
+59253,Wrocław Pawłowice,found,51.16878,17.10838,51.25_17.00
+5926,Gdynia Wzgórze Świętego Maksymiliana,found,54.50762,18.53549,54.50_18.50
+59261,Wrocław Zakrzów,found,51.15874,17.12219,51.25_17.00
+59279,Wrocław Swojczyce,found,51.11586,17.12134,51.00_17.00
+59287,Wrocław Wojnów,found,51.10354,17.15769,51.00_17.25
+59337,Długołęka,found,51.17846,17.19445,51.25_17.25
+5934,Gdynia Orłowo,found,54.47667,18.5488,54.50_18.50
+59345,Borowa Oleśnicka,found,51.18411,17.27609,51.25_17.25
+59352,Siedlec Trzebnicki,found,51.23365,17.11882,51.25_17.00
+59378,Pasikurowice,found,51.20889,17.10961,51.25_17.00
+59386,Brochocin Trzebnicki,found,51.27603,17.09413,51.25_17.00
+59394,Trzebnica,found,51.30404,17.06329,51.25_17.00
+5942,Sopot,found,54.44006,18.56231,54.50_18.50
+59501,Oleśnica,found,51.20066,17.38592,51.25_17.50
+59543,Grabowno Wielkie,found,51.34322,17.40347,51.25_17.50
+59550,Dobroszyce,found,51.27051,17.3638,51.25_17.25
+59576,Oleśnica Rataje,found,51.21651,17.36462,51.25_17.25
+59584,Bierutów,found,51.12844,17.54612,51.25_17.50
+5959,Sopot Kamienny Potok,found,54.45764,18.55358,54.50_18.50
+59626,Solniki Wielkie,found,51.16411,17.46573,51.25_17.50
+59634,Bukowice Trzebnickie,found,51.39951,17.36854,51.50_17.25
+59642,Krośnice,found,51.4712,17.37389,51.50_17.25
+59667,Wierzchowice,found,51.50283,17.35166,51.50_17.25
+5967,Sopot Wyścigi,found,54.43129,18.56524,54.50_18.50
+59675,Milicz,found,51.52738,17.29504,51.50_17.25
+59691,Twardogóra,found,51.36026,17.46774,51.25_17.50
+59709,Cieśle,not_found,,,
+59725,Poniatowice,not_found,,,
+59733,Jemielna Oleśnicka,not_found,,,
+59808,Strzelin,found,50.78421,17.06024,50.75_17.00
+59832,Biały Kościół,found,50.72846,17.02995,50.75_17.00
+59840,Warkocz,found,50.8296,17.04622,50.75_17.00
+60103,Wrocław Główny,found,51.09792,17.03795,51.00_17.00
+60145,Smardzów Wrocławski,found,51.03069,17.06613,51.00_17.00
+60152,Żórawina,found,50.98342,17.04958,51.00_17.00
+60160,Boreczek,found,50.87893,17.02458,51.00_17.00
+60178,Węgry,found,50.92579,17.03282,51.00_17.00
+60186,Wrocław Partynice,found,51.06112,16.99767,51.00_17.00
+60236,Wrocław Wojszyce,found,51.06908,17.03217,51.00_17.00
+60244,Bielany Wrocławskie,found,51.03613,16.97577,51.00_17.00
+60251,Domasław,found,51.00999,16.95294,51.00_17.00
+60269,Brzeg Dolny,found,51.26696,16.72503,51.25_16.75
+60285,Brzezinka Średzka,found,51.21972,16.8368,51.25_16.75
+6031,Gdynia Chylonia,found,54.54575,18.46366,54.50_18.50
+60327,Czerna Mała,found,51.22998,16.80355,51.25_16.75
+60335,Wołów,found,51.33393,16.63288,51.25_16.75
+60368,Łososiowice,found,51.29727,16.67487,51.25_16.75
+60392,Księginice,found,51.24223,16.76381,51.25_16.75
+60400,Ścinawa,found,51.40911,16.42181,51.50_16.50
+60442,Rudna Gwizdanów,found,51.5291,16.28097,51.50_16.25
+60459,Rudna Miasto,found,51.50574,16.26961,51.50_16.25
+60483,Chełmek Wołowski,found,51.45605,16.35949,51.50_16.25
+6049,Gdynia Stocznia-Uniwersytet Morski,found,54.52555,18.51926,54.50_18.50
+6056,Gdynia Grabówek,found,54.53404,18.49665,54.50_18.50
+60566,Małowice Wołowskie,found,51.40442,16.47141,51.50_16.50
+60574,Orzeszków,found,51.39393,16.50812,51.50_16.50
+60608,Opole Główne,found,50.66165,17.92721,50.75_18.00
+6064,Gdynia Leszczynki,found,54.54135,18.47851,54.50_18.50
+60673,Dąbrowa Niemodlińska,found,50.69158,17.75387,50.75_17.75
+60699,Chróścina Opolska,found,50.66984,17.81814,50.75_17.75
+60723,Komprachcice,found,50.63146,17.8207,50.75_17.75
+60731,Opole Chmielowice,found,50.64466,17.8668,50.75_17.75
+60749,Szydłów,found,50.60604,17.70506,50.50_17.75
+6080,Rumia Janowo,found,54.55957,18.40454,54.50_18.50
+60848,Chrząstowice,found,50.66066,18.07517,50.75_18.00
+60855,Suchy Bór Opolski,found,50.65726,18.03652,50.75_18.00
+60863,Opole Gosławice,found,50.67343,17.98754,50.75_18.00
+60871,Kotórz Mały,found,50.72838,18.03553,50.75_18.00
+60889,Osowiec Przystanek,found,50.75287,18.04342,50.75_18.00
+60939,Jełowa,found,50.79379,18.04661,50.75_18.00
+6098,Rumia,found,54.56914,18.38666,54.50_18.50
+61002,Opole Wschodnie,found,50.67446,17.93431,50.75_18.00
+61051,Opole Czarnowąsy,found,50.71643,17.90324,50.75_18.00
+6106,Reda,found,54.59495,18.35326,54.50_18.25
+61069,Opole Borki,found,50.74252,17.88216,50.75_18.00
+61077,Dobrzeń Wielki,found,50.77202,17.85948,50.75_17.75
+61085,Chróścice,found,50.79282,17.8167,50.75_17.75
+61127,Popielów,found,50.82956,17.76241,50.75_17.75
+61135,Karłowice,found,50.88026,17.69905,51.00_17.75
+6114,Reda Pieleszewo,found,54.60268,18.31761,54.50_18.25
+61143,Tarnowiec Brzeski,found,50.91389,17.65222,51.00_17.75
+61150,Mąkoszyce,found,50.9395,17.63116,51.00_17.75
+61176,Rogalice,found,50.96342,17.59801,51.00_17.50
+61200,Kluczbork,found,50.97108,18.20101,51.00_18.25
+6122,Gdańsk Osowa,found,54.42239,18.45281,54.50_18.50
+61267,Smardy,found,50.99224,18.14432,51.00_18.25
+61283,Wołczyn,found,51.01345,18.04734,51.00_18.00
+61291,Wierzbica Górna,found,51.02224,17.97571,51.00_18.00
+61325,Krzywizna,found,51.02615,18.20176,51.00_18.25
+61333,Biskupice koło Kluczborka,found,51.07115,18.2103,51.00_18.25
+61341,Byczyna Kluczborska,found,51.11372,18.19988,51.00_18.25
+61358,Kostów,found,51.16566,18.14555,51.25_18.25
+61366,Bąków,found,50.95613,18.3146,51.00_18.25
+61374,Tuły,found,50.87505,18.10022,51.00_18.00
+61382,Bukowo,found,50.89635,18.10685,51.00_18.00
+61424,Borkowice,found,50.93232,18.15652,51.00_18.25
+61432,Laskowice Oleskie,found,50.8561,18.09497,50.75_18.00
+61440,Kały,found,50.82772,18.08137,50.75_18.00
+61507,Fosowskie,found,50.66045,18.36015,50.75_18.25
+61531,Kolonowskie,found,50.65192,18.38811,50.75_18.50
+61549,Zawadzkie,found,50.60913,18.47328,50.50_18.50
+61564,Dębska Kuźnia,found,50.66428,18.11277,50.75_18.00
+61572,Ozimek,found,50.66993,18.21026,50.75_18.25
+61580,Krasiejów,found,50.6683,18.25002,50.75_18.25
+61598,Staniszcze Małe,found,50.66426,18.31897,50.75_18.25
+61705,Strzelce Opolskie,found,50.51671,18.30661,50.50_18.25
+61739,Błotnica Strzelecka,found,50.48382,18.4041,50.50_18.50
+61747,Szymiszów,found,50.52833,18.22414,50.50_18.25
+61903,Gogolin,found,50.49316,18.0186,50.50_18.00
+61937,Górażdże,found,50.52921,18.00333,50.50_18.00
+62000,Opole Groszowice,found,50.63651,17.95471,50.75_18.00
+62034,Opole Grotowice,found,50.60972,17.976,50.50_18.00
+62042,Przywory Opolskie,found,50.58156,17.98909,50.50_18.00
+62059,Tarnów Opolski,found,50.57204,18.07783,50.50_18.00
+62075,Otmice,found,50.55115,18.1242,50.50_18.00
+62109,Brzeg,found,50.8529,17.47089,50.75_17.50
+62141,Przecza,found,50.73298,17.66776,50.75_17.75
+62158,Łosiów,found,50.78858,17.55175,50.75_17.50
+62166,Olszanka,found,50.79517,17.47768,50.75_17.50
+62174,Lipowa Śląska,found,50.7371,17.42713,50.75_17.50
+62182,Grodków Śląski,found,50.69778,17.37628,50.75_17.50
+62190,Stary Grodków,found,50.65024,17.37772,50.75_17.50
+62232,Czeska Wieś,found,50.75807,17.45937,50.75_17.50
+62307,Namysłów,found,51.07443,17.7169,51.00_17.75
+62356,Domaszowice,found,51.04862,17.88336,51.00_18.00
+62364,Gręboszów,found,51.06543,17.7999,51.00_17.75
+62398,Wilków Namysłowski,found,51.09424,17.65841,51.00_17.75
+62653,Częstochowa,found,50.80843,19.12097,50.75_19.00
+62687,Częstochowa Raków,found,50.78763,19.15543,50.75_19.25
+62729,Korwinów,found,50.73828,19.17668,50.75_19.25
+62745,Masłońskie Natalin,found,50.65112,19.25319,50.75_19.25
+62752,Żarki Letnisko,found,50.62332,19.27288,50.50_19.25
+62802,Częstochowa Stradom,found,50.79732,19.107,50.75_19.00
+62851,Turów,found,50.76839,19.31719,50.75_19.25
+62877,Kusięta Nowe,found,50.77788,19.26156,50.75_19.25
+62885,Lusławice,found,50.7609,19.38802,50.75_19.50
+63024,Julianka,found,50.76465,19.47327,50.75_19.50
+63032,Staropole Częstochowskie,found,50.76472,19.52887,50.75_19.50
+6304,Wejherowo,found,54.60575,18.22965,54.50_18.25
+63040,Podlesie,found,50.76495,19.60356,50.75_19.50
+63065,Koniecpol Magdasz,found,50.77251,19.65333,50.75_19.75
+63073,Koniecpol,found,50.77639,19.70004,50.75_19.75
+63099,Częstochowa Aniołów,found,50.83528,19.15163,50.75_19.25
+6312,Wejherowo Śmiechowo,found,54.60193,18.27562,54.50_18.25
+63123,Rząsawa,found,50.88581,19.17799,51.00_19.25
+63131,Mykanów,found,50.92532,19.17931,51.00_19.25
+63149,Stary Cykarzew,found,50.95211,19.16985,51.00_19.25
+63156,Ważne Młyny,found,51.03928,19.14678,51.00_19.25
+63172,Dubidze,found,51.10257,19.14303,51.00_19.25
+63180,Wistka,found,51.14503,19.09671,51.25_19.00
+6320,Wejherowo-Nanice,found,54.60359,18.2493,54.50_18.25
+63222,Dubidze-Kolonia,found,51.1156,19.13071,51.00_19.25
+63305,Herby Stare,found,50.74766,18.88213,50.75_19.00
+63354,Rudniki koło Częstochowy,found,50.87822,19.23224,51.00_19.25
+63388,Rzerzęczyce,found,50.89735,19.32841,51.00_19.25
+63420,Kłomnice,found,50.91599,19.34146,51.00_19.25
+63446,Jacków,found,50.96437,19.35468,51.00_19.25
+63503,Kielce Herbskie,found,50.88591,20.60242,51.00_20.50
+63529,Kielce Piaski,found,50.88979,20.62533,51.00_20.75
+63552,Kielce Główne,found,50.87431,20.61793,50.75_20.50
+63586,Kielce Białogon,found,50.85526,20.57452,50.75_20.50
+63628,Szczukowskie Górki,found,50.88321,20.52582,51.00_20.50
+63636,Kielce Ślichowice,found,50.88881,20.58388,51.00_20.50
+63701,Zagnańsk,found,50.97445,20.6635,51.00_20.75
+63735,Łączna,found,50.99166,20.79844,51.00_20.75
+63776,Tumlin,found,50.96746,20.60216,51.00_20.50
+63784,Kostomłoty,found,50.92174,20.61533,51.00_20.50
+63800,Sitkówka Nowiny,found,50.81826,20.55041,50.75_20.50
+63826,Kielce Słowik,found,50.83351,20.53868,50.75_20.50
+63859,Radkowice,found,50.78022,20.52842,50.75_20.50
+63867,Brzeziny,found,50.77593,20.56686,50.75_20.50
+63875,Nida,found,50.76016,20.57858,50.75_20.50
+63883,Wolica,found,50.75335,20.47043,50.75_20.50
+63925,Sobków,found,50.7313,20.43063,50.75_20.50
+64006,Busko-Zdrój,found,50.46193,20.68582,50.50_20.75
+64048,Grochowiska,found,50.49437,20.64181,50.50_20.75
+64055,Kije,found,50.60776,20.57771,50.50_20.50
+64063,Stawiany Pińczowskie,found,50.58115,20.59078,50.50_20.50
+64089,Włoszczowice,found,50.65175,20.58657,50.75_20.50
+64097,Dębska Wola,found,50.70175,20.59758,50.75_20.50
+64303,Sędziszów,found,50.56588,20.0549,50.50_20.00
+64337,Kozłów,found,50.47543,20.01248,50.50_20.00
+64352,Klimontów,found,50.52509,20.02999,50.50_20.00
+64451,Jędrzejów,found,50.64451,20.27567,50.75_20.25
+64519,Potok,found,50.61733,20.1964,50.50_20.25
+64535,Krzcięcice,found,50.58756,20.1406,50.50_20.25
+64550,Miąsowa,found,50.71941,20.36513,50.75_20.25
+64576,Gajówka,found,50.39459,19.8788,50.50_20.00
+64600,Charsznica,found,50.39613,19.94139,50.50_20.00
+64626,Tunel,found,50.43359,19.99124,50.50_20.00
+64709,Małogoszcz,found,50.85021,20.2728,50.75_20.25
+64725,Ludynia,found,50.85187,20.16267,50.75_20.25
+64741,Bukowa,found,50.85935,20.20101,50.75_20.25
+64758,Ludynia Dwór,found,50.84743,20.11414,50.75_20.00
+64766,Rykoszyn,found,50.86818,20.37888,50.75_20.50
+64774,Wierna Rzeka,found,50.86501,20.31263,50.75_20.25
+64782,Piekoszów Łaziska,found,50.87067,20.44728,50.75_20.50
+64808,Włoszczowa,found,50.83779,20.01455,50.75_20.00
+64824,Żelisławice,found,50.80381,19.85856,50.75_19.75
+64899,Włoszczowa Północ,found,50.85639,19.94605,50.75_20.00
+64949,Czarnca,found,50.82389,19.9447,50.75_20.00
+65003,Stalowa Wola Rozwadów,found,50.59134,22.04196,50.50_22.00
+65029,Stalowa Wola Centrum,found,50.57023,22.05506,50.50_22.00
+65037,Stalowa Wola,found,50.56233,22.06102,50.50_22.00
+65052,Stalowa Wola Południe,found,50.54493,22.07889,50.50_22.00
+65078,Moskale,found,50.52408,22.1103,50.50_22.00
+65086,Nisko Osiedle,found,50.52086,22.12282,50.50_22.00
+65094,Nisko,found,50.51427,22.14033,50.50_22.25
+65110,Nisko Racławice,found,50.50475,22.15777,50.50_22.25
+65128,Nisko Podwolina,found,50.49547,22.17346,50.50_22.25
+65136,Rudnik Stróża,found,50.45821,22.21679,50.50_22.25
+65144,Rudnik nad Sanem,found,50.43575,22.24919,50.50_22.25
+65151,Łętownia,found,50.36277,22.25696,50.25_22.25
+65169,Zbydniów,found,50.63049,21.93375,50.75_22.00
+65227,Turbia,found,50.6178,21.97264,50.50_22.00
+65235,Lipa,found,50.68929,22.06815,50.75_22.00
+65243,Zaklików,found,50.76847,22.10841,50.75_22.00
+65250,Potok Kraśnicki,found,50.7966,22.16331,50.75_22.25
+65268,Rzeczyca,found,50.84001,22.20826,50.75_22.25
+65276,Pilchów,found,50.61676,22.02689,50.50_22.00
+65284,Kępa,found,50.65384,22.03262,50.75_22.00
+65300,Sandomierz,found,50.66029,21.76525,50.75_21.75
+65334,Dwikozy,found,50.73207,21.79118,50.75_21.75
+65342,Stary Garbów,found,50.7641,21.75008,50.75_21.75
+65359,Metan,found,50.69222,21.80593,50.75_21.75
+65409,Grębów,found,50.60515,21.83928,50.50_21.75
+65466,Tarnobrzeg,found,50.56795,21.69618,50.50_21.75
+65490,Jadachy,found,50.48293,21.69635,50.50_21.75
+65524,Dęba Rozalin,found,50.42877,21.74317,50.50_21.75
+65532,Nowa Dęba,found,50.41556,21.73987,50.50_21.75
+65540,Majdan Królewski,found,50.37896,21.72523,50.50_21.75
+65557,Komorów Podmurynia,found,50.34951,21.73309,50.25_21.75
+65706,Chmielów,found,50.51511,21.66133,50.50_21.75
+65755,Padew Narodowa,found,50.4342,21.50594,50.50_21.50
+65771,Dąbrowica Małopolska,found,50.48658,21.62285,50.50_21.50
+65789,Skopanie,found,50.47256,21.55965,50.50_21.50
+65904,Zamość,found,50.71358,23.2386,50.75_23.25
+6593,Gościcino Wejherowskie,found,54.60506,18.16108,54.50_18.25
+65979,Krzak,found,50.80165,23.09555,50.75_23.00
+65987,Złojec,found,50.76854,23.10099,50.75_23.00
+66050,Zawada,found,50.71589,23.12517,50.75_23.25
+66068,Wólka Niedzieliska,found,50.70871,23.08673,50.75_23.00
+66076,Niedzieliska-Kolonia,found,50.6983,23.04437,50.75_23.00
+66134,Hrubieszów Miasto,found,50.79667,23.90857,50.75_24.00
+66142,Werbkowice,found,50.74552,23.76773,50.75_23.75
+66209,Bełżec,found,50.3769,23.44953,50.50_23.50
+66233,Lubycza Królewska,found,50.33914,23.53072,50.25_23.50
+66241,Susiec,found,50.41613,23.22619,50.50_23.25
+66258,Bełżec Drugi,found,50.38077,23.40367,50.50_23.50
+66266,Maziły,found,50.40505,23.31467,50.50_23.25
+66274,Nowiny,found,50.44909,23.14144,50.50_23.25
+66282,Długi Kąt,found,50.48224,23.1032,50.50_23.00
+66324,Józefów Roztoczański,found,50.51819,23.03977,50.50_23.00
+66407,Biłgoraj,found,50.55142,22.7318,50.50_22.75
+66449,Tereszpol Biłgorajski,found,50.57441,22.8853,50.50_23.00
+66589,Zwierzyniec,ambiguous,,,
+6700,Puck,found,54.71488,18.40863,54.75_18.50
+67009,Kędzierzyn-Koźle,found,50.34506,18.20461,50.25_18.25
+67066,Zdzieszowice,found,50.42179,18.12645,50.50_18.25
+67116,Raszowa,found,50.3885,18.16043,50.50_18.25
+67124,Jasiona,found,50.45939,18.07526,50.50_18.00
+67140,Bierawa,found,50.29435,18.2561,50.25_18.25
+67157,Kędzierzyn-Koźle Azoty,found,50.31069,18.23961,50.25_18.25
+67165,Dziergowice,found,50.24214,18.30057,50.25_18.25
+6726,Swarzewo,found,54.75259,18.38243,54.75_18.50
+67264,Kędzierzyn-Koźle Zachodnie,found,50.34665,18.13147,50.25_18.25
+67272,Kędzierzyn-Koźle Przystanek,found,50.35064,18.15475,50.25_18.25
+6734,Chałupy,found,54.76153,18.5026,54.75_18.50
+6742,Władysławowo,found,54.79347,18.4019,54.75_18.50
+67447,Twardawa,found,50.34713,17.99886,50.25_18.00
+67454,Pokrzywnica,found,50.34389,18.07956,50.25_18.00
+67462,Głogówek,found,50.3475,17.87558,50.25_18.00
+67488,Racławice Śląskie,found,50.3121,17.76061,50.25_17.75
+6759,Jurata,found,54.68494,18.71341,54.75_18.75
+6767,Kuźnica (Hel),found,54.73624,18.57664,54.75_18.50
+6775,Jastarnia,found,54.70167,18.67665,54.75_18.75
+67801,Sławięcice,found,50.35138,18.31382,50.25_18.25
+6783,Jastarnia Wczasy,found,54.70794,18.65535,54.75_18.75
+67843,Rudziniec Gliwicki,found,50.36663,18.40422,50.25_18.50
+67900,Chałupki,found,49.9258,18.31141,50.00_18.25
+6791,Hel,found,54.61104,18.80088,54.50_18.75
+67942,Rudyszwałd,found,49.94032,18.30323,50.00_18.25
+67959,Roszków Raciborski,found,49.96509,18.29412,50.00_18.25
+67967,Krzyżanowice,found,49.98946,18.27569,50.00_18.25
+68007,Rybnik Towarowy,found,50.06661,18.51536,50.00_18.50
+68056,Rybnik Rymer,found,50.05614,18.49716,50.00_18.50
+68064,Leszczyny,found,50.13975,18.61764,50.25_18.50
+68098,Rybnik Paruszowiec,found,50.10279,18.56561,50.00_18.50
+68122,Czerwionka,found,50.14879,18.68518,50.25_18.75
+68148,Orzesze Jaśkowice,found,50.1448,18.74075,50.25_18.75
+68163,Łaziska Średnie,found,50.13002,18.86789,50.25_18.75
+6817,Władysławowo Port,found,54.79356,18.41767,54.75_18.50
+68197,Orzesze Miasto,found,50.14186,18.77458,50.25_18.75
+68205,Rybnik,found,50.0891,18.54797,50.00_18.50
+68247,Szczejkowice,found,50.07958,18.67191,50.00_18.75
+68262,Rybnik Piaski,found,50.0965,18.58614,50.00_18.50
+68296,Rybnik Niewiadom,found,50.06937,18.46932,50.00_18.50
+68312,Rybnik Niedobczyce,found,50.06646,18.49466,50.00_18.50
+68320,Rydułtowy,found,50.06901,18.42598,50.00_18.50
+68338,Sumina,found,50.13698,18.40149,50.25_18.50
+68361,Łuków Śląski,found,50.10071,18.40917,50.00_18.50
+68379,Sumina Wieś,found,50.12187,18.41056,50.00_18.50
+68403,Wodzisław Śląski,found,50.00823,18.47635,50.00_18.50
+68445,Wodzisław Śląski Radlin,found,50.02007,18.48111,50.00_18.50
+68460,Radlin Obszary,found,50.04125,18.49467,50.00_18.50
+68502,Olza,found,49.96037,18.33889,50.00_18.25
+68536,Bełsznica,found,49.97286,18.37311,50.00_18.25
+68700,Racibórz,found,50.0906,18.22671,50.00_18.25
+6874,Żelistrzewo,found,54.67405,18.41611,54.75_18.50
+68783,Nędza,found,50.157,18.29176,50.25_18.25
+68791,Racibórz Markowice,found,50.11323,18.27016,50.00_18.25
+6882,Reda Rekowo,found,54.63197,18.36361,54.75_18.25
+68833,Nędza Wieś,found,50.16471,18.3126,50.25_18.25
+68841,Szymocice,found,50.15111,18.34967,50.25_18.25
+68866,Górki Śląskie,found,50.14225,18.38886,50.25_18.50
+68882,Kuźnia Raciborska,found,50.20086,18.29857,50.25_18.25
+68890,Tworków,found,50.01654,18.24953,50.00_18.25
+6890,Mrzezino,found,54.65301,18.41303,54.75_18.50
+69005,Orzesze,found,50.15439,18.77769,50.25_18.75
+69047,Łaziska Górne Brada,found,50.15807,18.82078,50.25_18.75
+69054,Łaziska Górne,found,50.15939,18.84523,50.25_18.75
+69062,Mikołów,found,50.17286,18.8993,50.25_19.00
+69070,Mikołów Jamna,found,50.19425,18.92316,50.25_19.00
+69203,Żory,found,50.05297,18.70206,50.00_18.75
+69211,Suszec Kopalnia,found,50.03958,18.77391,50.00_18.75
+69252,Suszec Rudziczka,found,50.04557,18.75402,50.00_18.75
+69260,Suszec,found,50.035,18.79236,50.00_18.75
+69278,Radostowice,found,50.02056,18.88895,50.00_19.00
+69294,Warszowice,found,49.98903,18.71549,50.00_18.75
+69328,Pszczyna Czarków,found,50.01682,18.90659,50.00_19.00
+69708,Gliwice,found,50.30116,18.67704,50.25_18.75
+69773,Zabrze Północne,found,50.32408,18.78702,50.25_18.75
+69823,Zabrze,found,50.3053,18.78713,50.25_18.75
+69849,Ruda Śląska,found,50.31592,18.85088,50.25_18.75
+69971,Przyszowice,found,50.24694,18.73647,50.25_18.75
+70102,Gliwice Łabędy,found,50.34036,18.62236,50.25_18.50
+70136,Gliwice Kuźnica,found,50.35691,18.62147,50.25_18.50
+70151,Rzeczyce Śląskie,found,50.3566,18.56771,50.25_18.50
+70169,Taciszów,found,50.35799,18.50785,50.25_18.50
+70201,Pyskowice,found,50.38358,18.6194,50.50_18.50
+70243,Paczyna,found,50.4121,18.57215,50.50_18.50
+70250,Toszek,found,50.44174,18.51318,50.50_18.50
+70268,Ligota Toszecka,found,50.45631,18.46392,50.50_18.50
+70276,Kotulin,found,50.46883,18.43588,50.50_18.50
+70607,Ruda Chebzie,found,50.30381,18.87802,50.25_19.00
+7062,Różyny,found,54.21148,18.66217,54.25_18.75
+7070,Skowarcz,found,54.18505,18.68244,54.25_18.75
+7088,Pszczółki,found,54.1746,18.70166,54.25_18.75
+70904,Knurów,found,50.21728,18.68815,50.25_18.75
+7096,Miłobądz,found,54.14712,18.74053,54.25_18.75
+71001,Tarnowskie Góry,found,50.44603,18.8644,50.50_18.75
+71027,Miasteczko Śląskie,found,50.49761,18.90023,50.50_19.00
+71043,Nakło Śląskie,found,50.42991,18.90279,50.50_19.00
+71050,Radzionków,found,50.40904,18.91521,50.50_19.00
+71068,Radzionków Rojca,found,50.39591,18.89992,50.50_19.00
+7112,Tczew,found,54.09725,18.78978,54.00_18.75
+71407,Lubliniec,found,50.67256,18.69104,50.75_18.75
+71431,Kochcice-Glinica,found,50.71379,18.65765,50.75_18.75
+71456,Pawonków,found,50.68076,18.56658,50.75_18.50
+71464,Pludry,found,50.66469,18.46866,50.75_18.50
+71480,Lisowice,not_found,,,
+71522,Ciasna,found,50.75631,18.62946,50.75_18.75
+71530,Sieraków Śląski,found,50.79882,18.5936,50.75_18.50
+71548,Sowczyce,found,50.84589,18.50169,50.75_18.50
+71555,Olesno Śląskie,found,50.88207,18.42483,51.00_18.50
+71563,Stare Olesno,found,50.91553,18.37495,51.00_18.25
+71571,Kochanowice,found,50.69954,18.74864,50.75_18.75
+71589,Lisów,found,50.72084,18.79106,50.75_18.75
+7161,Lisewo,found,54.09293,18.82572,54.00_18.75
+71803,Herby Nowe,found,50.74729,18.85455,50.75_18.75
+71845,Kuleje,found,50.82884,18.79261,50.75_18.75
+71852,Panki,found,50.8966,18.74859,51.00_18.75
+71860,Krzepice,found,50.96913,18.69712,51.00_18.75
+71878,Jaworzno koło Wielunia,found,51.01455,18.65327,51.00_18.75
+71886,Janinów,found,51.05591,18.60556,51.00_18.50
+71928,Dzietrzniki,found,51.11708,18.6148,51.00_18.50
+71944,Kłobuck,found,50.90899,18.92346,51.00_19.00
+7195,Szymankowo,found,54.07271,18.92751,54.00_19.00
+72025,Działoszyn,found,51.11697,18.91429,51.00_19.00
+72058,Chorzew Siemkowice,found,51.20964,18.94115,51.25_19.00
+72066,Boronów,found,50.66538,18.90143,50.75_19.00
+72108,Kalety,found,50.56635,18.88826,50.50_19.00
+72124,Koszęcin,found,50.62299,18.83586,50.50_18.75
+72132,Rusinowice,found,50.64901,18.76377,50.75_18.75
+72157,Strzebiń,found,50.61842,18.90004,50.50_19.00
+72207,Chorzów Stary,found,50.31683,18.95696,50.25_19.00
+72272,Chorzów Miasto,found,50.29847,18.94927,50.25_19.00
+72306,Bytom,found,50.34302,18.91528,50.25_19.00
+72413,Bytom Karb,found,50.3518,18.8821,50.25_19.00
+7245,Gdańsk Lipce,found,54.30147,18.63591,54.25_18.75
+7252,Gdańsk Orunia,found,54.32425,18.63448,54.25_18.75
+7260,Stogi Malborskie,found,54.06397,18.969,54.00_19.00
+72900,Katowice Ligota,found,50.22595,18.97852,50.25_19.00
+72967,Katowice Piotrowice,found,50.21345,18.97039,50.25_19.00
+72975,Katowice Podlesie,found,50.18293,18.96033,50.25_19.00
+7302,Pruszcz Gdański,found,54.25723,18.64697,54.25_18.75
+73106,Chorzów Batory,found,50.27828,18.94496,50.25_19.00
+73148,Świętochłowice,found,50.28896,18.91839,50.25_19.00
+7328,Cieplewo,found,54.23361,18.64759,54.25_18.75
+73312,Katowice,found,50.25761,19.01715,50.25_19.00
+73338,Katowice Załęże,found,50.26387,18.98958,50.25_19.00
+73403,Sosnowiec Dańdówka,found,50.26551,19.17277,50.25_19.25
+73478,Sosnowiec Południowy,found,50.26973,19.12536,50.25_19.25
+73502,Mysłowice,found,50.23784,19.14167,50.25_19.25
+73619,Katowice Zawodzie,found,50.2573,19.05745,50.25_19.00
+73650,Katowice Szopienice Południowe,found,50.25892,19.09247,50.25_19.00
+73676,Mysłowice Brzezinka,found,50.19714,19.15453,50.25_19.25
+73700,Tychy,found,50.13577,18.96418,50.25_19.00
+73734,Wyry,found,50.12438,18.91236,50.00_19.00
+73742,Tychy Zachodnie,found,50.12115,18.97879,50.00_19.00
+73908,Jaworzno Szczakowa,found,50.24625,19.29756,50.25_19.25
+74104,Sosnowiec Maczki,found,50.26168,19.26974,50.25_19.25
+74161,Dąbrowa Górnicza Południowa,found,50.3123,19.28728,50.25_19.25
+74203,Bukowno,found,50.26398,19.45948,50.25_19.50
+74252,Sławków,found,50.29492,19.37465,50.25_19.25
+74260,Bukowno Przymiarki,found,50.27538,19.40977,50.25_19.50
+7427,Stara Piła,found,54.32648,18.41305,54.25_18.50
+74294,Olkusz,found,50.27441,19.57043,50.25_19.50
+74310,Jaroszowiec Olkuski,found,50.34228,19.62181,50.25_19.50
+74336,Chrząstowice Olkuskie,found,50.34435,19.68571,50.25_19.75
+74344,Zarzecze,found,50.36335,19.699,50.25_19.75
+74377,Wolbrom,found,50.37587,19.77253,50.50_19.75
+74385,Jeżówka,found,50.39929,19.81566,50.50_19.75
+7443,Gdańsk Kokoszki,found,54.36233,18.49217,54.25_18.50
+74500,Dąbrowa Górnicza Ząbkowice,found,50.36659,19.26468,50.25_19.25
+74534,Dąbrowa Górnicza Sikorka,found,50.38866,19.29746,50.50_19.25
+74567,Dąbrowa Górnicza Gołonóg,found,50.34388,19.22599,50.25_19.25
+74583,Dąbrowa Górnicza,found,50.33037,19.18482,50.25_19.25
+74625,Będzin Ksawera,found,50.33052,19.15793,50.25_19.25
+74633,Będzin Miasto,found,50.31919,19.13554,50.25_19.25
+74658,Sosnowiec Główny,found,50.27895,19.12639,50.25_19.25
+74815,Dąbrowa Górnicza Strzemieszyce,found,50.31082,19.26855,50.25_19.25
+74880,Dąbrowa Górnicza Wschodnia,found,50.30336,19.31128,50.25_19.25
+74971,Sosnowiec Kazimierz,found,50.28864,19.2316,50.25_19.25
+7500,Gdańsk Główny,found,54.35643,18.64419,54.25_18.75
+75036,Sosnowiec Porąbka,found,50.2721,19.21625,50.25_19.25
+7518,Gdańsk Stocznia,found,54.36464,18.64179,54.25_18.75
+75200,Łazy,found,50.43008,19.39189,50.50_19.50
+75226,Wiesiołka,not_found,,,
+75242,Chruszczobród,found,50.40038,19.32907,50.50_19.25
+7526,Gdańsk Politechnika,found,54.37419,18.62741,54.25_18.75
+75309,Zawiercie,found,50.48064,19.42316,50.50_19.50
+7534,Gdańsk Wrzeszcz,found,54.38177,18.60551,54.50_18.50
+75341,Zawiercie Borowe Pole,found,50.51107,19.39864,50.50_19.50
+75374,Siewierz,found,50.47928,19.23744,50.50_19.25
+75424,Myszków,found,50.57431,19.32902,50.50_19.25
+75432,Myszków Nowa Wieś,found,50.59483,19.29154,50.50_19.25
+75440,Myszków Światowit,found,50.56558,19.35973,50.50_19.25
+75457,Myszków Mrzygłód,found,50.54348,19.37731,50.50_19.50
+75507,Zebrzydowice,found,49.87154,18.62164,49.75_18.50
+75580,Kaczyce,found,49.83225,18.61074,49.75_18.50
+7559,Gdańsk Zaspa,found,54.38977,18.59153,54.50_18.50
+75622,Kończyce,found,49.85103,18.62588,49.75_18.75
+75630,Podgwizdów,not_found,,,
+75648,Cieszyn Marklowice,found,49.78464,18.60399,49.75_18.50
+75655,Cieszyn,found,49.75131,18.63593,49.75_18.75
+7567,Gdańsk Przymorze-Uniwersytet,found,54.40073,18.57662,54.50_18.50
+75739,Zabrzeg,found,49.90759,18.93859,50.00_19.00
+75762,Pierściec,found,49.83041,18.81332,49.75_18.75
+75770,Zaborze,found,49.87011,18.81123,49.75_18.75
+75788,Skoczów,found,49.79298,18.78951,49.75_18.75
+75796,Chybie,found,49.89295,18.80905,50.00_18.75
+75820,Chybie Mnich,found,49.88746,18.82079,50.00_18.75
+7583,Gdańsk Oliwa,found,54.40949,18.57198,54.50_18.50
+75853,Pruchna,found,49.87926,18.69262,50.00_18.75
+75861,Drogomyśl,found,49.88675,18.7571,50.00_18.75
+75879,Strumień,found,49.91122,18.75344,50.00_18.75
+75903,Pszczyna,found,49.97498,18.95347,50.00_19.00
+75937,Goczałkowice,found,49.94432,18.96676,50.00_19.00
+75952,Goczałkowice-Zdrój,found,49.93637,18.9759,50.00_19.00
+75960,Kobiór,found,50.06602,18.9235,50.00_19.00
+75978,Tychy Żwaków,found,50.11002,18.95315,50.00_19.00
+75986,Piasek,found,50.01275,18.94,50.00_19.00
+76000,Czechowice-Dziedzice,found,49.91549,19.00733,50.00_19.00
+76034,Kaniów,found,49.92636,19.05323,50.00_19.00
+76067,Czechowice-Dziedzice Południowe,found,49.89018,19.02432,50.00_19.00
+76075,Czechowice-Dziedzice Przystanek,found,49.9057,19.02238,50.00_19.00
+76109,Bielsko-Biała Główna,found,49.82986,19.04532,49.75_19.00
+76133,Bielsko-Biała Północ,found,49.84154,19.04152,49.75_19.00
+76141,Bielsko-Biała Komorowice,found,49.86145,19.03582,49.75_19.00
+76158,Bielsko-Biała Wschód,found,49.83465,19.05856,49.75_19.00
+7617,Gdańsk Żabianka-AWFiS,found,54.42077,18.56849,54.50_18.50
+76174,Krzemionki,found,49.84077,19.11511,49.75_19.00
+76182,Kozy,found,49.84973,19.14265,49.75_19.25
+76190,Kozy Zagroda,found,49.85748,19.16394,49.75_19.25
+76224,Kęty Podlesie,found,49.87815,19.19678,50.00_19.25
+76232,Kęty,found,49.88067,19.22677,50.00_19.25
+76240,Zamek Bulowicki,found,49.88008,19.26345,50.00_19.25
+76257,Bulowice,found,49.87621,19.28981,50.00_19.25
+76265,Andrychów Górnica,found,49.85847,19.32396,49.75_19.25
+76273,Andrychów,found,49.85579,19.35336,49.75_19.25
+76281,Chocznia Górna,found,49.86256,19.43205,49.75_19.50
+76299,Inwałd,found,49.85305,19.38811,49.75_19.50
+76349,Bielsko-Biała Leszczyny,found,49.79706,19.0608,49.75_19.00
+76356,Bielsko-Biała Lipnik,found,49.81401,19.04964,49.75_19.00
+76364,Bielsko-Biała Mikuszowice,found,49.78242,19.0746,49.75_19.00
+76372,Wilkowice Bystra,found,49.76002,19.08822,49.75_19.00
+76380,Łodygowice Górne,found,49.73573,19.12369,49.75_19.00
+76422,Łodygowice,found,49.72515,19.14133,49.75_19.25
+76430,Pietrzykowice Żywieckie,found,49.7099,19.17208,49.75_19.25
+76604,Żywiec,found,49.67912,19.18567,49.75_19.25
+76638,Żywiec Sporysz,found,49.67631,19.22233,49.75_19.25
+76646,Pewel Mała,found,49.66689,19.27911,49.75_19.25
+76653,Jeleśnia,found,49.65242,19.32097,49.75_19.25
+76661,Pewel Wielka Centrum,found,49.66062,19.35247,49.75_19.25
+76679,Pewel Wielka,found,49.66915,19.37997,49.75_19.50
+76687,Hucisko,found,49.68852,19.40741,49.75_19.50
+76711,Kurów Suski,found,49.70792,19.43373,49.75_19.50
+76729,Lachowice Centrum,found,49.71235,19.47314,49.75_19.50
+76737,Węgierska Górka,found,49.60363,19.11884,49.50_19.00
+76745,Radziechowy Wieprz,found,49.64749,19.16399,49.75_19.25
+76752,Cięcina,found,49.60956,19.13626,49.50_19.25
+76760,Cisiec,found,49.5835,19.10554,49.50_19.00
+76778,Milówka,found,49.55502,19.09355,49.50_19.00
+76786,Rajcza,found,49.51712,19.11222,49.50_19.00
+76794,Milówka Zabawa,found,49.54034,19.10265,49.50_19.00
+76828,Rycerka,found,49.49885,19.08188,49.50_19.00
+76836,Sól,found,49.49464,19.0507,49.50_19.00
+76844,Sól Kiczora,found,49.51716,19.03131,49.50_19.00
+76851,Laliki,found,49.52293,19.00499,49.50_19.00
+76869,Zwardoń,found,49.50426,18.97716,49.50_19.00
+76901,Goleszów,found,49.74706,18.7494,49.75_18.75
+76927,Goleszów Górny,found,49.7369,18.73326,49.75_18.75
+76935,Bażanowice,found,49.73449,18.70223,49.75_18.75
+76943,Skoczów Bładnice,found,49.77213,18.77915,49.75_18.75
+76950,Ustroń,found,49.72798,18.8019,49.75_18.75
+76968,Ustroń Zdrój,found,49.7205,18.81672,49.75_18.75
+76992,Wisła Uzdrowisko,found,49.65864,18.85448,49.75_18.75
+77024,Wisła Dziechcinka,found,49.64733,18.8655,49.75_18.75
+77032,Wisła Kopydło,found,49.635,18.86962,49.75_18.75
+77040,Wisła Głębce,found,49.62169,18.87607,49.50_19.00
+77057,Ustroń Polana,found,49.69641,18.8302,49.75_18.75
+77107,Oświęcim,found,50.04207,19.20037,50.00_19.25
+77123,Gorzów Chrzanowski,found,50.07375,19.24211,50.00_19.25
+77222,Brzeszcze Jawiszowice,found,49.97208,19.1284,50.00_19.25
+77230,Jawiszowice Jaźnik,found,49.94979,19.11582,50.00_19.00
+77255,Dankowice,found,49.9373,19.08245,50.00_19.00
+77271,Nowy Bieruń,found,50.07306,19.18546,50.00_19.25
+77321,Chełm Śląski,found,50.10935,19.18384,50.00_19.25
+77339,Imielin,ambiguous,,,
+77347,Mysłowice Kosztowy,found,50.17076,19.16221,50.25_19.25
+77461,Dwory,found,50.0455,19.28561,50.00_19.25
+77503,Trzebinia,found,50.15412,19.45296,50.25_19.50
+77537,Balin,found,50.17905,19.38341,50.25_19.50
+77545,Jaworzno Ciężkowice,found,50.21297,19.33709,50.25_19.25
+77578,Dulowa,found,50.14047,19.52066,50.25_19.50
+77586,Wola Filipowska,found,50.13086,19.57708,50.25_19.50
+77669,Mysłowice Brzęczkowice,found,50.21329,19.1471,50.25_19.25
+77701,Krzeszowice,found,50.13083,19.63509,50.25_19.75
+77735,Rudawa,found,50.11882,19.71933,50.00_19.75
+77800,Chrzanów,found,50.13328,19.3982,50.25_19.50
+77834,Chrzanów Śródmieście,found,50.14453,19.41409,50.25_19.50
+77909,Libiąż,found,50.11315,19.32618,50.00_19.25
+77958,Chełmek,found,50.09935,19.25421,50.00_19.25
+78006,Spytkowice,found,49.99511,19.47684,50.00_19.50
+78022,Wielkie Drogi,found,49.95954,19.71177,50.00_19.75
+78030,Jaśkowice,found,49.96176,19.67446,50.00_19.75
+78048,Brzeźnica,found,49.96744,19.62792,50.00_19.75
+78063,Półwieś,found,49.97634,19.57582,50.00_19.50
+78071,Ryczów,found,49.98909,19.54066,50.00_19.50
+78089,Spytkowice Kępki,found,49.99864,19.52291,50.00_19.50
+78113,Zator,found,50.0023,19.42859,50.00_19.50
+78121,Przeciszów,found,50.01345,19.36889,50.00_19.25
+78139,Włosienica,found,50.02284,19.32937,50.00_19.25
+78204,Wadowice,found,49.88537,19.50165,50.00_19.50
+78212,Chocznia,found,49.87414,19.45198,49.75_19.50
+78279,Klecza Górna,found,49.86514,19.56708,49.75_19.50
+78287,Klecza Dolna,found,49.87831,19.5346,50.00_19.50
+78329,Barwałd Górny,found,49.86475,19.62111,49.75_19.50
+78337,Kalwaria Zebrzydowska,found,49.87388,19.67375,49.75_19.75
+78345,Kalwaria Zebrzydowska Lanckorona,found,49.87127,19.68853,49.75_19.75
+78402,Sucha Beskidzka,found,49.74063,19.58072,49.75_19.50
+78436,Lachowice,found,49.72345,19.5036,49.75_19.50
+78444,Stryszawa,found,49.73324,19.52491,49.75_19.50
+78469,Stronie,found,49.83361,19.6691,49.75_19.75
+78477,Stryszów,found,49.82559,19.62174,49.75_19.50
+78527,Zembrzyce,found,49.77497,19.59147,49.75_19.50
+78535,Maków Podhalański,found,49.72693,19.67688,49.75_19.75
+78543,Juszczyn,found,49.70684,19.69196,49.75_19.75
+78550,Kojszówka,found,49.69033,19.72286,49.75_19.75
+78568,Osielec,found,49.67497,19.7558,49.75_19.75
+78576,Bystra Podhalańska,found,49.65889,19.78697,49.75_19.75
+78584,Jordanów,found,49.63759,19.83273,49.75_19.75
+78634,Skawa,found,49.63085,19.87967,49.75_20.00
+7864,Malbork Kałdowo,found,54.04736,19.02397,54.00_19.00
+78642,Skawa Środkowa,found,49.61256,19.90046,49.50_20.00
+78709,Chabówka,found,49.59706,19.93747,49.50_20.00
+7872,Malbork,found,54.03597,19.04315,54.00_19.00
+78733,Rabka-Zdrój,found,49.60935,19.95187,49.50_20.00
+78741,Rabka Zaryte,found,49.62677,19.98909,49.75_20.00
+7880,Stare Pole,found,54.05334,19.20569,54.00_19.25
+78824,Raba Wyżna,found,49.56571,19.88183,49.50_20.00
+78832,Rokiciny Podhalańskie,found,49.57866,19.90588,49.50_20.00
+78840,Sieniawa,found,49.53898,19.92254,49.50_20.00
+78907,Nowy Targ,found,49.47258,20.01586,49.50_20.00
+78931,Lasek,found,49.49861,19.97979,49.50_20.00
+78949,Pyzówka,found,49.52104,19.96047,49.50_20.00
+78956,Szaflary,found,49.44034,20.01712,49.50_20.00
+78964,Biały Dunajec,found,49.37622,20.00718,49.50_20.00
+78972,Szaflary Centrum,found,49.4234,20.01903,49.50_20.00
+7898,Królewo Malborskie,found,54.03723,19.11715,54.00_19.00
+78980,Poronin,found,49.34322,20.00352,49.25_20.00
+79020,Zakopane,found,49.30077,19.96304,49.25_20.00
+7914,Fiszewo,found,54.06763,19.24904,54.00_19.25
+79210,Kraków Prokocim,found,50.02662,19.99832,50.00_20.00
+79236,Kraków Batowice,found,50.1074,19.99487,50.00_20.00
+79251,Kraków Lubocza,found,50.09047,20.07402,50.00_20.00
+79327,Zastów,found,50.12378,20.06907,50.00_20.00
+79335,Baranówka,found,50.14658,20.09541,50.25_20.00
+79343,Łuczyce,found,50.16261,20.0745,50.25_20.00
+79350,Goszcza,found,50.18465,20.06123,50.25_20.00
+79368,Niedźwiedź,found,50.20432,20.08093,50.25_20.00
+79376,Słomniki Miasto,found,50.23587,20.07637,50.25_20.00
+79384,Słomniki,found,50.24943,20.0637,50.25_20.00
+79426,Smroków,found,50.2747,20.04668,50.25_20.00
+79434,Szczepanowice,found,50.29356,20.03264,50.25_20.00
+79459,Kamieńczyce,found,50.32735,20.00575,50.25_20.00
+79467,Miechów,found,50.3536,20.01074,50.25_20.00
+79483,Pstroszyce,found,50.3992,20.00838,50.50_20.00
+79525,Podłęże,found,50.01812,20.16906,50.00_20.25
+79533,Węgrzce Wielkie,found,50.01874,20.107,50.00_20.00
+79541,Kokotów,found,50.01783,20.06969,50.00_20.00
+7955,Komorowo Żuławskie,found,54.10479,19.50999,54.00_19.50
+79632,Staniątki,found,50.01065,20.20668,50.00_20.25
+79640,Stanisławice,found,49.99199,20.35459,50.00_20.25
+79657,Bochnia,found,49.97734,20.43095,50.00_20.50
+79665,Rzezawa,found,49.98479,20.51516,50.00_20.50
+79673,Jasień Brzeski,found,49.98701,20.55809,50.00_20.50
+79681,Kłaj,found,50.00171,20.30148,50.00_20.25
+79723,Szarów,found,50.00955,20.25649,50.00_20.25
+79756,Cikowice,found,49.98491,20.38066,50.00_20.50
+79806,Brzesko Okocim,found,49.98676,20.60934,50.00_20.50
+79830,Sterkowiec,found,49.9943,20.68033,50.00_20.75
+79848,Biadoliny,found,50.00377,20.73456,50.00_20.75
+79905,Kraków Płaszów,found,50.03502,19.97479,50.00_20.00
+79939,Kraków Zabłocie,found,50.04844,19.95698,50.00_20.00
+79947,Kraków Bieżanów,found,50.0215,20.02985,50.00_20.00
+79954,Kraków Bieżanów Drożdżownia,found,50.01009,20.03534,50.00_20.00
+80002,Kraków Bonarka,found,50.02984,19.94647,50.00_20.00
+80036,Kraków Łagiewniki,found,50.02309,19.93374,50.00_20.00
+80044,Kraków Swoszowice,found,50.00036,19.92811,50.00_20.00
+80051,Kraków Sidzina,found,49.98556,19.8749,50.00_19.75
+80101,Skawina,found,49.97729,19.82263,50.00_19.75
+80119,Skawina Zachodnia,found,49.97315,19.79278,50.00_19.75
+80127,Podbory Skawińskie,found,49.9667,19.77396,50.00_19.75
+80135,Zelczyna,found,49.96103,19.74588,50.00_19.75
+80143,Rzozów,found,49.94569,19.80437,50.00_19.75
+80150,Radziszów,found,49.91775,19.8092,50.00_19.75
+80168,Wola Radziszowska,found,49.90633,19.77708,50.00_19.75
+80176,Leńcze,found,49.89205,19.72995,50.00_19.75
+80184,Przytkowice,found,49.89603,19.67855,50.00_19.75
+802,Szczecin Podjuchy,found,53.35997,14.58566,53.25_14.50
+80333,Kraków Mydlniki,found,50.08359,19.85979,50.00_19.75
+80358,Kraków Mydlniki Wapiennik,found,50.09118,19.84447,50.00_19.75
+80374,Kraków Łobzów,found,50.08195,19.91773,50.00_20.00
+80390,Zabierzów,found,50.11801,19.79836,50.00_19.75
+80416,Kraków Główny,found,50.06842,19.94789,50.00_20.00
+80440,Wieliczka Park,found,49.98911,20.04933,50.00_20.00
+8052,Dąbrówka Malborska,found,53.97753,19.0871,54.00_19.00
+8060,Gronajny,found,53.99152,19.05367,54.00_19.00
+80630,Tarnów,found,50.00529,20.97512,50.00_21.00
+80663,Bogumiłowice,found,50.00752,20.87276,50.00_20.75
+80671,Tarnów Mościce,found,50.00641,20.92377,50.00_21.00
+8078,Mleczewo,found,53.91374,19.12291,54.00_19.00
+8086,Sztum,found,53.92431,19.02113,54.00_19.00
+80929,Wola Rzędzińska,found,50.03522,21.07237,50.00_21.00
+80937,Wałki,found,50.0505,21.14256,50.00_21.25
+8094,Gościszewo,found,53.9753,19.01827,54.00_19.00
+80945,Czarna Tarnowska,found,50.0604,21.24879,50.00_21.25
+80952,Łowczówek Pleśna,found,49.92791,20.94959,50.00_21.00
+80978,Łowczów,found,49.91274,21.00355,50.00_21.00
+80986,Tuchów,found,49.89216,21.05568,50.00_21.00
+81026,Lubaszowa,found,49.86539,21.03711,49.75_21.00
+81034,Siedliska koło Tuchowa,found,49.86055,21.01934,49.75_21.00
+81042,Chojnik,found,49.85086,20.98348,49.75_21.00
+81059,Gromnik,found,49.83439,20.96115,49.75_21.00
+81067,Bogoniowice Ciężkowice,found,49.79842,20.97654,49.75_21.00
+81083,Pławna,found,49.75501,20.95096,49.75_21.00
+81091,Bobowa,found,49.71677,20.95765,49.75_21.00
+81125,Bobowa-Miasto,found,49.70819,20.93911,49.75_21.00
+81133,Jankowa,found,49.69514,20.93388,49.75_21.00
+81141,Wilczyska,found,49.67596,20.94368,49.75_21.00
+81208,Dębica,found,50.05393,21.40415,50.00_21.50
+81232,Ropczyce,found,50.07832,21.57915,50.00_21.50
+81240,Lubzina,found,50.07226,21.52942,50.00_21.50
+81257,Ropczyce Witkowice,found,50.07729,21.62814,50.00_21.75
+81265,Sędziszów Małopolski,found,50.07559,21.69023,50.00_21.75
+81273,Będziemyśl,found,50.06661,21.77403,50.00_21.75
+81281,Trzciana,found,50.07863,21.839,50.00_21.75
+81323,Świlcza,found,50.07809,21.90147,50.00_22.00
+81331,Rudna Wielka,found,50.0811,21.9415,50.00_22.00
+81356,Pustynia,found,50.07961,21.45697,50.00_21.50
+81364,Kochanówka Pustków,found,50.11133,21.49238,50.00_21.50
+81372,Pustków,found,50.14449,21.49615,50.25_21.50
+81380,Dąbie koło Dębicy,found,50.16977,21.49529,50.25_21.50
+81422,Tuszyma,found,50.18592,21.50247,50.25_21.50
+81430,Rzemień,found,50.21651,21.50624,50.25_21.50
+81448,Rzochów,found,50.2401,21.49539,50.25_21.50
+81455,Wojsław,found,50.26989,21.46623,50.25_21.50
+81463,Grabiny,found,50.04603,21.33237,50.00_21.25
+81505,Mielec,found,50.29268,21.4297,50.25_21.50
+8151,Elbląg,found,54.15098,19.41555,54.25_19.50
+81547,Chorzelów,found,50.34345,21.45302,50.25_21.50
+81554,Tuszów Narodowy,found,50.37352,21.45881,50.25_21.50
+81562,Jaślany,found,50.39983,21.46819,50.50_21.50
+81604,Stróże,found,49.65485,20.97613,49.75_21.00
+81638,Polna,found,49.67526,20.99458,49.75_21.00
+81646,Szalowa,found,49.67927,21.02355,49.75_21.00
+81653,Wola Łużańska,found,49.69402,21.05956,49.75_21.00
+81661,Moszczenica Małopolska,found,49.69656,21.12366,49.75_21.00
+81679,Grybów,found,49.62599,20.95713,49.75_21.00
+81687,Ptaszkowa,found,49.60338,20.88161,49.50_21.00
+81703,Gorlice Zagórzany,found,49.69412,21.19543,49.75_21.25
+81737,Mszalnica,found,49.5929,20.82862,49.50_20.75
+81760,Gorlice,found,49.66345,21.16259,49.75_21.25
+81778,Gorlice Glinik,found,49.67223,21.17387,49.75_21.25
+81786,Biecz,found,49.73285,21.26386,49.75_21.25
+81828,Libusza,found,49.71196,21.24106,49.75_21.25
+81836,Siepietnica,found,49.75451,21.29687,49.75_21.25
+81844,Skołyszyn,found,49.74511,21.33926,49.75_21.25
+81901,Nowy Sącz,found,49.60653,20.70267,49.50_20.75
+81935,Nowy Sącz Miasto,found,49.62014,20.69111,49.50_20.75
+81943,Nowy Sącz Chełmiec,found,49.63066,20.67707,49.75_20.75
+81950,Marcinkowice,found,49.67096,20.65815,49.75_20.75
+82032,Stary Sącz,found,49.55968,20.64332,49.50_20.75
+82057,Nowy Sącz Biegonice,found,49.58595,20.66039,49.50_20.75
+82065,Barcice,found,49.52655,20.64865,49.50_20.75
+82073,Rytro,found,49.48635,20.68023,49.50_20.75
+82081,Młodów,found,49.46919,20.6951,49.50_20.75
+82099,Piwniczna-Zdrój,found,49.44064,20.71737,49.50_20.75
+82115,Piwniczna,found,49.43167,20.71773,49.50_20.75
+82131,Kamionka Wielka,found,49.57802,20.78142,49.50_20.75
+82149,Nowy Sącz Jamnica,found,49.58748,20.74328,49.50_20.75
+8227,Gronowo Elbląskie,found,54.09001,19.30595,54.00_19.25
+82404,Muszyna,found,49.34565,20.89335,49.25_21.00
+82446,Muszyna Zdrój,found,49.35738,20.89504,49.25_21.00
+82453,Powroźnik,found,49.36816,20.93978,49.25_21.00
+82487,Krynica-Zdrój,found,49.40963,20.95715,49.50_21.00
+82529,Żegiestów,found,49.36756,20.78526,49.25_20.75
+82537,Milik,found,49.34578,20.85048,49.25_20.75
+82545,Andrzejówka,found,49.34061,20.82099,49.25_20.75
+82552,Żegiestów-Zdrój,found,49.36271,20.80392,49.25_20.75
+82560,Zubrzyk,found,49.38747,20.75385,49.50_20.75
+82578,Wierchomla Wielka,found,49.40253,20.75534,49.50_20.75
+82586,Łomnica-Zdrój,found,49.41896,20.72507,49.50_20.75
+82602,Rzeszów Staroniwa,found,50.03849,21.98973,50.00_22.00
+82636,Strażów,found,50.06742,22.11452,50.00_22.00
+82644,Rzeszów Załęże,found,50.05853,22.06933,50.00_22.00
+82651,Krzemienica,found,50.08174,22.18716,50.00_22.25
+82669,Rzeszów Główny,found,50.04299,22.00606,50.00_22.00
+82677,Rzeszów Osiedle,found,50.02259,21.97776,50.00_22.00
+82727,Boguchwała,found,49.98429,21.93453,50.00_22.00
+82735,Rzeszów Zwięczyca,found,50.00593,21.95717,50.00_22.00
+82743,Wisłoczanka,found,49.95178,21.91484,50.00_22.00
+82750,Babica,found,49.93443,21.89955,50.00_22.00
+82768,Czudec,found,49.94031,21.83331,50.00_21.75
+82776,Zaborów,found,49.90731,21.83037,50.00_21.75
+82784,Strzyżów nad Wisłokiem,found,49.86926,21.80151,49.75_21.75
+82792,Babica Kolonia,found,49.9338,21.86996,50.00_21.75
+828,Daleszewo,found,53.30628,14.52908,53.25_14.50
+82826,Dobrzechów,found,49.87286,21.74366,49.75_21.75
+82834,Kalembina,found,49.86924,21.68535,49.75_21.75
+82842,Wiśniowa,found,49.86617,21.65192,49.75_21.75
+82859,Frysztak,found,49.83155,21.61818,49.75_21.50
+82867,Przybówka,found,49.79879,21.64745,49.75_21.75
+82875,Wojaszówka,found,49.77631,21.65911,49.75_21.75
+82883,Szebnie,found,49.75611,21.61558,49.75_21.50
+82925,Zaczernie,found,50.09537,21.97934,50.00_22.00
+82941,Głogów Małopolski,found,50.14703,21.95999,50.25_22.00
+82958,Budy Głogowskie,found,50.16821,21.91817,50.25_22.00
+82966,Widełka,found,50.20156,21.87291,50.25_21.75
+82974,Kolbuszowa,found,50.24541,21.78505,50.25_21.75
+82982,Zarębki,found,50.27244,21.76204,50.25_21.75
+82990,Cmolas,found,50.29388,21.75202,50.25_21.75
+83022,Łańcut,found,50.08175,22.2264,50.00_22.25
+83030,Głuchów,ambiguous,,,
+83048,Kosina,found,50.08357,22.32285,50.00_22.25
+83055,Rogóżno koło Łańcuta,found,50.08357,22.36251,50.00_22.25
+83063,Grzęska,found,50.08004,22.45256,50.00_22.50
+83105,Przeworsk,found,50.06699,22.50544,50.00_22.50
+83139,Gniewczyna,found,50.10022,22.52146,50.00_22.50
+83147,Tryńcza,found,50.13676,22.53893,50.25_22.50
+83170,Grodzisko Dolne,found,50.17007,22.50872,50.25_22.50
+83188,Wierzawice,found,50.23901,22.46418,50.25_22.50
+83220,Leżajsk,found,50.26383,22.41999,50.25_22.50
+83238,Jelna,found,50.30406,22.36472,50.25_22.25
+83246,Nowa Sarzyna,found,50.32024,22.34839,50.25_22.25
+83253,Nowa Sarzyna Kolonia,found,50.33091,22.33605,50.25_22.25
+83261,Jarosław,found,50.01062,22.67839,50.00_22.75
+83279,Pełkinie,found,50.04775,22.61172,50.00_22.50
+83337,Przysieki,found,49.73298,21.39386,49.75_21.50
+83352,Jasło Niegłowice,found,49.72614,21.45099,49.75_21.50
+83360,Tarnowiec,found,49.73625,21.57788,49.75_21.50
+83378,Gliniczek,found,49.737,21.53852,49.75_21.50
+83386,Jedlicze Męcinka,found,49.72618,21.62608,49.75_21.75
+83394,Jedlicze,found,49.71903,21.64798,49.75_21.75
+83410,Jasło,found,49.73746,21.4704,49.75_21.50
+83501,Krosno,found,49.69372,21.7489,49.75_21.75
+83550,Krosno Turaszówka,found,49.70924,21.69828,49.75_21.75
+83568,Krosno Polanka,found,49.70193,21.72223,49.75_21.75
+836,Czepino,found,53.28503,14.51265,53.25_14.50
+83600,Sanok,found,49.55277,22.21149,49.50_22.25
+83725,Zarszyn,found,49.58417,22.01956,49.50_22.00
+83758,Zagórz,found,49.51345,22.26434,49.50_22.25
+8409,Pelplin,found,53.92692,18.70728,54.00_18.75
+84202,Żurawica Osobowa,found,49.81996,22.82446,49.75_22.75
+8425,Kulice Tczewskie,found,53.87951,18.6905,54.00_18.75
+84301,Radymno,found,49.93972,22.82832,50.00_22.75
+84319,Ostrów koło Radymna,found,49.95435,22.78359,50.00_22.75
+84327,Sośnica Jarosławska,found,49.90156,22.85151,50.00_22.75
+8433,Morzeszczyn,found,53.83673,18.68622,53.75_18.75
+84335,Niziny,found,49.87868,22.86187,50.00_22.75
+84343,Walawa,found,49.86262,22.85715,49.75_22.75
+844,Dolna Odra,found,53.21131,14.48096,53.25_14.50
+84400,Przemyśl Główny,found,49.78361,22.78015,49.75_22.75
+84434,Przemyśl Zasanie,found,49.79347,22.77373,49.75_22.75
+84582,Medyka Towarowa,found,49.78619,22.88394,49.75_23.00
+84590,Medyka Rozrządowa,found,49.79413,22.91026,49.75_23.00
+84707,Munina,found,49.99033,22.71855,50.00_22.75
+84723,Surochów,found,50.01263,22.76887,50.00_22.75
+84731,Bobrówka,found,50.0497,22.8592,50.00_22.75
+8474,Smętowo,found,53.74796,18.68589,53.75_18.75
+84749,Zagrody,found,50.05147,22.90488,50.00_23.00
+84756,Korzenica,found,50.05592,22.93698,50.00_23.00
+84764,Nowa Grobla,found,50.08879,22.99359,50.00_23.00
+84772,Oleszyce,found,50.15711,23.03668,50.25_23.00
+84780,Lubaczów,found,50.16581,23.12576,50.25_23.25
+8482,Majewo,found,53.80187,18.67951,53.75_18.75
+84822,Basznia Dolna,found,50.18995,23.20724,50.25_23.25
+84848,Horyniec-Zdrój,found,50.1944,23.35686,50.25_23.25
+84954,Hrebenne,found,50.29837,23.57603,50.25_23.50
+851,Gryfino,found,53.25412,14.49296,53.25_14.50
+8532,Subkowy,found,53.98613,18.75358,54.00_18.75
+8540,Czarlin,found,54.04816,18.76682,54.00_18.75
+8607,Starogard Gdański,found,53.97715,18.52577,54.00_18.50
+8664,Piesienice,found,53.96502,18.39565,54.00_18.50
+8672,Pinczyn,found,53.96223,18.34833,54.00_18.25
+8680,Zblewo,found,53.94273,18.30533,54.00_18.25
+869,Widuchowa,found,53.12381,14.44614,53.00_14.50
+8698,Bytonia,found,53.93181,18.26741,54.00_18.25
+8706,Swarożyn,found,54.03805,18.65618,54.00_18.75
+8714,Szpęgawsk,found,54.00694,18.60982,54.00_18.50
+8722,Rokitki Tczewskie,found,54.08087,18.73691,54.00_18.75
+8904,Czersk,found,53.80072,17.97059,53.75_18.00
+8920,Gutowiec,found,53.77756,17.86104,53.75_17.75
+893,Krzywin Gryfiński,found,53.08843,14.45376,53.00_14.50
+8938,Rytel Wieś,found,53.76053,17.7732,53.75_17.75
+8946,Rytel,found,53.74823,17.72512,53.75_17.75
+8953,Krojanty,found,53.73016,17.6557,53.75_17.75
+8961,Czarna Woda,found,53.85121,18.10864,53.75_18.00
+8979,Łąg,found,53.83096,18.06272,53.75_18.00
+8987,Kamienna Karczma,found,53.87714,18.16264,54.00_18.25
+8995,Kaliska,found,53.90263,18.21539,54.00_18.25
+9027,Szlachta,found,53.76289,18.11974,53.75_18.00
+9035,Będźmierowice,found,53.78796,18.04276,53.75_18.00
+919,Pacholęta,found,53.17149,14.47159,53.25_14.50
+9209,Olsztyn Główny,found,53.78574,20.49767,53.75_20.50
+9233,Olsztyn Zachodni,found,53.77873,20.4691,53.75_20.50
+9258,Bukwałd,found,53.86776,20.37892,53.75_20.50
+9266,Cerkiewnik,found,53.90965,20.39672,54.00_20.50
+9274,Swobodna,found,53.93552,20.39271,54.00_20.50
+9282,Dobre Miasto,found,53.98295,20.38539,54.00_20.50
+9290,Bzowiec,found,54.01962,20.31615,54.00_20.25
+9316,Rogiedle,found,54.03715,20.28423,54.00_20.25
+9340,Lubomino,found,54.0665,20.23271,54.00_20.25
+9357,Łęgajny,found,53.8211,20.61726,53.75_20.50
+9365,Barczewo,found,53.84475,20.7003,53.75_20.75
+9381,Marcinkowo,found,53.69543,20.67114,53.75_20.75
+9399,Pasym,found,53.63225,20.76462,53.75_20.75
+9407,Klewki,found,53.73625,20.56828,53.75_20.50
+9415,Stawiguda,found,53.65072,20.40758,53.75_20.50
+9423,Bartąg,found,53.71318,20.4473,53.75_20.50
+9431,Gągławki,found,53.68022,20.43721,53.75_20.50
+9449,Gryźliny,found,53.61309,20.3466,53.50_20.25
+9456,Olsztynek,found,53.58451,20.29482,53.50_20.25
+9464,Waplewo,found,53.51128,20.35565,53.50_20.25
+9472,Bujaki,found,53.47944,20.37599,53.50_20.50
+9480,Dobrzyń,found,53.43423,20.38657,53.50_20.50
+9514,Olsztyn Gutkowo,found,53.80883,20.40368,53.75_20.50
+9522,Jonkowo,found,53.81585,20.29609,53.75_20.25
+9530,Godki,found,53.8176,20.25035,53.75_20.25
+9548,Wołowno,found,53.81727,20.19819,53.75_20.25
+9555,Gamerki Wielkie,found,53.84494,20.13852,53.75_20.25
+9613,Naterki,found,53.74622,20.37659,53.75_20.50
+9621,Unieszewo,found,53.72892,20.29887,53.75_20.25
+9704,Czerwonka,found,53.91399,20.89277,54.00_21.00
+9720,Górowo,found,53.95948,20.98448,54.00_21.00
+9738,Wipsowo,found,53.89478,20.7976,54.00_20.75
