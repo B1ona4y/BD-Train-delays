@@ -48,6 +48,7 @@ Results are saved in `data/clean/`. If you rerun a step, rerun all the steps aft
 To stop the containers: `docker compose down`.
 
 Design decisions and the reasons behind them are described in [docs/decisions.md](docs/decisions.md).
+All features, their meaning and empty values, and how to start a model: [docs/features.md](docs/features.md).
 
 ## To be continued...
 
