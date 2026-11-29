@@ -2,6 +2,7 @@
 
 1. [Broadcast joins are disabled in `build_features.py`](#1-broadcast-joins-are-disabled-in-build_featurespy)
 2. [Train and test are split by date, not randomly](#2-train-and-test-are-split-by-date-not-randomly)
+3. [Edge history uses only earlier days](#3-edge-history-uses-only-earlier-days)
 
 Known limitations of the data are listed at the end, in [Known limitations](#known-limitations).
 
@@ -86,12 +87,50 @@ all new days into the test, so it would be half of the data. The new dates keep 
 ### What `--stats-end` has to do with it
 The edge history features (`edge_typical_delay_change`, `edge_share_gain_3min`, `edge_history_hops`)
 are learned from days up to `--stats-end`. It must be the last **fit** day: then neither the
-validation day nor the test days are used to build features. A row also never uses its own day.
+validation day nor the test days are used to build features. A row also uses only days before
+its own day (see [decision 3](#3-edge-history-uses-only-earlier-days)).
 
 ### Limitation
 17 Nov 2026 is a Tuesday, so each day of the week appears only once or twice.
 The validation day (23 Nov) is the only Monday, and validation and test have no weekend days.
 Features that depend on the day of the week (`day_of_week`) cannot be checked well with this data.
+
+## 3. Edge history uses only earlier days
+
+**Decision.** The edge history features (`edge_history_hops`, `edge_typical_delay_change`,
+`edge_share_gain_3min`) of a row on day D are built only from days **before** D
+(and, as before, not after `--stats-end`).
+
+### Problem
+Before, a row used all days up to `--stats-end` except its own day. Example for the fit days 17–22 Nov:
+
+| Row of | Days used before | Days used now |
+|---|---|---|
+| 17 Nov | 18–22 | none |
+| 19 Nov | 17, 18, 20–22 | 17, 18 |
+| 23 Nov (validation) | 17–22 | 17–22 |
+
+So a training row "knew" how its hop behaved on **later** days. In a real forecast on day D,
+the delays of later days are not known yet. This was found in the review of the pull request.
+
+### What it affected
+- **Not** the validation and test scores: their rows are after `--stats-end`, so they use only
+  earlier fit days, and no validation or test target is used in training. The scores stayed honest.
+- The training rows: there the feature came from neighbouring days on both sides, which are
+  similar to the row's own day. For validation and test rows it came only from older days.
+  The feature meant different things in training and in use, so the model could trust it too much.
+
+### How it works now
+1. Sum the hops, delay changes and "gains" per hop and day (as before).
+2. For every (hop, day) that has rows, add up the sums of all earlier days of this hop
+   with a window that ends one row before the current day.
+3. Join these sums to the rows by hop and day.
+
+`MIN_HISTORY_HOPS` stays: with fewer than 10 hops on earlier days, the averages stay empty.
+
+### Cost
+The first day has no history, and the early days often have too few hops, so these features
+are empty for more training rows than before. The Pipeline already handles empty values.
 
 ## Known limitations
 

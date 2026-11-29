@@ -41,7 +41,7 @@ NUMERIC_FEATURES = [
     "station_recent_trains", "station_recent_dwell_change",
     # Network load: how many trains the timetable plans at stop N in this hour and on this day.
     "station_trains_per_hour", "station_trains_per_day",
-    # Typical behaviour of the hop N -> N+1 on other days.
+    # Typical behaviour of the hop N -> N+1 on earlier days.
     "edge_history_hops", "edge_typical_delay_change", "edge_share_gain_3min",
     # Position in the trip: how many stops are left until the last one.
     "stops_to_end",
@@ -62,7 +62,7 @@ RECENT_MINUTES = 60
 # The typical behaviour of a hop is learned only from days up to this date.
 # It is the last "fit" day in notebooks/model.ipynb: validation and test days stay unseen.
 STATS_END = "2026-11-22"
-# With fewer hops on other days, an average is just noise, so it stays empty.
+# With fewer hops on earlier days, an average is just noise, so it stays empty.
 MIN_HISTORY_HOPS = 10
 # A hop where the train loses at least this many minutes counts as a "gain" of delay.
 GAIN_MINUTES = 3
@@ -329,38 +329,41 @@ def add_edge_history_features(df, stats_end):
 
     Two rules keep the target hidden:
     - only days up to stats_end are used, so validation and test days are never seen;
-    - a row never uses its own day, otherwise its own target would be in the average.
+    - a row uses only days before its own day, as in a real forecast:
+      on day D the delays of day D and of later days are not known yet.
+    So a training row never sees later training days, and the first day has no history.
     """
     edge = ["station_id", "next_station_id"]
     change = F.col(TARGET) - F.col("departure_delay_min")
+    names = ["hops", "change", "gains"]
 
-    # Sums per hop and day. Sums (not averages) are used, so that one day can be subtracted later.
+    # Sums per hop and day. Sums (not averages) are used, so that days can be added up later.
     per_day = (df.filter((F.col("service_date") <= F.to_date(F.lit(stats_end))) & change.isNotNull())
                .groupBy(*edge, "service_date")
                .agg(F.count("*").alias("day_hops"),
                     F.sum(change).alias("day_change"),
                     F.sum((change >= GAIN_MINUTES).cast("long")).alias("day_gains")))
-    totals = per_day.groupBy(*edge).agg(
-        F.sum("day_hops").alias("all_hops"),
-        F.sum("day_change").alias("all_change"),
-        F.sum("day_gains").alias("all_gains"),
-    )
 
-    def without_own_day(name):
-        # Total over all days minus the row's own day (0 if that day is not used at all).
-        return F.coalesce(F.col(f"all_{name}"), F.lit(0)) - F.coalesce(F.col(f"day_{name}"), F.lit(0))
+    # Every (hop, day) that has rows, also days after stats_end and days with no usable hops.
+    # For each of them: sums over all earlier days of the same hop (the frame ends one row before).
+    earlier_days = (Window.partitionBy(*edge).orderBy("service_date")
+                    .rowsBetween(Window.unboundedPreceding, -1))
+    history = (df.select(*edge, "service_date").distinct()
+               .join(per_day, edge + ["service_date"], "left")
+               .select(*edge, "service_date",
+                       *[F.coalesce(F.sum(f"day_{name}").over(earlier_days), F.lit(0)).alias(f"past_{name}")
+                         for name in names]))
 
-    hops = without_own_day("hops")
+    hops = F.coalesce(F.col("past_hops"), F.lit(0))
     enough = hops >= MIN_HISTORY_HOPS
-    return (df.join(totals, edge, "left")
-            .join(per_day, edge + ["service_date"], "left")
-            # Number of hops on other days the averages are based on
+    return (df.join(history, edge + ["service_date"], "left")
+            # Number of hops on earlier days the averages are based on
             .withColumn("edge_history_hops", hops)
             # Average minutes lost on this hop
-            .withColumn("edge_typical_delay_change", F.when(enough, without_own_day("change") / hops))
+            .withColumn("edge_typical_delay_change", F.when(enough, F.col("past_change") / hops))
             # Share of trains that lost at least GAIN_MINUTES on this hop
-            .withColumn("edge_share_gain_3min", F.when(enough, without_own_day("gains") / hops))
-            .drop("all_hops", "all_change", "all_gains", "day_hops", "day_change", "day_gains"))
+            .withColumn("edge_share_gain_3min", F.when(enough, F.col("past_gains") / hops))
+            .drop(*[f"past_{name}" for name in names]))
 
 
 def main():
