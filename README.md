@@ -4,7 +4,7 @@ Big Data project: predicting delays of Polish trains (all operators) with Apache
 ## How to run
 
 You need Docker with Docker Compose. Run all commands from the repository root.
-The raw data (17-23 Nov 2026) is already in `data/dirty/`.
+The raw data (17-28 Nov 2026) is already in `data/dirty/`.
 
 **1. Start the containers**
 ```bash
@@ -41,6 +41,7 @@ docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-m
 ```
 
 **6. Split into train and test:** open http://localhost:8888, then `notebooks/model.ipynb`, and run all cells.
+The dates of the split are set in `src/split_dates.py`. After changing them, rerun steps 5 and 6.
 Afterwards choose **Kernel → Shut Down Kernel**, otherwise the next Spark job may wait for free cores.
 
 Results are saved in `data/clean/`. If you rerun a step, rerun all the steps after it.

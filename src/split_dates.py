@@ -16,9 +16,9 @@ Why the split is by date: docs/decisions.md, decision 2.
 from datetime import date, timedelta
 
 # First day of validation. Several days are allowed: all days until TEST_START.
-VALIDATION_START = date(2026, 11, 23)
+VALIDATION_START = date(2026, 11, 25)
 # First day of the test.
-TEST_START = date(2026, 11, 24)
+TEST_START = date(2026, 11, 26)
 
 # Last fit day. Validation and test days are never used to build features.
 FIT_END = VALIDATION_START - timedelta(days=1)

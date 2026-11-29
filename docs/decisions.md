@@ -60,11 +60,13 @@ In our case step 5 takes about 1.5 minutes for 1.1 million pairs, which is accep
 
 | Part | Dates | Used for |
 |---|---|---|
-| fit | 17–22 Nov | training model variants |
-| validation | 23 Nov | comparing the variants |
-| test | 24–26 Nov | the final check only |
+| fit | 17–24 Nov | training model variants |
+| validation | 25 Nov | comparing the variants |
+| test | 26–28 Nov | the final check only |
 
-`build_features.py --stats-end` is set to 22 Nov, the last fit day (see below).
+The dates are set in one place, `src/split_dates.py`. Both `build_features.py` and the notebook
+read them from there, so the split and the features cannot use different dates.
+`build_features.py --stats-end` is the last fit day `FIT_END` (see below).
 
 ### Why not a random split
 1. **Neighbouring rows of one trip are almost the same.** One row is one hop of one train.
@@ -82,18 +84,26 @@ Dropping `day_of_week` would not help: the rows stay connected through the trip 
 
 ### Why these dates
 After the data grew to 10 days (17–26 Nov), the old dates (test 22–23 Nov) would have put
-all new days into the test, so it would be half of the data. The new dates keep about
-60% / 10% / 30% of the rows for fit / validation / test.
+all new days into the test, so it would be half of the data. They were moved to fit 17–22,
+validation 23 and test 24–26 Nov.
+
+After the data grew to 12 days (17–28 Nov), they were moved again, for two reasons:
+- the old dates would have put 5 of 12 days into the test;
+- the first frost and snow came on 23–24 Nov. With the old dates the fit days had almost
+  no frost (see [L2](#l2-fit-days-were-warm-the-cold-came-later)), now these two days are in fit.
+
+The new dates keep about 67% / 9% / 24% of the stops for fit / validation / test
+(counted on the raw stops; the pairs are split in about the same way).
 
 ### What `--stats-end` has to do with it
 The edge history features (`edge_typical_delay_change`, `edge_share_gain_3min`, `edge_history_hops`)
 are learned from days up to `--stats-end`. It must be the last **fit** day: then neither the
-validation day nor the test days are used to build features. A row also uses only days before
+validation days nor the test days are used to build features. A row also uses only days before
 its own day (see [decision 3](#3-edge-history-uses-only-earlier-days)).
 
 ### Limitation
 17 Nov 2026 is a Tuesday, so each day of the week appears only once or twice.
-The validation day (23 Nov) is the only Monday, and validation and test have no weekend days.
+The validation day (25 Nov) is a Wednesday, and the test (Thursday to Saturday) has only one weekend day.
 Features that depend on the day of the week (`day_of_week`) cannot be checked well with this data.
 
 ## 3. Edge history uses only earlier days
@@ -216,3 +226,24 @@ In the data for 17–26 Nov there are 17 such rows: 7 trains, 17 train runs.
 **How to fix it later.** In `clean_data.py`, set aside rows that have neither a planned arrival
 nor a planned departure, because such a row is not a real stop. Before doing this, check the other
 194 rows without planned times: they have no `stop_id` and no `stop_name`, so they are a different case.
+
+### L2. Fit days were warm, the cold came later
+
+**What is wrong.** The weather changed during the collected days: it was warm until 22 Nov,
+and from 25 Nov it was mostly below zero. Share of stops at the hour of their departure:
+
+| Part | Dates | Below 0 °C | Snowing in the last 3 hours |
+|---|---|---|---|
+| fit | 17–24 Nov | 7.0% | 11.6% |
+| validation | 25 Nov | 41.8% | 6.3% |
+| test | 26–28 Nov | 84.1% | 15.2% |
+
+With the old dates (fit 17–22 Nov) only 3.5% of the fit rows were below zero, so the split was
+moved (see [decision 2](#why-these-dates)). It is better now, but still not good.
+
+**What it affects.** The model learns from days with little frost, and then it is checked
+on cold days. A tree model cannot guess what happens below the values it has seen:
+it treats −5 °C like the coldest hour of the fit days. So the weather features may help less
+than they could, and the validation score is not a good guide for them.
+
+**How to fix it later.** Collect more cold days, then move the dates in `src/split_dates.py`.

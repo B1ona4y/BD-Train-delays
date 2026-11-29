@@ -10,8 +10,8 @@ Output: data/clean/features.parquet      One row per pair: features + target
 Text features stay as text and missing numbers stay empty.
 Both will be handled later in the MLlib Pipeline.
 
-The typical behaviour of hops is learned from days up to --stats-end (default 2026-11-22).
-If you change the dates of the split in notebooks/model.ipynb, change --stats-end too.
+The typical behaviour of hops is learned only from the fit days.
+The dates of the split are in src/split_dates.py (used by notebooks/model.ipynb too).
 
 Run from the repository root:
   docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/build_features.py
@@ -23,6 +23,8 @@ from datetime import date
 
 from pyspark.sql import SparkSession, functions as F
 from pyspark.sql.window import Window
+
+from split_dates import FIT_END
 
 TRIP_COLUMNS = ["service_date", "trip_id"]
 
@@ -64,9 +66,6 @@ ROW_KEY = TRIP_COLUMNS + ["stop_sequence"]
 # How far back to look at other trains, in minutes.
 RECENT_MINUTES = 60
 
-# The typical behaviour of a hop is learned only from days up to this date.
-# It is the last "fit" day in notebooks/model.ipynb: validation and test days stay unseen.
-STATS_END = "2026-11-22"
 # With fewer hops on earlier days, an average is just noise, so it stays empty.
 MIN_HISTORY_HOPS = 10
 # A hop where the train loses at least this many minutes counts as a "gain" of delay.
@@ -427,7 +426,8 @@ def main():
     parser.add_argument("--weather-hourly", default="/opt/project/data/weather/hourly.parquet")
     parser.add_argument("--output", default="/opt/project/data/clean/features.parquet")
     parser.add_argument("--master", default=os.environ.get("SPARK_MASTER", "local[*]"))
-    parser.add_argument("--stats-end", default=STATS_END, type=date.fromisoformat,
+    # The default is the last fit day from src/split_dates.py. Change the dates there, not here.
+    parser.add_argument("--stats-end", default=FIT_END, type=date.fromisoformat,
                         help="Last day (YYYY-MM-DD) used to learn the typical behaviour of hops")
     args = parser.parse_args()
     # "overwrite" deletes the output first, so it must never be an input.
