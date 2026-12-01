@@ -3,8 +3,9 @@ Big Data project: predicting delays of Polish trains (all operators) with Apache
 
 ## How to run
 
-You need Docker with Docker Compose. Run all commands from the repository root.
-The raw data (17-28 Nov 2026) is already in `data/dirty/`.
+You need Docker with Docker Compose, with at least **8 GB of memory** for Docker
+(Docker Desktop: Settings → Resources). With less, Spark executors are killed (exit code 137).
+Run all commands from the repository root. The raw data (17-28 Nov 2026) is already in `data/dirty/`.
 
 **1. Start the containers**
 ```bash
@@ -13,8 +14,8 @@ docker compose up -d --build
 
 **2. Allow the containers to write files** (first run only, Linux)
 ```bash
-mkdir -p data/clean
-chmod 777 data/clean notebooks
+mkdir -p data/clean data/model
+chmod 777 data/clean data/model notebooks
 chmod 666 notebooks/model.ipynb
 ```
 
@@ -45,16 +46,51 @@ The dates of the split are set in `src/split_dates.py`. After changing them, rer
 Afterwards choose **Kernel → Shut Down Kernel**, otherwise the next Spark job may wait for free cores.
 
 Results are saved in `data/clean/`. If you rerun a step, rerun all the steps after it.
+
+**7. Regression of the delay (optional, for comparison)**
+```bash
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/train_models.py
+```
+
+**8. Features for several horizons N+k** (k = 1 2 3 5 10, about 10-15 min per k)
+```bash
+bash scripts/run_horizons.sh
+python src/summarize_horizons.py        # on the host, needs pandas: writes docs/horizons.md
+```
+
+**9. Classifiers for the risk that the delay grows**
+```bash
+bash scripts/run_classifiers.sh
+python src/summarize_classifiers.py     # on the host: writes docs/classifiers.md
+```
+
+**10. Final check on the test days** (once, for the chosen model: k = 3, GBT)
+```bash
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  /opt/project/src/train_classifiers.py --final --models gbt --rule edge_share_gain_3min \
+  --input /opt/project/data/horizons/k3/features.parquet \
+  --output-dir /opt/project/data/horizons/k3/classifier_test
+```
+
 To stop the containers: `docker compose down`.
+
+If Spark cannot delete old results ("Unable to clear output directory"), the files belong to another
+user, for example after switching between Docker Engine and Docker Desktop:
+`sudo chown -R $USER:$USER data/clean`.
 
 Design decisions and the reasons behind them are described in [docs/decisions.md](docs/decisions.md).
 All features, their meaning and empty values, and how to start a model: [docs/features.md](docs/features.md).
 
-## To be continued...
+## Results
 
-The data is ready: one row is one hop between two stations, and the goal is the arrival delay at the next one.
+The laziest forecast possible, *"the delay will not change"*, is within 1 minute for about 95% of hops.
 
-But there is a rival waiting. The laziest forecast possible, *"the delay will not change"*,
-is already within 1 minute for about 95% of hops.
+- **Minutes: it cannot be beaten.** The regression (Linear Regression, Random Forest, GBT) is worse
+  than it on MAE at every horizon of 1 to 10 stops ahead: [docs/horizons.md](docs/horizons.md).
+- **So the model answers another question:** *what is the chance that the delay of this train grows
+  by 3+ (or 5+) minutes over the next 3 stops?* Why: [docs/problem_framing.md](docs/problem_framing.md).
+- **This it does better than a simple rule.** On the test days (26-28 Nov) GBT beats the best
+  one-feature rule by +12% PR-AUC (growth ≥ 3 min) and +22% (≥ 5 min), on every day, and its chances
+  are close to the real frequencies: [docs/classifiers.md](docs/classifiers.md).
 
-**Can an MLlib model beat it? Find out in the pipeline branch...** 🚆
+The decision and its cost: [docs/decisions.md](docs/decisions.md#5-the-model-predicts-the-risk-that-the-delay-grows-not-the-delay-in-minutes). 🚆

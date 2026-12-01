@@ -34,6 +34,9 @@ A row exists only if N and N+1 are true neighbours in the timetable (`stop_seque
 no stop missing in between) and the arrival delay at N+1 is known. Cancelled trips, skipped
 stops and delays that are not from the live feed were removed earlier, in `clean_data.py`.
 
+This describes the default horizon k = 1. `build_pairs.py --horizon k` builds rows N → N+k
+instead; then "next" in column names means stop N+k. See [horizons.md](horizons.md).
+
 The key of a row is `service_date` + `trip_id` + `stop_sequence`.
 
 ## 2. Files and how to read them
@@ -69,6 +72,9 @@ Columns of the files:
 
 `target_next_arrival_delay_min`: the arrival delay at stop N+1, in minutes
 (negative = the train came early). It comes from the live data of the carriers.
+With `build_pairs.py --horizon k` it is the arrival delay at stop N+k ([horizons.md](horizons.md)).
+The classifiers have no column of their own: `src/train_classifiers.py` computes their label from
+this target, "the delay grows by ≥ 3 (or 5) min" = target − current delay ≥ 3 ([classifiers.md](classifiers.md)).
 
 The simplest possible forecast is **"the delay will not change"**: the arrival delay at N+1
 equals the departure delay at N (`departure_delay_min`). Most hops are short and the delay

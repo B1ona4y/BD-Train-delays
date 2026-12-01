@@ -4,6 +4,7 @@
 2. [Train and test are split by date, not randomly](#2-train-and-test-are-split-by-date-not-randomly)
 3. [Edge history uses only earlier days](#3-edge-history-uses-only-earlier-days)
 4. [Weather is taken at stop N, in the hour before the departure](#4-weather-is-taken-at-stop-n-in-the-hour-before-the-departure)
+5. [The model predicts the risk that the delay grows, not the delay in minutes](#5-the-model-predicts-the-risk-that-the-delay-grows-not-the-delay-in-minutes)
 
 Known limitations of the data are listed at the end, in [Known limitations](#known-limitations).
 
@@ -197,6 +198,50 @@ so `build_features.py` does not need the internet and every run uses the same we
 - Coordinates of big stations (Warszawa Centralna, Kraków Główny, Gdańsk Główny, ...) were checked by hand.
 
 See also [L2](#l2-fit-days-were-warm-the-cold-came-later): the fit days had almost no frost.
+
+## 5. The model predicts the risk that the delay grows, not the delay in minutes
+
+**Decision.** The forecast in minutes is the current delay ("the delay will not change").
+The MLlib model (GBT, horizon k = 3 stops) gives the **chance that the delay grows by ≥ 3 min**,
+and by ≥ 5 min, by stop N+k.
+
+### Problem
+
+The regression of the delay (Linear Regression, Random Forest, GBT) was worse than "the delay will
+not change" on MAE at every horizon k = 1…10 ([horizons.md](horizons.md)). On most hops the delay does
+not change, so the baseline is almost exact there, and the models lose a little on every such hop.
+
+### Why this question
+
+- The baseline error comes almost entirely from rare growth events: at k = 1, 1.2% of the hops
+  cause 76% of its squared error ([problem_framing.md](problem_framing.md)).
+- Growth by 3+ or 5+ min can be ranked well (ROC-AUC 0.82–0.85 at k = 3), better than any simple rule.
+- Growth by 10+ min is not better than a simple rule, and jumps of 30+ min are not predictable at all
+  with this data, so they are not offered as an answer.
+- The change of the delay works the same for a train that is 2 min late and one that is 25 min late,
+  unlike a fixed threshold such as "≥ 6 min late".
+
+### Options we considered
+
+| Option | Why not |
+|---|---|
+| Improve the regression (loss for MAE, two-step model) | It would still answer "how many minutes", where the current delay is almost exact on most hops |
+| A longer horizon for the regression | Tried for k = 1…10: no gain over the baseline ([horizons.md](horizons.md)) |
+| Categories of the absolute delay (6–10, 10–15, 15–30, 30+ min) | The larger categories cannot be predicted (30+ min: ROC-AUC 0.52) |
+
+### How it was checked
+
+Chosen on the validation day (25 Nov), then checked once on the test days 26–28 Nov
+([classifiers.md](classifiers.md)): GBT beats the best simple rule (`edge_share_gain_3min`) by +12%
+PR-AUC for growth ≥ 3 min and +22% for ≥ 5 min, on every test day, and its probabilities are close
+to the real frequencies.
+
+### Cost
+
+- The answer is a chance, not a promise: at 30% of the events caught, about one alarm in three is right.
+- Most of the signal is in one feature, the history of the segment. The model adds about 11–15% more
+  found events over that rule at the same number of alarms.
+- Accuracy cannot be used to present the result: "always no growth" is right 94% of the time.
 
 ## Known limitations
 
