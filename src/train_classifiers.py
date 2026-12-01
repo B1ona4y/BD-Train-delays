@@ -28,6 +28,15 @@ Outputs (in --output-dir), for every threshold X:
   classifier_metrics.json                          all metrics, rules, calibration, parameters
 
 These are validation results for model selection, not final test results.
+
+--final is the one-time check of the chosen model on the test days: the model is trained on
+all days before TEST_START (fit + validation) and evaluated on TEST_START and later, also per day.
+Outputs are then named test_predictions.parquet and test_metrics.json. Choose everything
+(horizon, model, thresholds, parameters) on the validation day first, and run --final once:
+  docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+    /opt/project/src/train_classifiers.py --final --models gbt --rule edge_share_gain_3min \
+    --input /opt/project/data/horizons/k3/features.parquet \
+    --output-dir /opt/project/data/horizons/k3/classifier_test
 """
 
 import argparse
@@ -156,6 +165,10 @@ def main():
     parser.add_argument("--class-weight", choices=["none", "balanced"], default="none",
                         help="balanced gives the rare events more weight. It can help ranking, "
                              "but the probabilities are then too high (worse calibration)")
+    parser.add_argument("--rule", choices=RULES, default=None,
+                        help="Compare with this rule instead of the best one on the evaluated days")
+    parser.add_argument("--final", action="store_true",
+                        help="Train on all days before TEST_START and evaluate on the test days (run once)")
     parser.add_argument("--recall", type=float, default=0.3,
                         help="Report the precision when this share of the events is caught")
     parser.add_argument("--lr-max-iter", type=int, default=100)
@@ -179,18 +192,28 @@ def main():
     spark.sparkContext.setLogLevel("WARN")
 
     try:
-        # Same rule as the split in notebooks/model.ipynb: test days are never read.
-        data = (spark.read.parquet(args.input)
-                .filter(F.col("service_date") < F.lit(TEST_START)))
+        data = spark.read.parquet(args.input)
+        if args.final:
+            # Final check: train on fit + validation days, evaluate on the test days.
+            split_name = "test"
+            is_validation = F.col("service_date") >= F.lit(TEST_START)
+        else:
+            # Same rule as the split in notebooks/model.ipynb: test days are never read.
+            split_name = "validation"
+            data = data.filter(F.col("service_date") < F.lit(TEST_START))
+            is_validation = F.col("service_date") >= F.lit(VALIDATION_START)
+        # From here on, "validation" means the evaluated days: the test days with --final.
         data = prepare_features(data).withColumn(ROW_ID, F.monotonically_increasing_id())
-        is_validation = F.col("service_date") >= F.lit(VALIDATION_START)
         fit = data.filter(~is_validation).persist(StorageLevel.MEMORY_AND_DISK)
         validation = data.filter(is_validation).persist(StorageLevel.MEMORY_AND_DISK)
         fit_rows, validation_rows = fit.count(), validation.count()
         if not fit_rows or not validation_rows:
-            raise ValueError("Missing fit or validation rows, check split_dates.py and --input")
+            raise ValueError(f"Missing training or {split_name} rows, check split_dates.py and --input")
+        fit_days = fit.agg(F.min("service_date"), F.max("service_date")).first()
+        eval_days = validation.agg(F.min("service_date"), F.max("service_date")).first()
         print(f"Input: {args.input}")
-        print(f"Fit rows: {fit_rows:,}; validation rows: {validation_rows:,}")
+        print(f"Training days {fit_days[0]} - {fit_days[1]}: {fit_rows:,} rows")
+        print(f"Evaluated ({split_name}) days {eval_days[0]} - {eval_days[1]}: {validation_rows:,} rows")
 
         # Rules: an empty value gets the median of the fit days, so every row has a score.
         rule_fill = dict(zip(RULES, fit.approxQuantile(RULES, [0.5], 0.001)))
@@ -200,10 +223,12 @@ def main():
         output.mkdir(parents=True, exist_ok=True)
         results = {
             "task": "classification: delay at N+k - current delay >= threshold",
-            "split": "validation",
+            "split": split_name,
             "input": args.input,
             "validation_start": str(VALIDATION_START),
             "test_start": str(TEST_START),
+            "training_days": [str(fit_days[0]), str(fit_days[1])],
+            "evaluated_days": [str(eval_days[0]), str(eval_days[1])],
             "fit_rows": fit_rows,
             "validation_rows": validation_rows,
             "target": TARGET,
@@ -249,7 +274,9 @@ def main():
                      "rules": {}, "models": {}}
             for rule in RULES:
                 block["rules"][rule] = binary_metrics(y, collected[rule].to_numpy(), args.recall)
-            best_rule = max(block["rules"], key=lambda r: block["rules"][r]["pr_auc"])
+            # With --rule the rule is fixed in advance (chosen on the validation day), so the test
+            # days are not used to pick it. Otherwise the best rule on the evaluated days is used.
+            best_rule = args.rule or max(block["rules"], key=lambda r: block["rules"][r]["pr_auc"])
             block["best_rule"] = best_rule
 
             for model_name in args.models:
@@ -267,7 +294,18 @@ def main():
                 block["models"][model_name] = metrics
                 fitted.write().overwrite().save(str(output / name / f"{model_name}_pipeline"))
 
-            collected.reset_index(drop=True).to_parquet(output / name / "validation_predictions.parquet",
+            # Per evaluated day: are the results stable from day to day?
+            block["per_day"] = {}
+            for day, part in collected.groupby("service_date"):
+                y_day = part[EVENT].to_numpy()
+                if 0 < y_day.sum() < len(y_day):
+                    block["per_day"][str(day)] = {
+                        "rule": binary_metrics(y_day, part[best_rule].to_numpy(), args.recall),
+                        "models": {m: binary_metrics(y_day, part[f"p_{m}"].to_numpy(), args.recall)
+                                   for m in block["models"]},
+                    }
+
+            collected.reset_index(drop=True).to_parquet(output / name / f"{split_name}_predictions.parquet",
                                                         index=False)
             results["thresholds"][name] = block
 
@@ -276,7 +314,7 @@ def main():
             rows.append((f"Rule: {best_rule}", block["rules"][best_rule]["pr_auc"],
                          block["rules"][best_rule]["roc_auc"], block["rules"][best_rule][key]))
             rows += [(LABELS[m], v["pr_auc"], v["roc_auc"], v[key]) for m, v in block["models"].items()]
-            print(f"\nValidation, event rate {y.mean():.2%} ({int(y.sum()):,} events):")
+            print(f"\n{split_name.capitalize()}, event rate {y.mean():.2%} ({int(y.sum()):,} events):")
             print(f"  {'scorer':42} {'PR-AUC':>7} {'ROC-AUC':>8} {'P@R=' + format(args.recall, 'g'):>8}")
             for label, pr, roc, prec in rows:
                 print(f"  {label:42} {pr:7.3f} {roc:8.3f} {prec:8.3f}")
@@ -284,10 +322,16 @@ def main():
                 print(f"  {LABELS[m]} Brier={v['calibration']['brier']:.4f}; calibration "
                       + ", ".join(f"{b['bin']}: {b['mean_predicted']:.3f}->{b['observed_rate']:.3f} (n={b['rows']})"
                                   for b in v["calibration"]["bins"]))
+            if len(block["per_day"]) > 1:
+                print(f"  Per day (PR-AUC; rule {best_rule}):")
+                for day, d in block["per_day"].items():
+                    print(f"    {day}: event rate {d['rule']['event_rate']:.2%}, rule {d['rule']['pr_auc']:.3f}, "
+                          + ", ".join(f"{LABELS[m]} {v['pr_auc']:.3f}" for m, v in d["models"].items()))
 
-        (output / "classifier_metrics.json").write_text(
+        metrics_file = "test_metrics.json" if args.final else "classifier_metrics.json"
+        (output / metrics_file).write_text(
             json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"\nSaved classifiers, validation predictions and metrics to {output}")
+        print(f"\nSaved classifiers, {split_name} predictions and metrics to {output}")
         fit.unpersist()
         validation.unpersist()
     finally:
