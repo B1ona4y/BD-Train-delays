@@ -7,6 +7,9 @@ is evaluated on the same validation dates and rows. The test data is not read.
 Run inside the Spark/Jupyter container, from the repository root:
   PYTHONPATH=/opt/project/src /opt/spark/bin/spark-submit src/train_models.py
 
+--input trains on another file, e.g. features.parquet of one horizon (scripts/run_horizons.sh).
+Rows from TEST_START on are always dropped, so the test days are never read.
+
 Outputs:
   data/model/linear_regression_pipeline/
   data/model/random_forest_pipeline/
@@ -109,6 +112,9 @@ def build_model(name: str, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", default="/opt/project/data/clean")
+    parser.add_argument("--input", default=None,
+                        help="Parquet to train on (default: <data-dir>/train.parquet). "
+                             "May also be features.parquet: test days are dropped here")
     parser.add_argument("--output-dir", default="/opt/project/data/model")
     parser.add_argument("--models", nargs="+", choices=MODEL_NAMES,
                         default=list(MODEL_NAMES),
@@ -129,10 +135,14 @@ def main():
     spark.sparkContext.setLogLevel("WARN")
 
     try:
-        train = spark.read.parquet(f"{args.data_dir}/train.parquet")
-        days = train.agg(F.min("service_date"), F.max("service_date")).first()
-        if days[0] is None or days[1] >= TEST_START:
-            raise ValueError("Training data is empty or overlaps the reserved test days")
+        source = args.input or f"{args.data_dir}/train.parquet"
+        # Same rule as the split in notebooks/model.ipynb: test days are never read.
+        # For train.parquet this changes nothing, for features.parquet it drops the test days.
+        train = (spark.read.parquet(source)
+                 .filter(F.col("service_date") < F.lit(TEST_START)))
+        if train.limit(1).count() == 0:
+            raise ValueError(f"No rows before {TEST_START} in {source}")
+        print(f"Input: {source}")
 
         fit = prepare_features(train.filter(F.col("service_date") < F.lit(VALIDATION_START)))
         validation = prepare_features(train.filter(F.col("service_date") >= F.lit(VALIDATION_START)))
