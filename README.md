@@ -79,6 +79,21 @@ docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-m
   --output-dir /opt/project/data/horizons/k3/classifier_test
 ```
 
+**11. Dashboard** (on the host, needs `streamlit` and `plotly` from `requirements.txt`)
+```bash
+python -m streamlit run dashboard/app.py
+```
+- *Na żywo*: the chance that the delay grows by 3+ / 5+ min by the 3rd stop, per train, from
+  `GET $FASTAPI_URL/predictions` (default `http://localhost:8000`). The service is not part of the
+  repository yet; the proposed format of one object is described at the top of `dashboard/app.py`:
+  `trip_id`, `route_id`, `current_station`, `target_station`, `stops_ahead`, `current_delay_min`,
+  `p_grow_3min`, `p_grow_5min` (0–1), `predicted_at`.
+- *Analiza historyczna*: delays in `data/clean/clean_stops.parquet` (step 3).
+- *Model*: the final check on the test days (step 10: `data/horizons/k3/classifier_test/`, or
+  `classifier_test_upgrade/` of the [second check](docs/classifiers.md#second-check-on-the-test-days-the-model-with-the-new-features)
+  when it exists), the horizons (step 9) and the feature importance (`src/feature_importance.py`).
+  A missing file only hides its part of the tab.
+
 To stop the containers: `docker compose down`.
 
 If Spark cannot delete old results ("Unable to clear output directory"), the files belong to another
