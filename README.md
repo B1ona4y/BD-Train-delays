@@ -63,6 +63,13 @@ python src/summarize_horizons.py        # on the host, needs pandas: writes docs
 bash scripts/run_classifiers.sh
 python src/summarize_classifiers.py     # on the host: writes docs/classifiers.md
 ```
+Which features the classifier uses (permutation importance on the validation day, a few minutes):
+```bash
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  /opt/project/src/feature_importance.py \
+  --input /opt/project/data/horizons/k3/features.parquet \
+  --model-dir /opt/project/data/horizons/k3/classifier
+```
 
 **10. Final check on the test days** (once, for the chosen model: k = 3, GBT)
 ```bash
@@ -92,5 +99,8 @@ The laziest forecast possible, *"the delay will not change"*, is within 1 minute
 - **This it does better than a simple rule.** On the test days (26-28 Nov) GBT beats the best
   one-feature rule by +12% PR-AUC (growth ≥ 3 min) and +22% (≥ 5 min), on every day, and its chances
   are close to the real frequencies: [docs/classifiers.md](docs/classifiers.md).
+- **New features** (how much time the timetable gives, the train ahead, today's losses on the way)
+  add +3% … +10% PR-AUC on the validation day at every horizon. The test check above was made
+  before them: [docs/classifiers.md](docs/classifiers.md#new-features-2-dec).
 
 The decision and its cost: [docs/decisions.md](docs/decisions.md#5-the-model-predicts-the-risk-that-the-delay-grows-not-the-delay-in-minutes). 🚆

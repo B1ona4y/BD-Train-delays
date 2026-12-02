@@ -64,7 +64,7 @@ Columns of the files:
 | Columns | Count | Use |
 |---|---|---|
 | `CATEGORICAL_FEATURES` | 6 | features, text |
-| `NUMERIC_FEATURES` | 29 | features, numbers |
+| `NUMERIC_FEATURES` | 44 | features, numbers |
 | `TARGET` = `target_next_arrival_delay_min` | 1 | what we predict |
 | `service_date`, `trip_id`, `target_outlier` | 3 | **not** features (see below) |
 
@@ -132,7 +132,7 @@ The Pipeline has to turn them into numbers (for example `StringIndexer`).
 A station number is the part of `stop_id` before the first `_`: `37796_RAIL_1_1` → `37796`,
 so all platforms of one station get the same number. `route_base` is `unknown` when the route is empty.
 
-### 5.2 Timetable and type of train — 6
+### 5.2 Timetable and type of train — 8
 
 All known in advance from the timetable.
 
@@ -144,6 +144,11 @@ All known in advance from the timetable.
 | `day_of_week` | 1–7 | Spark numbering: **1 = Sunday**, 2 = Monday, ..., 7 = Saturday |
 | `scheduled_travel_min` | minutes | planned time from leaving N to arriving at N+1 |
 | `scheduled_dwell_min` | minutes | planned stop at N (arrival → departure), 0 = no stop |
+| `scheduled_travel_ratio` | ratio | `scheduled_travel_min` / the median planned time of all trains on the same N → N+1. Above 1 = this train has more time than usual (a slow train, it can make up minutes), below 1 = less (an express) |
+| `scheduled_speed_kmh` | km/h | straight-line distance N → N+1 / planned time. Empty when a station has no coordinates (the weather file) |
+
+The median of `scheduled_travel_ratio` is taken over all days: it uses only the timetable,
+which is known in advance, like the network load in 5.6.
 
 ### 5.3 Current delay of the train — 2
 
@@ -185,6 +190,29 @@ and only events **before** this moment are used. Our own train is not counted.
 The counts are 0 when there were no other trains. The averages are then empty:
 there is nothing to average.
 
+**The train ahead — 4.** The train that left N towards the same next stop N+1 last before ours
+(within the last hour). A slow train close ahead blocks the line.
+For k > 1 this is the first hop N → N+1 of the way to N+k.
+
+| Feature | Meaning |
+|---|---|
+| `ahead_gap_min` | how many minutes earlier it really left N |
+| `ahead_delay_min` | its delay when it left N |
+| `ahead_arrived` | 1 if it already arrived at N+1 when our train leaves, 0 if it is still on the hop |
+| `ahead_hop_change` | minutes it lost on N → N+1; only when it already arrived, otherwise empty |
+
+All four are empty when no other train left N towards N+1 in the last hour.
+
+**Every hop of the way, last hour — 3.** For k > 1, `edge_recent_*` looks at trains that went the whole
+way N → N+k, so that news is old. These look at every single hop N+j → N+j+1 between N and N+k
+and at other trains that already arrived at its end. For k = 1 there is one hop, the same as `edge_recent_*`.
+
+| Feature | Meaning |
+|---|---|
+| `path_recent_max_change` | the largest average loss on one hop: the worst place right now |
+| `path_recent_sum_change` | the average losses of the hops with news, added up |
+| `path_recent_trains` | how many observations there are (0 = no news, then the two above are empty) |
+
 ### 5.6 Network load — 2
 
 From the timetable of **all** trains (also cancelled ones and duplicates), so known in advance.
@@ -195,7 +223,7 @@ Our own train is counted too, so the values are at least 1.
 | `station_trains_per_hour` | different trains planned at station N in the same clock hour |
 | `station_trains_per_day` | different trains planned at station N on this service day (also shows how big the station is) |
 
-### 5.7 Typical behaviour of the hop on earlier days — 3
+### 5.7 Typical behaviour of the hop on earlier days — 4 + 5
 
 How the hop N → N+1 usually behaves. A row of day D uses only days **before** D, and only days up to
 `FIT_END` (the last fit day). So no validation or test day is ever used, and the first day has no history
@@ -206,9 +234,22 @@ How the hop N → N+1 usually behaves. A row of day D uses only days **before** 
 | `edge_history_hops` | how many hops on earlier days the two values below are based on (0 = none) |
 | `edge_typical_delay_change` | average minutes lost on this hop |
 | `edge_share_gain_3min` | share of hops (0–1) where the train lost at least 3 minutes |
+| `edge_share_recover_3min` | share of hops (0–1) where the train made up at least 3 minutes |
 
-The two averages are empty when `edge_history_hops` < 10: with so few hops an average is just noise.
+The averages are empty when `edge_history_hops` < 10: with so few hops an average is just noise.
 So they are empty for all rows of 17 Nov (no earlier day), for 16% of 18 Nov and for about 1% later.
+
+**Every single hop of the way.** With k > 1 the features above describe the pair (N, N+k) as a whole.
+These use the same rules, but for every single hop N → N+1, ..., N+k-1 → N+k separately
+(taken from `model_stops.parquet`), and add them up. For k = 1 they repeat the features above.
+
+| Feature | Meaning |
+|---|---|
+| `path_min_history_hops` | the smallest number of earlier hops of one of the single hops |
+| `path_typical_delay_change` | minutes usually lost on the whole way: running on every hop + standing at the stops in between (a stop without history counts as 0); empty if a hop has too little history |
+| `path_max_share_gain_3min` | the worst single hop: the largest share of trains that lost 3+ minutes on it |
+| `path_chance_any_gain_3min` | 1 − (1 − p₁)(1 − p₂)…: the chance to lose 3+ minutes on at least one hop, if the hops were independent; empty if a hop has too little history |
+| `path_worst_hop` | where that worst hop is: 1 = right after N |
 
 ### 5.8 Position in the trip — 1
 
@@ -301,6 +342,7 @@ these rules. Keep them when you add new ones:
 2. **Other trains only from the past**: only events before the moment our train leaves N.
 3. **Statistics over days only from the fit days and only from earlier days**
    (like the edge history). An average over all data, including validation and test, leaks the answer.
+   The only exception is the timetable (network load, `scheduled_travel_ratio`): it is known in advance.
 4. **Do not fit anything on validation or test**: `StringIndexer`, `Imputer`, scaling and so on are
    fitted on the training part only. A `Pipeline` does this for you if you call `fit` on the training data.
 5. `service_date` and `trip_id` are not features. `day_of_week` is the feature for the day.
@@ -321,7 +363,8 @@ these rules. Keep them when you add new ones:
   ([L2](decisions.md#l2-fit-days-were-warm-the-cold-came-later)). Do not expect much from the weather
   features, and do not trust the validation day alone to judge them.
 - **Day of the week.** Each weekday appears only once or twice, and validation is one Wednesday.
-  `day_of_week` cannot be checked well with this data.
+  `day_of_week` cannot be checked well with this data (on the validation day it has one value, so
+  `src/feature_importance.py` always shows 0 for it).
 - **Big delays.** Some targets are hundreds of minutes. RMSE is very sensitive to them,
   MAE less. Report both, and also without `target_outlier` rows.
 - **Wrong last station for a few international trains** (9 rows,
