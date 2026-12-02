@@ -185,7 +185,7 @@ three is right (k = 3, +3 min).
 
 ## 8. Status
 
-1. ✅ Label "growth ≥ 3 / 5 min": computed in `src/train_classifiers.py` from the existing target,
+1. ✅ Label "growth ≥ 3 / 5 min": computed in `src/models/classification/train_classifiers.py` from the existing target,
    no new column in the features.
 2. ✅ MLlib classifiers (Logistic Regression, Random Forest, GBT) for k = 1, 2, 3, 5, 10, without
    class weights (see section 7).

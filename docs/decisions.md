@@ -57,7 +57,7 @@ In our case step 5 takes about 1.5 minutes for 1.1 million pairs, which is accep
 
 ## 2. Train and test are split by date, not randomly
 
-**Decision.** `notebooks/model.ipynb` splits the pairs by `service_date`:
+**Decision.** `notebooks/split_train_test.ipynb` splits the pairs by `service_date`:
 
 | Part | Dates | Used for |
 |---|---|---|
@@ -65,7 +65,7 @@ In our case step 5 takes about 1.5 minutes for 1.1 million pairs, which is accep
 | validation | 25 Nov | comparing the variants |
 | test | 26–28 Nov | the final check only |
 
-The dates are set in one place, `src/split_dates.py`. Both `build_features.py` and the notebook
+The dates are set in one place, `src/common/split_dates.py`. Both `build_features.py` and the notebook
 read them from there, so the split and the features cannot use different dates.
 `build_features.py --stats-end` is the last fit day `FIT_END` (see below).
 
@@ -162,7 +162,7 @@ the train leaves. The hour comes from the **real** departure (planned time + del
 recent traffic features. The values stay raw: the model finds the thresholds itself.
 
 ### Where the data comes from
-`src/fetch_weather.py` downloads two tables into `data/weather/`. They are committed,
+`src/etl/fetch_weather.py` downloads two tables into `data/weather/`. They are committed,
 so `build_features.py` does not need the internet and every run uses the same weather.
 
 1. **Coordinates of stations.** The raw data has only station numbers and names. All railway stations
@@ -291,4 +291,4 @@ on cold days. A tree model cannot guess what happens below the values it has see
 it treats −5 °C like the coldest hour of the fit days. So the weather features may help less
 than they could, and the validation score is not a good guide for them.
 
-**How to fix it later.** Collect more cold days, then move the dates in `src/split_dates.py`.
+**How to fix it later.** Collect more cold days, then move the dates in `src/common/split_dates.py`.

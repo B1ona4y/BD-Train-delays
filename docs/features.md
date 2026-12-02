@@ -45,18 +45,18 @@ All files are in `data/clean/` (container path `/opt/project/data/clean/`):
 
 | File | Created by | What it is |
 |---|---|---|
-| `features.parquet` | `src/build_features.py` (step 5) | all rows: features + target |
-| `train.parquet` | `notebooks/model.ipynb` (step 6) | fit + validation days |
-| `test.parquet` | `notebooks/model.ipynb` (step 6) | test days, only for the final check |
+| `features.parquet` | `src/etl/build_features.py` (step 5) | all rows: features + target |
+| `train.parquet` | `notebooks/split_train_test.ipynb` (step 6) | fit + validation days |
+| `test.parquet` | `notebooks/split_train_test.ipynb` (step 6) | test days, only for the final check |
 
 Work with `train.parquet` and `test.parquet`, so every model uses exactly the same rows.
 
-The lists of columns are defined in `src/build_features.py`. Import them instead of typing
+The lists of columns are defined in `src/etl/build_features.py`. Import them instead of typing
 the names again (`src` is on the Python path of the Jupyter container):
 
 ```python
-from build_features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, FEATURES, TARGET
-from split_dates import VALIDATION_START, TEST_START
+from etl.build_features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, FEATURES, TARGET
+from common.split_dates import VALIDATION_START, TEST_START
 ```
 
 Columns of the files:
@@ -73,7 +73,7 @@ Columns of the files:
 `target_next_arrival_delay_min`: the arrival delay at stop N+1, in minutes
 (negative = the train came early). It comes from the live data of the carriers.
 With `build_pairs.py --horizon k` it is the arrival delay at stop N+k ([horizons.md](horizons.md)).
-The classifiers have no column of their own: `src/train_classifiers.py` computes their label from
+The classifiers have no column of their own: `src/models/classification/train_classifiers.py` computes their label from
 this target, "the delay grows by ≥ 3 (or 5) min" = target − current delay ≥ 3 ([classifiers.md](classifiers.md)).
 
 The simplest possible forecast is **"the delay will not change"**: the arrival delay at N+1
@@ -96,7 +96,7 @@ It is computed from the target, so it must never be a feature.
 ## 4. Train, validation and test
 
 The split is by date (why: [decision 2](decisions.md#2-train-and-test-are-split-by-date-not-randomly)).
-The dates are set only in `src/split_dates.py`:
+The dates are set only in `src/common/split_dates.py`:
 
 | Part | Days (now) | Use |
 |---|---|---|
@@ -108,7 +108,7 @@ The dates are set only in `src/split_dates.py`:
 - Do **not** look at the test to choose a model, features or settings. Otherwise the test result is too good.
 - Do not split randomly and do not use cross-validation with random folds: neighbouring rows
   of one trip are almost the same, so a random split leaks the answer.
-- If you change the dates in `src/split_dates.py`, rerun step 5 and step 6:
+- If you change the dates in `src/common/split_dates.py`, rerun step 5 and step 6:
   the edge history features depend on the last fit day.
 
 ## 5. All features
@@ -294,7 +294,7 @@ Empty values were **not** filled in on purpose: empty often means something diff
 The Pipeline has to handle them (see [section 9](#9-a-pipeline-to-start-from)).
 
 Empty values and ranges for 17–26 Nov (1,115,191 rows, the data of the last run of step 5,
-with the current dates in `src/split_dates.py`). After adding 27–28 Nov the numbers change a little.
+with the current dates in `src/common/split_dates.py`). After adding 27–28 Nov the numbers change a little.
 
 | Feature | Empty | Empty % | Min | Median | Max | Why empty |
 |---|---:|---:|---:|---:|---:|---|
@@ -364,7 +364,7 @@ these rules. Keep them when you add new ones:
   features, and do not trust the validation day alone to judge them.
 - **Day of the week.** Each weekday appears only once or twice, and validation is one Wednesday.
   `day_of_week` cannot be checked well with this data (on the validation day it has one value, so
-  `src/feature_importance.py` always shows 0 for it).
+  `src/models/classification/feature_importance.py` always shows 0 for it).
 - **Big delays.** Some targets are hundreds of minutes. RMSE is very sensitive to them,
   MAE less. Report both, and also without `target_outlier` rows.
 - **Wrong last station for a few international trains** (9 rows,
@@ -385,8 +385,8 @@ from pyspark.ml.regression import GBTRegressor
 from pyspark.ml.evaluation import RegressionEvaluator
 from pyspark.sql import functions as F
 
-from build_features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, TARGET
-from split_dates import VALIDATION_START
+from etl.build_features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, TARGET
+from common.split_dates import VALIDATION_START
 
 train = spark.read.parquet("/opt/project/data/clean/train.parquet")
 is_validation = F.col("service_date") >= F.lit(VALIDATION_START)
