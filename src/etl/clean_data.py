@@ -11,7 +11,7 @@ Outputs (all within data/clean/):
   model_filter_report.json      Counts of excluded rows and flagged outliers
 
 Run from the repository root:
-  docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/clean_data.py
+  docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/etl/clean_data.py
 """
 
 import argparse

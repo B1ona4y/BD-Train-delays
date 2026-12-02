@@ -1,7 +1,7 @@
 """Check the quality of the raw data. It only prints results and changes nothing.
 
 Run from the repository root:
-  docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/inspect_quality.py
+  docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/exploration/inspect_quality.py
 """
 
 from pyspark.sql import SparkSession, functions as F

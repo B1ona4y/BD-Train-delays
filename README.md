@@ -1,10 +1,31 @@
 # BD-Train-delays
 Big Data project: predicting delays of Polish trains (all operators) with Apache Spark MLlib and Kafka.
 
+## Project structure
+
+```
+src/
+  common/                  split_dates.py: the dates of fit / validation / test (change them only here)
+  exploration/             look at the raw data, changes nothing (inspect_data, spark_inspect, inspect_quality)
+  etl/                     raw data → clean data → features (clean_data, fetch_weather, build_pairs, build_features)
+  models/
+    preprocessing.py       feature preparation shared by all models
+    regression/            first approach, the delay in minutes: did not beat the baseline (docs/horizons.md)
+    classification/        the chosen model, the risk that the delay grows (docs/classifiers.md)
+scripts/                   run whole steps for every horizon k (run_horizons.sh, run_classifiers.sh)
+notebooks/                 split_train_test.ipynb: splits the features into train and test
+dashboard/                 Streamlit dashboard (step 11)
+docs/                      reports and descriptions
+data/                      dirty (raw), weather, clean, horizons, model: created by the steps below
+```
+
+Imports start from `src` (`from common.split_dates import ...`); in the containers `src` is on `PYTHONPATH`.
+
 ## How to run
 
-You need Docker with Docker Compose. Run all commands from the repository root.
-The raw data (17-28 Nov 2026) is already in `data/dirty/`.
+You need Docker with Docker Compose, with at least **8 GB of memory** for Docker
+(Docker Desktop: Settings → Resources). With less, Spark executors are killed (exit code 137).
+Run all commands from the repository root. The raw data (17-28 Nov 2026) is already in `data/dirty/`.
 
 **1. Start the containers**
 ```bash
@@ -13,48 +34,110 @@ docker compose up -d --build
 
 **2. Allow the containers to write files** (first run only, Linux)
 ```bash
-mkdir -p data/clean
-chmod 777 data/clean notebooks
-chmod 666 notebooks/model.ipynb
+mkdir -p data/clean data/model
+chmod 777 data/clean data/model notebooks
+chmod 666 notebooks/split_train_test.ipynb
 ```
 
 **3. Clean the raw data**
 ```bash
-docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/clean_data.py
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/etl/clean_data.py
 ```
 
 **4. Build pairs of neighbouring stops**
 ```bash
-docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/build_pairs.py
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/etl/build_pairs.py
 ```
 
 **Weather (optional).** Station coordinates and hourly weather are already in `data/weather/`.
 Download them again only after adding new days to `data/dirty/` (needs the internet, about 1 minute):
 ```bash
 chmod 777 data/weather && chmod 666 data/weather/*
-docker compose exec jupyter python3 /opt/project/src/fetch_weather.py
+docker compose exec jupyter python3 /opt/project/src/etl/fetch_weather.py
 ```
 
 **5. Create the features**
 ```bash
-docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/build_features.py
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/etl/build_features.py
 ```
 
-**6. Split into train and test:** open http://localhost:8888, then `notebooks/model.ipynb`, and run all cells.
-The dates of the split are set in `src/split_dates.py`. After changing them, rerun steps 5 and 6.
+**6. Split into train and test:** open http://localhost:8888, then `notebooks/split_train_test.ipynb`, and run all cells.
+The dates of the split are set in `src/common/split_dates.py`. After changing them, rerun steps 5 and 6.
 Afterwards choose **Kernel → Shut Down Kernel**, otherwise the next Spark job may wait for free cores.
 
 Results are saved in `data/clean/`. If you rerun a step, rerun all the steps after it.
+
+**7. Regression of the delay (optional, for comparison)**
+```bash
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/models/regression/train_models.py
+```
+
+**8. Features for several horizons N+k** (k = 1 2 3 5 10, about 10-15 min per k)
+```bash
+bash scripts/run_horizons.sh
+python src/models/regression/summarize_horizons.py        # on the host, needs pandas: writes docs/horizons.md
+```
+
+**9. Classifiers for the risk that the delay grows**
+```bash
+bash scripts/run_classifiers.sh
+python src/models/classification/summarize_classifiers.py     # on the host: writes docs/classifiers.md
+```
+Which features the classifier uses (permutation importance on the validation day, a few minutes):
+```bash
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  /opt/project/src/models/classification/feature_importance.py \
+  --input /opt/project/data/horizons/k3/features.parquet \
+  --model-dir /opt/project/data/horizons/k3/classifier
+```
+
+**10. Final check on the test days** (once, for the chosen model: k = 3, GBT)
+```bash
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  /opt/project/src/models/classification/train_classifiers.py --final --models gbt --rule edge_share_gain_3min \
+  --input /opt/project/data/horizons/k3/features.parquet \
+  --output-dir /opt/project/data/horizons/k3/classifier_test
+```
+
+**11. Dashboard** (on the host, needs `streamlit` and `plotly` from `requirements.txt`)
+```bash
+python -m streamlit run dashboard/app.py
+```
+- *Na żywo*: the chance that the delay grows by 3+ / 5+ min by the 3rd stop, per train, from
+  `GET $FASTAPI_URL/predictions` (default `http://localhost:8000`). The service is not part of the
+  repository yet; the proposed format of one object is described at the top of `dashboard/app.py`:
+  `trip_id`, `route_id`, `current_station`, `target_station`, `stops_ahead`, `current_delay_min`,
+  `p_grow_3min`, `p_grow_5min` (0–1), `predicted_at`.
+- *Analiza historyczna*: delays in `data/clean/clean_stops.parquet` (step 3).
+- *Model*: the final check on the test days (step 10: `data/horizons/k3/classifier_test/`, or
+  `classifier_test_upgrade/` of the [second check](docs/classifiers.md#second-check-on-the-test-days-the-model-with-the-new-features)
+  when it exists), the horizons (step 9) and the feature importance (`src/models/classification/feature_importance.py`).
+  A missing file only hides its part of the tab.
+
 To stop the containers: `docker compose down`.
+
+If Spark cannot delete old results ("Unable to clear output directory"), the files belong to another
+user, for example after switching between Docker Engine and Docker Desktop:
+`sudo chown -R $USER:$USER data/clean`.
 
 Design decisions and the reasons behind them are described in [docs/decisions.md](docs/decisions.md).
 All features, their meaning and empty values, and how to start a model: [docs/features.md](docs/features.md).
 
-## To be continued...
+## Results
 
-The data is ready: one row is one hop between two stations, and the goal is the arrival delay at the next one.
+The laziest forecast possible, *"the delay will not change"*, is within 1 minute for about 95% of hops.
 
-But there is a rival waiting. The laziest forecast possible, *"the delay will not change"*,
-is already within 1 minute for about 95% of hops.
+- **Minutes: it cannot be beaten.** The regression (Linear Regression, Random Forest, GBT) is worse
+  than it on MAE at every horizon of 1 to 10 stops ahead: [docs/horizons.md](docs/horizons.md).
+- **So the model answers another question:** *what is the chance that the delay of this train grows
+  by 3+ (or 5+) minutes over the next 3 stops?* Why: [docs/problem_framing.md](docs/problem_framing.md).
+- **This it does better than a simple rule.** On the test days (26-28 Nov) GBT beats the best
+  one-feature rule by +18% PR-AUC (growth ≥ 3 min) and +29% (≥ 5 min), on every day, and its chances
+  are close to the real frequencies. With the same number of alarms it finds 14–20% more growth events
+  than the rule: [docs/classifiers.md](docs/classifiers.md).
+- **The new features** (how much time the timetable gives, the train ahead, today's losses on the way)
+  add +3% … +10% PR-AUC on the validation day at every horizon, and +5% on the test days
+  (before them the model beat the rule by +12% and +22%):
+  [docs/classifiers.md](docs/classifiers.md#new-features-2-dec).
 
-**Can an MLlib model beat it? Find out in the pipeline branch...** 🚆
+The decision and its cost: [docs/decisions.md](docs/decisions.md#5-the-model-predicts-the-risk-that-the-delay-grows-not-the-delay-in-minutes). 🚆
