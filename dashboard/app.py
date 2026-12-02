@@ -11,9 +11,9 @@ Data sources:
     data/clean/clean_stops.parquet/                       - historical analysis
     data/horizons/k3/classifier_test_upgrade/             - final check on the test days
         test_metrics.json, grow_<X>min/test_predictions.parquet
-        (created by src/train_classifiers.py --final; the older classifier_test/ is used if missing)
+        (created by src/models/classification/train_classifiers.py --final; the older classifier_test/ is used if missing)
     data/horizons/k<k>/classifier/classifier_metrics.json - all horizons on the validation day
-    data/horizons/k3/classifier/feature_importance_gbt.json - src/feature_importance.py
+    data/horizons/k3/classifier/feature_importance_gbt.json - src/models/classification/feature_importance.py
     FastAPI GET /predictions                              - live predictions (PROPOSED API contract)
 
 Proposed contract of GET /predictions: a JSON array, one object per train, for example
@@ -465,7 +465,7 @@ def model_tab() -> None:
         return
     if not test:
         st.info("Wyniki pojawią się po końcowym sprawdzeniu modelu na dniach testowych "
-                "(src/train_classifiers.py --final, zob. README).")
+                "(src/models/classification/train_classifiers.py --final, zob. README).")
         return
 
     train_days, test_days = test.get("training_days", ["—", "—"]), test.get("evaluated_days", ["—", "—"])
@@ -603,7 +603,7 @@ def model_tab() -> None:
             st.caption("O ile spada PR-AUC, gdy wartości grupy cech zostaną losowo przemieszane "
                        "(dzień walidacyjny). Pogoda: w danych prawie nie było śniegu.")
         else:
-            st.info("Ważność cech pojawi się po uruchomieniu src/feature_importance.py.")
+            st.info("Ważność cech pojawi się po uruchomieniu src/models/classification/feature_importance.py.")
 
     with right:
         st.markdown("**Ile stacji do przodu: porównanie horyzontów (dzień walidacyjny)**")

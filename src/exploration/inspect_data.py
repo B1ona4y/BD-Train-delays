@@ -1,8 +1,8 @@
 """Quick local overview of the raw Parquet data (pandas + pyarrow, no Spark).
 
 Usage:
-    python scripts/inspect_data.py                 # all files in data/dirty
-    python scripts/inspect_data.py path/to/dir_or_file.parquet
+    python src/exploration/inspect_data.py                 # all files in data/dirty
+    python src/exploration/inspect_data.py path/to/dir_or_file.parquet
 """
 
 import sys
@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 import pyarrow.parquet as pq
 
-DEFAULT_DIR = Path(__file__).resolve().parents[1] / "data" / "dirty"
+DEFAULT_DIR = Path(__file__).resolve().parents[2] / "data" / "dirty"
 CATEGORICAL = ["provider", "route_id", "trip_status", "stop_status", "delay_source", "timetable_version"]
 DELAYS = ["arrival_delay_min", "departure_delay_min"]
 

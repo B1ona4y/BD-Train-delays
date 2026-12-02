@@ -8,7 +8,7 @@ With k > 1 the "next" columns and the target describe stop N+k,
 and all stops between N and N+k must be in the data. See docs/horizons.md.
 
 Run from the repository root:
-  docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/build_pairs.py
+  docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/etl/build_pairs.py
 """
 
 import argparse

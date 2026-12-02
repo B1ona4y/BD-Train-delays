@@ -12,7 +12,7 @@ Two measures, on the validation day only (the test days are never read):
    Groups of related features (for example all weather features) are also shuffled together,
    with the same order for all of them, to show which kind of information matters.
 
-The model is not trained again: the pipelines saved by src/train_classifiers.py are loaded.
+The model is not trained again: the pipelines saved by src/models/classification/train_classifiers.py are loaded.
 The feature names are read from the saved pipeline, so features.parquet must be the file
 the model was trained on.
 
@@ -23,7 +23,7 @@ row by row (15 s for one copy instead of about 1 s on the cluster).
 
 Run inside the Spark/Jupyter container, from the repository root, e.g. for horizon k = 3:
   docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
-    /opt/project/src/feature_importance.py \
+    /opt/project/src/models/classification/feature_importance.py \
     --input /opt/project/data/horizons/k3/features.parquet \
     --model-dir /opt/project/data/horizons/k3/classifier
 
@@ -43,9 +43,9 @@ from pyspark.ml.feature import ImputerModel, StringIndexerModel, VectorAssembler
 from pyspark.ml.functions import vector_to_array
 from pyspark.sql import SparkSession, functions as F
 
-from build_features import TARGET
-from split_dates import TEST_START, VALIDATION_START
-from train_classifiers import binary_metrics
+from common.split_dates import TEST_START, VALIDATION_START
+from etl.build_features import TARGET
+from models.classification.train_classifiers import binary_metrics
 
 # Related features, shuffled together. A feature that is not in the model is skipped.
 GROUPS = {

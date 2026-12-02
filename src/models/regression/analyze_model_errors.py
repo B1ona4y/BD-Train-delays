@@ -1,10 +1,10 @@
 """Analyze validation prediction errors
 
 Run from the project root inside the Spark container:
-  PYTHONPATH=/opt/project/src /opt/spark/bin/spark-submit src/analyze_model_errors.py
+  PYTHONPATH=/opt/project/src /opt/spark/bin/spark-submit src/models/regression/analyze_model_errors.py
 
 Reads data/clean/train.parquet and the validation prediction Parquet files
-produced by src/train_models.py. Writes JSON tables and a text summary to
+produced by src/models/regression/train_models.py. Writes JSON tables and a text summary to
  data/model/error_analysis/.
 """
 
@@ -15,8 +15,8 @@ from pathlib import Path
 
 from pyspark.sql import SparkSession, functions as F
 
-from build_features import TARGET
-from split_dates import VALIDATION_START, TEST_START
+from common.split_dates import VALIDATION_START, TEST_START
+from etl.build_features import TARGET
 
 MODELS = {
     "linear_regression": "Linear Regression",
@@ -24,6 +24,11 @@ MODELS = {
     "gbt": "GBT",
 }
 KEYS = ["service_date", "trip_id", "stop_sequence"]
+
+
+def is_outlier():
+    """A Spark condition: true for outliers, false otherwise (also when target_outlier is empty)."""
+    return F.coalesce(F.col("target_outlier"), F.lit(False))
 
 
 def summarize(df, grouping):
@@ -110,8 +115,7 @@ def main():
 
         scored = (scored
                   .withColumn("error", F.col("prediction") - F.col(TARGET))
-                  .withColumn("outlier_group", F.when(F.col("target_outlier") is True,
-                                                      F.lit("Outlier (>60 min)"))
+                  .withColumn("outlier_group", F.when(is_outlier(), F.lit("Outlier (>60 min)"))
                               .otherwise(F.lit("Regular (<=60 min)")))
                   .withColumn("actual_delay_group",
                               F.when(F.abs(F.col(TARGET)) <= 5, F.lit("|delay| <= 5 min"))
@@ -134,7 +138,7 @@ def main():
             ],
             "overall": records(summarize(scored, ["model"])),
             "without_outliers": records(summarize(
-                scored.filter(F.col("target_outlier") is False), ["model"])),
+                scored.filter(~is_outlier()), ["model"])),
             "by_outlier": records(summarize(scored, ["model", "outlier_group"])),
             "by_carrier": records(summarize(scored, ["model", "carrier"])),
             "by_actual_delay": records(summarize(scored, ["model", "actual_delay_group"])),

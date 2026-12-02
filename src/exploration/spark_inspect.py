@@ -4,10 +4,10 @@ Also serves as the check "Spark can read the data".
 
 Run inside the cluster (recommended):
     docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
-        /opt/project/src/spark_inspect.py
+        /opt/project/src/exploration/spark_inspect.py
 
 Or locally (needs Java 17/21):
-    python src/spark_inspect.py --master "local[*]"
+    python src/exploration/spark_inspect.py --master "local[*]"
 """
 
 import argparse
@@ -17,7 +17,7 @@ from pathlib import Path
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "dirty"
+DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "dirty"
 DELAYS = ["arrival_delay_min", "departure_delay_min"]
 CATEGORICAL = ["provider", "route_id", "trip_status", "stop_status", "delay_source"]
 

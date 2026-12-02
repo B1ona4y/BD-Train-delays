@@ -6,8 +6,8 @@
   train       fit + validation                         training the final model
 
 Used by:
-  src/build_features.py   the edge history is learned only from the fit days (FIT_END)
-  notebooks/model.ipynb   the split itself
+  src/etl/build_features.py   the edge history is learned only from the fit days (FIT_END)
+  notebooks/split_train_test.ipynb   the split itself
 
 After changing a date, rerun step 5 (build_features.py) and the notebook.
 Why the split is by date: docs/decisions.md, decision 2.

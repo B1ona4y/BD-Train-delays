@@ -13,7 +13,7 @@ does not need the internet and every run uses exactly the same weather.
 
 This is a plain Python script (no Spark): it only downloads small tables.
 Run from the repository root:
-  docker compose exec jupyter python /opt/project/src/fetch_weather.py
+  docker compose exec jupyter python /opt/project/src/etl/fetch_weather.py
 """
 
 import argparse

@@ -18,7 +18,7 @@ Brier score and a calibration table (does "25%" really happen in about 25% of ca
 
 Run inside the Spark/Jupyter container, from the repository root, e.g. for horizon k = 3:
   docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
-    /opt/project/src/train_classifiers.py \
+    /opt/project/src/models/classification/train_classifiers.py \
     --input /opt/project/data/horizons/k3/features.parquet \
     --output-dir /opt/project/data/horizons/k3/classifier
 
@@ -34,7 +34,7 @@ all days before TEST_START (fit + validation) and evaluated on TEST_START and la
 Outputs are then named test_predictions.parquet and test_metrics.json. Choose everything
 (horizon, model, thresholds, parameters) on the validation day first, and run --final once:
   docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
-    /opt/project/src/train_classifiers.py --final --models gbt --rule edge_share_gain_3min \
+    /opt/project/src/models/classification/train_classifiers.py --final --models gbt --rule edge_share_gain_3min \
     --input /opt/project/data/horizons/k3/features.parquet \
     --output-dir /opt/project/data/horizons/k3/classifier_test
 """
@@ -51,9 +51,9 @@ from pyspark.ml.classification import GBTClassifier, LogisticRegression, RandomF
 from pyspark.ml.functions import vector_to_array
 from pyspark.sql import SparkSession, functions as F
 
-from build_features import TARGET
-from split_dates import VALIDATION_START, TEST_START
-from train_models import CHANGE_LABEL, CURRENT_DELAY, prepare_features, preprocessing_stages
+from common.split_dates import VALIDATION_START, TEST_START
+from etl.build_features import TARGET
+from models.preprocessing import CHANGE_LABEL, CURRENT_DELAY, prepare_features, preprocessing_stages
 
 MODEL_NAMES = ("logistic_regression", "random_forest", "gbt")
 LABELS = {"logistic_regression": "Logistic Regression", "random_forest": "Random Forest", "gbt": "GBT"}
@@ -200,7 +200,7 @@ def main():
             split_name = "test"
             is_validation = F.col("service_date") >= F.lit(TEST_START)
         else:
-            # Same rule as the split in notebooks/model.ipynb: test days are never read.
+            # Same rule as the split in notebooks/split_train_test.ipynb: test days are never read.
             split_name = "validation"
             data = data.filter(F.col("service_date") < F.lit(TEST_START))
             is_validation = F.col("service_date") >= F.lit(VALIDATION_START)

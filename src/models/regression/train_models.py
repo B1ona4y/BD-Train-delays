@@ -5,7 +5,7 @@ is the current departure/arrival delay plus the predicted change. Every model
 is evaluated on the same validation dates and rows. The test data is not read.
 
 Run inside the Spark/Jupyter container, from the repository root:
-  PYTHONPATH=/opt/project/src /opt/spark/bin/spark-submit src/train_models.py
+  PYTHONPATH=/opt/project/src /opt/spark/bin/spark-submit src/models/regression/train_models.py
 
 --input trains on another file, e.g. features.parquet of one horizon (scripts/run_horizons.sh).
 Rows from TEST_START on are always dropped, so the test days are never read.
@@ -27,53 +27,14 @@ from pathlib import Path
 
 from pyspark.ml import Pipeline
 from pyspark.ml.evaluation import RegressionEvaluator
-from pyspark.ml.feature import Imputer, OneHotEncoder, StringIndexer, VectorAssembler
 from pyspark.ml.regression import GBTRegressor, LinearRegression, RandomForestRegressor
 from pyspark.sql import SparkSession, functions as F
 
-from build_features import NUMERIC_FEATURES, TARGET
-from split_dates import VALIDATION_START, TEST_START
+from common.split_dates import VALIDATION_START, TEST_START
+from etl.build_features import TARGET
+from models.preprocessing import CHANGE_LABEL, CURRENT_DELAY, prepare_features, preprocessing_stages
 
-CATEGORICAL_COLUMNS = ["route_base", "carrier"]
-CURRENT_DELAY = "current_delay"
-CHANGE_LABEL = "label"
 MODEL_NAMES = ("linear_regression", "random_forest", "gbt")
-
-
-def prepare_features(df):
-    current_delay = F.coalesce(
-        F.col("departure_delay_min"), F.col("arrival_delay_min")
-    ).cast("double")
-    df = df.withColumn(CURRENT_DELAY, current_delay)
-    df = df.filter(F.col(CURRENT_DELAY).isNotNull() & F.col(TARGET).isNotNull())
-    for name in CATEGORICAL_COLUMNS:
-        df = df.withColumn(name, F.coalesce(F.col(name).cast("string"), F.lit("unknown")))
-    for name in NUMERIC_FEATURES:
-        df = df.withColumn(f"{name}_num", F.col(name).cast("double"))
-    return df.withColumn(CHANGE_LABEL, F.col(TARGET) - F.col(CURRENT_DELAY))
-
-
-def preprocessing_stages(one_hot: bool):
-    indexed = [f"{name}_index" for name in CATEGORICAL_COLUMNS]
-    numeric_input = [f"{name}_num" for name in NUMERIC_FEATURES]
-    filled = [f"{name}_filled" for name in NUMERIC_FEATURES]
-    stages = [
-        StringIndexer(
-            inputCols=CATEGORICAL_COLUMNS,
-            outputCols=indexed,
-            handleInvalid="keep",
-        ),
-        Imputer(inputCols=numeric_input, outputCols=filled, strategy="median"),
-    ]
-    if one_hot:
-        encoded = [f"{name}_encoded" for name in CATEGORICAL_COLUMNS]
-        stages.append(OneHotEncoder(inputCols=indexed, outputCols=encoded,
-                                    handleInvalid="keep"))
-        assembled = encoded + filled
-    else:
-        assembled = indexed + filled
-    stages.append(VectorAssembler(inputCols=assembled, outputCol="features"))
-    return stages
 
 
 def evaluate(df, prediction_col: str) -> dict:
@@ -136,7 +97,7 @@ def main():
 
     try:
         source = args.input or f"{args.data_dir}/train.parquet"
-        # Same rule as the split in notebooks/model.ipynb: test days are never read.
+        # Same rule as the split in notebooks/split_train_test.ipynb: test days are never read.
         # For train.parquet this changes nothing, for features.parquet it drops the test days.
         train = (spark.read.parquet(source)
                  .filter(F.col("service_date") < F.lit(TEST_START)))

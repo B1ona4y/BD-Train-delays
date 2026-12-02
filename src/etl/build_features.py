@@ -12,10 +12,10 @@ Text features stay as text and missing numbers stay empty.
 Both will be handled later in the MLlib Pipeline.
 
 The typical behaviour of hops is learned only from the fit days.
-The dates of the split are in src/split_dates.py (used by notebooks/model.ipynb too).
+The dates of the split are in src/common/split_dates.py (used by notebooks/split_train_test.ipynb too).
 
 Run from the repository root:
-  docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/build_features.py
+  docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/etl/build_features.py
 """
 
 import argparse
@@ -25,7 +25,7 @@ from datetime import date
 from pyspark.sql import SparkSession, functions as F
 from pyspark.sql.window import Window
 
-from split_dates import FIT_END
+from common.split_dates import FIT_END
 
 TRIP_COLUMNS = ["service_date", "trip_id"]
 
@@ -688,7 +688,7 @@ def main():
     parser.add_argument("--weather-hourly", default="/opt/project/data/weather/hourly.parquet")
     parser.add_argument("--output", default="/opt/project/data/clean/features.parquet")
     parser.add_argument("--master", default=os.environ.get("SPARK_MASTER", "local[*]"))
-    # The default is the last fit day from src/split_dates.py. Change the dates there, not here.
+    # The default is the last fit day from src/common/split_dates.py. Change the dates there, not here.
     parser.add_argument("--stats-end", default=FIT_END, type=date.fromisoformat,
                         help="Last day (YYYY-MM-DD) used to learn the typical behaviour of hops")
     args = parser.parse_args()

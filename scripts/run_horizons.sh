@@ -11,7 +11,7 @@
 #   data/horizons/k<k>/model/validation_metrics.json, validation_predictions_<model>.parquet
 #
 # Afterwards write the comparison into docs/horizons.md (on the host, needs pandas + pyarrow):
-#   python src/summarize_horizons.py
+#   python src/models/regression/summarize_horizons.py
 set -euo pipefail
 
 HORIZONS=("$@")
@@ -31,14 +31,14 @@ for k in "${HORIZONS[@]}"; do
   chmod 777 "data/horizons/k$k" "data/horizons/k$k/model"
   dir="$ROOT/k$k"
 
-  "${SUBMIT[@]}" /opt/project/src/build_pairs.py \
+  "${SUBMIT[@]}" /opt/project/src/etl/build_pairs.py \
     --horizon "$k" --output "$dir/stop_pairs.parquet"
 
-  "${SUBMIT[@]}" /opt/project/src/build_features.py \
+  "${SUBMIT[@]}" /opt/project/src/etl/build_features.py \
     --pairs "$dir/stop_pairs.parquet" --output "$dir/features.parquet"
 
-  "${SUBMIT[@]}" /opt/project/src/train_models.py \
+  "${SUBMIT[@]}" /opt/project/src/models/regression/train_models.py \
     --input "$dir/features.parquet" --output-dir "$dir/model"
 done
 
-echo "Done. Now run: python src/summarize_horizons.py"
+echo "Done. Now run: python src/models/regression/summarize_horizons.py"
