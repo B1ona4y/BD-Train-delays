@@ -17,8 +17,9 @@ The forecast in minutes stays the current delay. The classifier adds the risk of
   extended features (2 Dec); what they added is in [New features](#new-features-2-dec).
 - **Label**: `delay at N+k − current delay ≥ X`, for X = 3 and 5 minutes.
 - **Split** by date (`src/split_dates.py`): fit 17–24 Nov, validation 25 Nov. Everything
-  (horizon, model, thresholds, rule, alarm threshold) is chosen on the validation day. The test days
-  26–28 Nov are used **once**, only in the last section, for the chosen model.
+  (horizon, model, thresholds, rule, alarm threshold, new features) is chosen on the validation day.
+  The test days 26–28 Nov are used only in the last two sections: once for the chosen model, and once
+  more after the new features were added.
 - **Models** (Spark MLlib, `src/train_classifiers.py`): Logistic Regression, Random Forest, GBT.
   Same preprocessing as the regression. No class weights, so that the probabilities stay honest.
 - **Compared with**:
@@ -277,7 +278,8 @@ is useful for a passenger. k = 2 gives almost the same result.
 
 **Limitations.** One validation day (a Wednesday); the best rule was chosen on the validation day itself,
 which favours the rule; no hyperparameter tuning. The new features were also chosen on this day.
-The test days were used once, for the model **before** the new features (last section).
+The test days were used twice: for the model before the new features, and once more for the
+model with them ([second check](#second-check-on-the-test-days-the-model-with-the-new-features)).
 
 ## New features (2 Dec)
 
@@ -356,8 +358,8 @@ needs it. Built-in tree importance is printed too, but it overrates features wit
 ## Final check on the test days (26–28 Nov)
 
 Run once, after everything was chosen on the validation day: **k = 3, GBT**, thresholds 3 and 5 min,
-the same parameters. **This was the model before the new features** (commit `67c40af`): the new model
-has not been checked on the test days yet. The final model is trained on all days before the test (17–25 Nov) and
+the same parameters. **This was the model before the new features** (commit `67c40af`); the model with
+them is in the [next section](#second-check-on-the-test-days-the-model-with-the-new-features). The final model is trained on all days before the test (17–25 Nov) and
 evaluated on 26–28 Nov. The rule for the comparison (`edge_share_gain_3min`) and the alarm threshold
 were also fixed on the validation day, so the test days were not used to choose anything.
 
@@ -419,3 +421,73 @@ growth ≥ 3 min (2.3%–92.7% for ≥ 5 min). Fewer than 100 of the 280,365 row
    frequencies differ by 0.4–3.2 percentage points. The lowest group (predicted 2–5%) is still too high.
 4. **Honest size of the result**: with the same number of alarms the model finds about 11–15% more
    growth events than the simple rule, and about 6–7 times more than a random choice.
+
+## Second check on the test days: the model with the new features
+
+Run once, after the new features were chosen on the validation day ([New features](#new-features-2-dec)).
+Everything else is the same as in the first check and was fixed before the run: **k = 3, GBT**, the same
+parameters, the rule `edge_share_gain_3min`, the alarm threshold from the validation day. k = 5 was not
+checked on the test days, so the test days were not used to choose the horizon. Results are in
+`data/horizons/k3/classifier_test_upgrade/` (the first check stays in `classifier_test/`).
+
+```bash
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  /opt/project/src/train_classifiers.py --final --models gbt --rule edge_share_gain_3min \
+  --input /opt/project/data/horizons/k3/features.parquet \
+  --output-dir /opt/project/data/horizons/k3/classifier_test_upgrade
+```
+
+| Growth by N+3 | PR-AUC random | PR-AUC rule | PR-AUC old model | PR-AUC new model | New model vs rule | ROC-AUC rule / new | Precision at 30% recall: rule / new |
+|---|---|---|---|---|---|---|---|
+| ≥ 3 min | 0.060 | 0.254 | 0.285 | **0.299** | **+18%** (old: +12%) | 0.790 / **0.834** | 30% / **37%** |
+| ≥ 5 min | 0.033 | 0.169 | 0.207 | **0.218** | **+29%** (old: +22%) | 0.800 / **0.850** | 20% / **26%** |
+
+The same 280,365 test rows. **New vs old model** on these rows (bootstrap over trains, 300 draws):
++0.015 PR-AUC, 95% interval [+0.011, +0.019] for growth ≥ 3 min; +0.011 [+0.007, +0.017] for ≥ 5 min.
+The new model is better in every draw, so the gain found on the validation day holds on new days.
+
+**Per test day (PR-AUC, rule → new model):**
+
+| Day | Growth ≥ 3 min | Growth ≥ 5 min |
+|---|---|---|
+| 26 Nov (Thu) | 0.242 → **0.283** (+17%) | 0.153 → **0.203** (+33%) |
+| 27 Nov (Fri) | 0.285 → **0.336** (+18%) | 0.205 → **0.259** (+26%) |
+| 28 Nov (Sat) | 0.238 → **0.272** (+14%) | 0.154 → **0.186** (+21%) |
+
+**With the alarm threshold chosen on the validation day** (the chance at which the new model catches 30%
+of the events there: 20.5% for ≥ 3 min, 13.0% for ≥ 5 min), and the rule given the same number of alarms:
+
+| Growth | Alarms | Events found: model | Events found: rule | Right alarms: model / rule / random |
+|---|---|---|---|---|
+| ≥ 3 min | 14,370 | **5,178 (31.0%)** | 4,533 (27.2%) | **36.0%** / 31.5% / 6.0% |
+| ≥ 5 min | 12,146 | **3,018 (32.9%)** | 2,523 (27.5%) | **24.8%** / 20.8% / 3.3% |
+
+With the same number of alarms the model finds **14% (≥ 3 min) and 20% (≥ 5 min) more events** than
+the rule (the old model: 11% and 15%). Accuracy is again useless: "always no growth" gets 94.0%
+(≥ 3 min), the model 94.2% at a 50% threshold.
+
+The chance is between 2.5% and 92.5% for growth ≥ 3 min (2.3%–87.0% for ≥ 5 min); 111 of the
+280,365 rows get 80% or more.
+
+**Calibration on the test days (new model, growth ≥ 3 min):**
+
+| Predicted chance | Rows | Mean predicted | Really happened |
+|---|---|---|---|
+| 0.02-0.05 | 184,178 | 3.3% | 1.7% |
+| 0.05-0.10 | 52,973 | 6.9% | 7.2% |
+| 0.10-0.20 | 28,190 | 13.7% | 15.9% |
+| 0.20-0.30 | 8,089 | 24.2% | 26.6% |
+| 0.30-0.50 | 4,750 | 37.2% | 39.8% |
+| 0.50-1.00 | 2,185 | 62.2% | 59.0% |
+
+**Conclusions of the second check:**
+
+1. **The new features help on new days too**: +5% PR-AUC over the old model for both thresholds,
+   on every test day, and the gain is far outside the noise. It was not an accident of the validation day.
+2. **The gain over the rule grew**: +18% (≥ 3 min) and +29% (≥ 5 min) PR-AUC, 14–20% more events
+   found with the same number of alarms; 36% of the alarms for growth ≥ 3 min are right (random: 6%).
+3. **The probabilities stay honest**: between 5% and 50% the predicted and real frequencies differ by
+   0.3–2.6 percentage points. The lowest group (predicted 2–5%) is still too high.
+4. **The test days are now used twice.** Any further change of the model can no longer be checked
+   fairly on them: that needs new days of data.
+

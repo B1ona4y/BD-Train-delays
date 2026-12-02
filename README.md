@@ -97,10 +97,12 @@ The laziest forecast possible, *"the delay will not change"*, is within 1 minute
 - **So the model answers another question:** *what is the chance that the delay of this train grows
   by 3+ (or 5+) minutes over the next 3 stops?* Why: [docs/problem_framing.md](docs/problem_framing.md).
 - **This it does better than a simple rule.** On the test days (26-28 Nov) GBT beats the best
-  one-feature rule by +12% PR-AUC (growth ≥ 3 min) and +22% (≥ 5 min), on every day, and its chances
-  are close to the real frequencies: [docs/classifiers.md](docs/classifiers.md).
-- **New features** (how much time the timetable gives, the train ahead, today's losses on the way)
-  add +3% … +10% PR-AUC on the validation day at every horizon. The test check above was made
-  before them: [docs/classifiers.md](docs/classifiers.md#new-features-2-dec).
+  one-feature rule by +18% PR-AUC (growth ≥ 3 min) and +29% (≥ 5 min), on every day, and its chances
+  are close to the real frequencies. With the same number of alarms it finds 14–20% more growth events
+  than the rule: [docs/classifiers.md](docs/classifiers.md).
+- **The new features** (how much time the timetable gives, the train ahead, today's losses on the way)
+  add +3% … +10% PR-AUC on the validation day at every horizon, and +5% on the test days
+  (before them the model beat the rule by +12% and +22%):
+  [docs/classifiers.md](docs/classifiers.md#new-features-2-dec).
 
 The decision and its cost: [docs/decisions.md](docs/decisions.md#5-the-model-predicts-the-risk-that-the-delay-grows-not-the-delay-in-minutes). 🚆
