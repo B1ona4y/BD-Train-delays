@@ -324,14 +324,26 @@ def live_tab() -> None:
     st.markdown("**Aktualne prognozy**")
     station_col, train_col, high_col = st.columns([2, 2, 1], vertical_alignment="bottom")
     with station_col:
-        stations = (sorted(df["current_station"].dropna().astype(str).unique().tolist())
-                    if "current_station" in df.columns else [])
-        selected_stations = st.multiselect("Obecna stacja", stations, placeholder="Wszystkie stacje")
+        saved_stations = st.session_state.get("live_selected_stations", [])
+        current_stations = (
+            df["current_station"].dropna().astype(str).unique().tolist()
+            if "current_station" in df.columns else []
+        )
+        stations = sorted(set(current_stations) | set(saved_stations))
+        selected_stations = st.multiselect(
+            "Obecna stacja",
+            stations,
+            key="live_selected_stations",
+            placeholder="Wszystkie stacje",
+        )
     with train_col:
-        searched_train = st.text_input("Numer lub identyfikator pociągu", placeholder="Wyszukaj pociąg…")
+        searched_train = st.text_input(
+            "Numer lub identyfikator pociągu",
+            key="live_searched_train",
+            placeholder="Wyszukaj pociąg…",
+        )
     with high_col:
-        only_high = st.checkbox("Tylko wysokie ryzyko")
-
+        only_high = st.checkbox("Tylko wysokie ryzyko", key="live_only_high")
     if df.empty:
         if backend_available:
             st.info("Brak aktywnych prognoz. Wyniki pojawią się po uruchomieniu systemu.")
