@@ -53,6 +53,8 @@ GROUPS = {
     "trip history": ["prev_hop_delay_change", "dwell_delay_change", "delay_change_3_stops"],
     "other trains, last hour": ["edge_recent_trains", "edge_recent_delay_change",
                                 "station_recent_trains", "station_recent_dwell_change"],
+    "recent losses on the way": ["path_recent_max_change", "path_recent_sum_change", "path_recent_trains"],
+    "train ahead": ["ahead_gap_min", "ahead_delay_min", "ahead_arrived", "ahead_hop_change"],
     "network load": ["station_trains_per_hour", "station_trains_per_day"],
     "segment history (N -> N+k)": ["edge_history_hops", "edge_typical_delay_change", "edge_share_gain_3min",
                                    "edge_share_recover_3min"],

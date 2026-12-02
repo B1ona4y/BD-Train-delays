@@ -61,6 +61,8 @@ LABELS = {"logistic_regression": "Logistic Regression", "random_forest": "Random
 RULES = [
     "edge_share_gain_3min",       # share of trains that lost 3+ min on this segment on earlier days
     "edge_typical_delay_change",  # average minutes lost on this segment on earlier days
+    "path_chance_any_gain_3min",  # chance to lose 3+ min on at least one single hop N..N+k
+    "path_max_share_gain_3min",   # share of trains that lost 3+ min on the worst single hop
     "edge_recent_delay_change",   # minutes lost on this segment by other trains in the last hour
     "prev_hop_delay_change",      # minutes this train lost on the previous hop
     "delay_change_3_stops",       # minutes this train lost over the last 3 hops
