@@ -97,6 +97,8 @@ station_id,stop_name,match,lat,lon,cell_id
 125787,Полтава-Київська,not_found,,,
 125797,Люботин,not_found,,,
 125806,Дніпро-Головний,not_found,,,
+125853,П'ятихатки,not_found,,,
+125880,Запоріжжя-1,not_found,,,
 12609,Giżycko,found,54.0314,21.77773,54.00_21.75
 126254,Vilnius,not_found,,,
 126258,Kaunas,not_found,,,
@@ -105,12 +107,20 @@ station_id,stop_name,match,lat,lon,cell_id
 12641,Sterławki Wielkie,found,54.01578,21.58212,54.00_21.50
 12658,Wilkasy Niegocin,found,54.01957,21.738,54.00_21.75
 12666,Sterławki Małe,found,54.01133,21.64906,54.00_21.75
+127146,Dobrá u Frýdku-Místku,not_found,,,
+127149,Dobratice-Vojkovice,not_found,,,
+127162,Frýdek-Místek,not_found,,,
 127178,Břeclav,not_found,,,
+127206,Hnojník,not_found,,,
+127209,Střítež u Českého Těšína,not_found,,,
+127212,Horní Tošanovice,not_found,,,
 127265,Hranice na Moravě,not_found,,,
 127295,Hodonín,not_found,,,
 127419,Olomouc hlavní nádraží,not_found,,,
 127420,Ostrava hlavní nádraží,not_found,,,
 127436,Ostrava-Svinov,not_found,,,
+127469,Ropice,not_found,,,
+127471,Ropice-Zálesí,not_found,,,
 127482,Přerov,not_found,,,
 127490,Studénka,not_found,,,
 127507,Suchdol nad Odrou,not_found,,,
@@ -127,6 +137,7 @@ station_id,stop_name,match,lat,lon,cell_id
 128270,Liberec,not_found,,,
 128274,Liberec-Rochlice,not_found,,,
 128471,Kořenov,not_found,,,
+128481,Kořenov zastávka,not_found,,,
 128485,Tanvald,not_found,,,
 128488,Dolní Polubný,not_found,,,
 128490,Desná,not_found,,,
@@ -235,6 +246,7 @@ station_id,stop_name,match,lat,lon,cell_id
 141427,Riesa,not_found,,,
 1420,Białuń,found,53.61524,14.84103,53.50_14.75
 14308,Zwierzyn,found,52.8365,15.58377,52.75_15.50
+143088,Frankfurt (Main) Süd,not_found,,,
 14324,Stare Kurowo,found,52.85448,15.67809,52.75_15.75
 14332,Sarbiewo,found,52.82208,15.55077,52.75_15.50
 14340,Górki Noteckie,found,52.79341,15.48879,52.75_15.50
@@ -250,6 +262,7 @@ station_id,stop_name,match,lat,lon,cell_id
 14514,Wyrzysk Osiek,found,53.11917,17.29505,53.00_17.25
 14522,Stobno,found,53.10871,16.62488,53.00_16.50
 14530,Biała Pilska,found,53.06128,16.51703,53.00_16.50
+145422,Erfurt Hauptbahnhof,not_found,,,
 14548,Trzcianka,found,53.03284,16.465,53.00_16.50
 146599,Rosenheim,not_found,,,
 146771,München Hauptbahnhof,not_found,,,
@@ -339,7 +352,7 @@ station_id,stop_name,match,lat,lon,cell_id
 16428,Ptusza,found,53.36467,16.78387,53.25_16.75
 16436,Płytnica,found,53.295,16.75031,53.25_16.75
 1644,Wolin,found,53.84871,14.60955,53.75_14.50
-16444,Stara Łubianka,found,53.23193,16.70537,53.25_16.75
+16444,Stara Łubianka,not_found,,,
 16501,Maksymilianowo,found,53.21456,18.02946,53.25_18.00
 1651,Kamień Pomorski,found,53.96624,14.77416,54.00_14.75
 16527,Stronno,found,53.28572,18.05922,53.25_18.00
@@ -838,8 +851,8 @@ station_id,stop_name,match,lat,lon,cell_id
 258458,Gdańsk Śródmieście,found,54.34688,18.64435,54.25_18.75
 258460,Kraków Sanktuarium,found,50.01392,19.93432,50.00_20.00
 258461,Kraków Zakliki,found,50.07979,19.8494,50.00_19.75
-258462,Kraków Młynówka,found,50.08179,19.85847,50.00_19.75
-258463,Kraków Olszanica,found,50.07649,19.82552,50.00_19.75
+258462,Kraków Młynówka,found,50.08179,19.85846,50.00_19.75
+258463,Kraków Olszanica,found,50.07649,19.82553,50.00_19.75
 258467,Zamość Starówka,found,50.71662,23.26245,50.75_23.25
 258468,Zamość Wschód,found,50.72265,23.27542,50.75_23.25
 258646,Warszawa Mokry Ług,found,52.27728,21.17046,52.25_21.25
@@ -865,7 +878,7 @@ station_id,stop_name,match,lat,lon,cell_id
 260715,Ryki,found,51.60635,21.92255,51.50_22.00
 260901,Zaborów Błonia,found,49.92402,21.8197,50.00_21.75
 260902,Jasło Fabryczne,found,49.7494,21.53397,49.75_21.50
-260937,Kraków Bronowice,found,50.08299,19.89261,50.00_20.00
+260937,Kraków Bronowice,found,50.08299,19.89262,50.00_20.00
 26104,Zbąszynek,found,52.24261,15.81818,52.25_15.75
 261229,Subkowy Centrum,found,54.0025,18.76072,54.00_18.75
 261233,Warszawa Koło,found,52.24622,20.95901,52.25_21.00
@@ -934,6 +947,7 @@ station_id,stop_name,match,lat,lon,cell_id
 264634,Lubin Stadion,found,51.40863,16.19926,51.50_16.25
 264717,Burkatów,found,50.79349,16.47338,50.75_16.50
 264718,Jedlina-Zdrój Centrum,found,50.72115,16.34464,50.75_16.25
+264822,Praha-Zahradní Město,not_found,,,
 264894,Szaniawy,found,51.94693,22.54489,52.00_22.50
 264895,Kotuń,found,52.17627,22.06783,52.25_22.00
 264896,Sokule,found,51.99794,22.95719,52.00_23.00
@@ -1953,6 +1967,7 @@ station_id,stop_name,match,lat,lon,cell_id
 50906,Chełm,found,51.14132,23.4942,51.25_23.50
 50930,Zawadówka,found,51.12411,23.35503,51.00_23.25
 50948,Chełm Miasto,found,51.13805,23.45832,51.25_23.50
+51045,Włodawa,found,51.51608,23.58574,51.50_23.50
 5108,Sławno,found,54.35567,16.66963,54.25_16.75
 51102,Dorohusk,found,51.17208,23.78418,51.25_23.75
 51177,Krasnystaw Miasto,found,50.98504,23.18295,51.00_23.25
@@ -2458,7 +2473,7 @@ station_id,stop_name,match,lat,lon,cell_id
 65540,Majdan Królewski,found,50.37896,21.72523,50.50_21.75
 65557,Komorów Podmurynia,found,50.34951,21.73309,50.25_21.75
 65706,Chmielów,found,50.51511,21.66133,50.50_21.75
-65755,Padew Narodowa,found,50.4342,21.50594,50.50_21.50
+65755,Padew,not_found,,,
 65771,Dąbrowica Małopolska,found,50.48658,21.62285,50.50_21.50
 65789,Skopanie,found,50.47256,21.55965,50.50_21.50
 65904,Zamość,found,50.71358,23.2386,50.75_23.25
