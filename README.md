@@ -108,20 +108,26 @@ Start the Spark Structured Streaming scorer first (it subscribes to `latest` off
 docker compose exec -e PYTHONPATH=/opt/project/src jupyter /opt/spark/bin/spark-submit \
   --master spark://spark-master:7077 \
   --conf spark.jars.ivy=/tmp/.ivy2 \
-  --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.0 \
+  --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1 \
   /opt/project/src/streaming/stream_predictor.py
 ```
-*(Adjust the Scala/Spark coordinates in `--packages` if your image uses a different Spark version; check with `spark-submit --version`.)*
+*(The connector version in `--packages` follows the Spark version (4.0.1, `docker/spark/Dockerfile`), not the
+Kafka image `apache/kafka:4.1.0`; check with `spark-submit --version`.)*
 
-Start the FastAPI service on the host (`http://localhost:8000/predictions` and `/health`):
+Start the FastAPI service on the host (`http://localhost:8000/predictions` and `/health`).
+It may start before Kafka: it connects again every few seconds, `/health` then shows `degraded`
+and `/predictions` answers 503 until it is connected:
 ```bash
 uvicorn src.api.main:app --host 0.0.0.0 --port 8000
 ```
 
-Replay test-day departures (`service_date >= TEST_START`) into Kafka topic `train-updates`:
+Replay test-day departures (`service_date >= TEST_START`) into Kafka topic `train-updates`.
+There is no departure time in the features, so the events go in the order day → hour → stop
+at `--speed` events per second (default 60): one test day is about 100,000 events, about half an hour.
 ```bash
-PYTHONPATH=src python src/streaming/producer.py                        # paced by scheduled timestamps
+PYTHONPATH=src python src/streaming/producer.py --limit 3000          # a short demo, under a minute
 PYTHONPATH=src python src/streaming/producer.py --limit 100 --speed 0  # quick smoke test
+PYTHONPATH=src python src/streaming/producer.py                       # all test days, a few hours
 ```
 
 **12. Dashboard** (on the host, needs `streamlit` and `plotly` from `requirements.txt`)
