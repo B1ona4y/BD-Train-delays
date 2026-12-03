@@ -79,7 +79,7 @@ this target, "the delay grows by ≥ 3 (or 5) min" = target − current delay �
 The simplest possible forecast is **"the delay will not change"**: the arrival delay at N+1
 equals the departure delay at N (`departure_delay_min`). Most hops are short and the delay
 really changes little: this baseline is within 1 minute of the target for **94.5%** of the rows.
-On a sample of the validation day its MAE is about 0.35 minutes. **A model is useful only if it
+On the validation days its MAE is about 0.37 minutes. **A model is useful only if it
 beats this baseline on the validation days.** Compute the baseline with the same metric (MAE, RMSE)
 on the same rows as the model.
 
@@ -100,9 +100,9 @@ The dates are set only in `src/common/split_dates.py`:
 
 | Part | Days (now) | Use |
 |---|---|---|
-| fit | before `VALIDATION_START` (17–24 Nov) | training model variants |
-| validation | from `VALIDATION_START` until the test (25 Nov) | comparing variants, choosing settings |
-| test | from `TEST_START` (26–28 Nov) | the final check, **once** |
+| fit | before `VALIDATION_START` (28 Sep – 18 Nov) | training model variants |
+| validation | from `VALIDATION_START` until the test (19–28 Nov) | comparing variants, choosing settings |
+| test | from `TEST_START` (29 Nov – 2 Dec) | the final check, **once** |
 
 - **train** = fit + validation. After choosing the settings on validation, train the final model on train.
 - Do **not** look at the test to choose a model, features or settings. Otherwise the test result is too good.
@@ -237,7 +237,8 @@ How the hop N → N+1 usually behaves. A row of day D uses only days **before** 
 | `edge_share_recover_3min` | share of hops (0–1) where the train made up at least 3 minutes |
 
 The averages are empty when `edge_history_hops` < 10: with so few hops an average is just noise.
-So they are empty for all rows of 17 Nov (no earlier day), for 16% of 18 Nov and for about 1% later.
+So they are empty for all rows of the first day (28 Sep: no earlier day), for 16% of the second day and
+for at most 2.5% of the later days (2.0% of all rows of the 66 days).
 
 **Every single hop of the way.** With k > 1 the features above describe the pair (N, N+k) as a whole.
 These use the same rules, but for every single hop N → N+1, ..., N+k-1 → N+k separately
@@ -293,8 +294,11 @@ Empty (about 0.5% of rows) when the station has no coordinates: most foreign sta
 Empty values were **not** filled in on purpose: empty often means something different from 0.
 The Pipeline has to handle them (see [section 9](#9-a-pipeline-to-start-from)).
 
-Empty values and ranges for 17–26 Nov (1,115,191 rows, the data of the last run of step 5,
-with the current dates in `src/common/split_dates.py`). After adding 27–28 Nov the numbers change a little.
+Empty values and ranges for 17–26 Nov (1,115,191 rows, a run of step 5 with the dates of that time).
+With 66 days (28 Sep – 2 Dec, 7,199,845 rows) the shares stay within 0.4 points of the table, except:
+- the segment history (`edge_typical_delay_change`, `edge_share_gain_3min`): 2.0% empty instead of
+  12.7%, because many more earlier days are known;
+- `to_big_city`: 2.1% empty, together with `last_station_id` (the last stop of the trip is unknown).
 
 | Feature | Empty | Empty % | Min | Median | Max | Why empty |
 |---|---:|---:|---:|---:|---:|---|
@@ -359,12 +363,13 @@ these rules. Keep them when you add new ones:
   from 23 Nov, and new days can bring more. Use `StringIndexer(handleInvalid="keep")`,
   otherwise the transform fails on a value it has not seen.
 - **`VectorAssembler` fails on empty values** by default. Fill them first, or set `handleInvalid`.
-- **Weather in fit and test differs.** Fit days were mostly warm, test days mostly frosty
-  ([L2](decisions.md#l2-fit-days-were-warm-the-cold-came-later)). Do not expect much from the weather
-  features, and do not trust the validation day alone to judge them.
-- **Day of the week.** Each weekday appears only once or twice, and validation is one Wednesday.
-  `day_of_week` cannot be checked well with this data (on the validation day it has one value, so
-  `src/models/classification/feature_importance.py` always shows 0 for it).
+- **Weather in fit and test differs.** Fit days were mostly warm, validation and test days mostly frosty,
+  and the test days have no snow ([L2](decisions.md#l2-fit-days-were-warm-the-cold-came-later)).
+  Do not expect much from the weather features, and do not trust the validation days alone to judge them.
+- **Day of the week.** With 66 days each weekday appears 9 or 10 times, and validation (19–28 Nov) has
+  every day of the week; the test has only Sunday to Wednesday. With the 15 days before, each weekday
+  appeared only two or three times, so `day_of_week` could not be checked well (on the old single
+  validation day it had one value, so `src/models/classification/feature_importance.py` showed 0 for it).
 - **Big delays.** Some targets are hundreds of minutes. RMSE is very sensitive to them,
   MAE less. Report both, and also without `target_outlier` rows.
 - **Wrong last station for a few international trains** (9 rows,
