@@ -9,12 +9,12 @@ Run inside the Spark/Jupyter container, from the repository root:
   PYTHONPATH=/opt/project/src /opt/spark/bin/spark-submit \
     --master spark://spark-master:7077 \
     --conf spark.jars.ivy=/tmp/.ivy2 \
-    --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.0 \
+    --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1 \
     src/streaming/stream_predictor.py
 
-(Adjust the Scala/Spark coordinates in `--packages` if your Spark image uses
-a different version; omit `--packages` and `--conf` if the Kafka SQL connector
-JAR is already installed in `/opt/spark/jars/`.)
+(The connector version in `--packages` must match the Spark version, not the Kafka
+version: Spark is 4.0.1 in docker/spark/Dockerfile. Omit `--packages` and `--conf`
+if the Kafka SQL connector JAR is already installed in `/opt/spark/jars/`.)
 
 Options:
   --bootstrap   Kafka broker address (default: $KAFKA_BOOTSTRAP or kafka:9092)
@@ -43,12 +43,29 @@ from pathlib import Path
 from pyspark.ml import PipelineModel
 from pyspark.ml.functions import vector_to_array
 from pyspark.sql import DataFrame, SparkSession, functions as F
+from pyspark.sql.types import ByteType, DoubleType, IntegerType, LongType, ShortType, StructField, StructType
 
 from models.preprocessing import prepare_features
 
 INPUT_TOPIC = "train-updates"
 OUTPUT_TOPIC = "delay-predictions"
 HORIZON = 3
+
+
+def event_schema(parquet_schema: StructType) -> StructType:
+    """Schema of one `train-updates` event: the Parquet schema with whole numbers read as double.
+
+    The producer goes through pandas, which keeps an integer column with empty values
+    as float, so such a column (e.g. `ahead_arrived`, `path_worst_hop`) arrives as `1.0`.
+    `from_json` cannot read `1.0` into an integer field and silently gives null instead,
+    so the model would get the Imputer's median. A double field reads both `1` and `1.0`,
+    and `prepare_features` casts every numeric feature to double anyway.
+    """
+    whole_numbers = (ByteType, ShortType, IntegerType, LongType)
+    return StructType([
+        StructField(f.name, DoubleType() if isinstance(f.dataType, whole_numbers) else f.dataType)
+        for f in parquet_schema.fields
+    ])
 
 
 def find_pipeline(threshold_min: int) -> Path:
@@ -125,7 +142,7 @@ def main() -> None:
     )
     spark.sparkContext.setLogLevel("WARN")
 
-    schema = spark.read.parquet(args.features).schema
+    schema = event_schema(spark.read.parquet(args.features).schema)
 
     p3 = find_pipeline(3)
     p5 = find_pipeline(5)

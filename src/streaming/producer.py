@@ -1,10 +1,15 @@
 ﻿"""Replay test-day train departure events into Kafka topic `train-updates`.
 
 Reads engineered feature rows from a Parquet dataset, keeps only test days
-(`service_date >= TEST_START`), sorts events chronologically, and publishes
-each departure as a JSON message keyed by `trip_id`. Playback pacing follows
-the scheduled departure timestamps scaled by `--speed` and capped by
-`--max-sleep`.
+(`service_date >= TEST_START`), and publishes each row as a JSON message keyed
+by `trip_id`.
+
+Pacing: features.parquet has no departure time column, so the events are sent
+in the order day -> departure hour -> stop number -> trip, at `--speed` events
+per second. One test day is about 100,000 events, i.e. about half an hour at the
+default speed, so use `--limit` for a quick demo. (If the Parquet file does have
+one of the time columns listed in `pick_time_column`, the pauses follow that
+time divided by `--speed` instead, capped by `--max-sleep`.)
 
 Start `stream_predictor.py` first so the streaming consumer is already
 listening on `latest` offsets before events are emitted.
@@ -18,7 +23,8 @@ Or inside the Spark/Jupyter container (connecting to internal Kafka):
 Options:
   --features   Feature Parquet path (default: data/horizons/k3/features.parquet)
   --bootstrap  Kafka broker address (default: $KAFKA_BOOTSTRAP or localhost:9094)
-  --speed      Replay speed multiplier; 0 sends without delay (default: 60.0)
+  --speed      Events per second (a time multiplier if there is a time column);
+               0 sends without delay (default: 60.0)
   --max-sleep  Maximum pause between consecutive events in seconds (default: 2.0)
   --limit      Optional cap on emitted events; 0 sends all test rows (default: 0)
 
@@ -30,11 +36,13 @@ Outputs:
 """
 
 import argparse
+import json
 import os
 import time
 from pathlib import Path
 
 import pandas as pd
+import pyarrow as pa
 from kafka import KafkaProducer
 
 from common.split_dates import TEST_START
@@ -42,6 +50,7 @@ from common.split_dates import TEST_START
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_FEATURES = ROOT / "data" / "horizons" / "k3" / "features.parquet"
 TOPIC = "train-updates"
+JSON_CHUNK_ROWS = 10_000
 
 
 def pick_time_column(df: pd.DataFrame) -> str | None:
@@ -49,6 +58,19 @@ def pick_time_column(df: pd.DataFrame) -> str | None:
         if col in df.columns:
             return col
     return None
+
+
+def iter_json_records(df: pd.DataFrame):
+    """One JSON line per row, built in chunks so the whole replay is never held as text at once.
+
+    Not `DataFrame.to_json`: it rounds floats (at most 15 decimals), and a value that sat exactly
+    on a GBT split would then go to the other branch. `json.dumps` writes every float exactly.
+    Arrow turns NaN into null, so empty values are sent as JSON null.
+    """
+    for start in range(0, len(df), JSON_CHUNK_ROWS):
+        chunk = pa.Table.from_pandas(df.iloc[start:start + JSON_CHUNK_ROWS], preserve_index=False)
+        for row in chunk.to_pylist():
+            yield json.dumps(row, ensure_ascii=False, default=str)
 
 
 def main() -> None:
@@ -59,7 +81,7 @@ def main() -> None:
         "--speed",
         type=float,
         default=60.0,
-        help="Replay speed (events/sec when exact timestamps are absent; 0 = max speed)",
+        help="Events per second (time multiplier if the data has a time column); 0 = max speed",
     )
     parser.add_argument(
         "--max-sleep",
@@ -70,7 +92,8 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0, help="Optional max number of events (0 = all)")
     args = parser.parse_args()
 
-    df = pd.read_parquet(args.features)
+    # Read only the test days: the whole file would need several times more memory.
+    df = pd.read_parquet(args.features, filters=[("service_date", ">=", TEST_START)])
     df["service_date"] = pd.to_datetime(df["service_date"]).dt.date
     df = df[df["service_date"] >= TEST_START].copy()
     if df.empty:
@@ -92,12 +115,10 @@ def main() -> None:
         linger_ms=20,
     )
 
-    records_json = df.to_json(orient="records", date_format="iso", lines=True).splitlines()
-
-    print(f"Streaming {len(records_json):,} test events to '{TOPIC}' on {args.bootstrap} (speed={args.speed})...")
+    print(f"Streaming {len(df):,} test events to '{TOPIC}' on {args.bootstrap} (speed={args.speed})...")
     prev_ts = None
     try:
-        for idx, payload in enumerate(records_json):
+        for idx, payload in enumerate(iter_json_records(df)):
             if args.speed > 0:
                 if event_times is not None:
                     cur_ts = event_times.iloc[idx]
@@ -115,7 +136,7 @@ def main() -> None:
 
             if (idx + 1) % 500 == 0:
                 producer.flush()
-                print(f"  sent {idx + 1:,} / {len(records_json):,} events")
+                print(f"  sent {idx + 1:,} / {len(df):,} events")
 
         producer.flush()
         print("Done.")
