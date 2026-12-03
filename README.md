@@ -12,6 +12,8 @@ src/
     preprocessing.py       feature preparation shared by all models
     regression/            first approach, the delay in minutes: did not beat the baseline (docs/horizons.md)
     classification/        the chosen model, the risk that the delay grows (docs/classifiers.md)
+  streaming/               Kafka replay producer and Spark Structured Streaming GBT scorer
+  api/                     FastAPI service exposing live predictions from Kafka
 scripts/                   run whole steps for every horizon k (run_horizons.sh, run_classifiers.sh)
 notebooks/                 split_train_test.ipynb: splits the features into train and test
 dashboard/                 Streamlit dashboard (step 11)
@@ -99,13 +101,41 @@ docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-m
   --output-dir /opt/project/data/horizons/k3/classifier_test
 ```
 
-**11. Dashboard** (on the host, needs `streamlit` and `plotly` from `requirements.txt`)
+**11. Real-time predictions (Kafka + Spark Streaming + FastAPI)** (in separate terminals, after step 10)
+
+Start the Spark Structured Streaming scorer first (it subscribes to `latest` offsets on `train-updates`):
+```bash
+docker compose exec -e PYTHONPATH=/opt/project/src jupyter /opt/spark/bin/spark-submit \
+  --master spark://spark-master:7077 \
+  --conf spark.jars.ivy=/tmp/.ivy2 \
+  --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1 \
+  /opt/project/src/streaming/stream_predictor.py
+```
+*(The connector version in `--packages` follows the Spark version (4.0.1, `docker/spark/Dockerfile`), not the
+Kafka image `apache/kafka:4.1.0`; check with `spark-submit --version`.)*
+
+Start the FastAPI service on the host (`http://localhost:8000/predictions` and `/health`).
+It may start before Kafka: it connects again every few seconds, `/health` then shows `degraded`
+and `/predictions` answers 503 until it is connected:
+```bash
+uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+```
+
+Replay test-day departures (`service_date >= TEST_START`) into Kafka topic `train-updates`.
+There is no departure time in the features, so the events go in the order day → hour → stop
+at `--speed` events per second (default 60): one test day is about 100,000 events, about half an hour.
+```bash
+PYTHONPATH=src python src/streaming/producer.py --limit 3000          # a short demo, under a minute
+PYTHONPATH=src python src/streaming/producer.py --limit 100 --speed 0  # quick smoke test
+PYTHONPATH=src python src/streaming/producer.py                       # all test days, a few hours
+```
+
+**12. Dashboard** (on the host, needs `streamlit` and `plotly` from `requirements.txt`)
 ```bash
 python -m streamlit run dashboard/app.py
 ```
 - *Na żywo*: the chance that the delay grows by 3+ / 5+ min by the 3rd stop, per train, from
-  `GET $FASTAPI_URL/predictions` (default `http://localhost:8000`). The service is not part of the
-  repository yet; the proposed format of one object is described at the top of `dashboard/app.py`:
+  `GET $FASTAPI_URL/predictions` (default `http://localhost:8000`, served by `src/api/main.py` in step 11):
   `trip_id`, `route_id`, `current_station`, `target_station`, `stops_ahead`, `current_delay_min`,
   `p_grow_3min`, `p_grow_5min` (0–1), `predicted_at`.
 - *Analiza historyczna*: delays in `data/clean/clean_stops.parquet` (step 3).
