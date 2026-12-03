@@ -16,7 +16,7 @@ Why the split is by date: docs/decisions.md, decision 2.
 from datetime import date, timedelta
 
 # First day of validation. Several days are allowed: all days until TEST_START.
-VALIDATION_START = date(2026, 11, 26)
+VALIDATION_START = date(2026, 11, 19)
 # First day of the test.
 TEST_START = date(2026, 11, 29)
 
