@@ -339,7 +339,7 @@ station_id,stop_name,match,lat,lon,cell_id
 16428,Ptusza,found,53.36467,16.78387,53.25_16.75
 16436,Płytnica,found,53.295,16.75031,53.25_16.75
 1644,Wolin,found,53.84871,14.60955,53.75_14.50
-16444,Stara Łubianka,found,53.23193,16.70537,53.25_16.75
+16444,Stara Łubianka,not_found,,,
 16501,Maksymilianowo,found,53.21456,18.02946,53.25_18.00
 1651,Kamień Pomorski,found,53.96624,14.77416,54.00_14.75
 16527,Stronno,found,53.28572,18.05922,53.25_18.00
@@ -729,7 +729,7 @@ station_id,stop_name,match,lat,lon,cell_id
 242839,Tychy Lodowisko,found,50.10774,19.00088,50.00_19.00
 242843,Glinnik Wieś,found,51.88254,19.48164,52.00_19.50
 242844,Domaniewice Centrum,found,52.01191,19.7919,52.00_19.75
-242927,Pierwoszów Miłocin,found,51.25522,17.09891,51.25_17.00
+242927,Pierwoszów Miłocin,found,51.25521,17.09893,51.25_17.00
 242953,Zagrody Kościół,found,51.07853,23.19041,51.00_23.25
 242954,Lublin Ponikwoda,found,51.26608,22.60597,51.25_22.50
 242955,Lublin Zadębie,found,51.25793,22.61004,51.25_22.50
@@ -838,8 +838,8 @@ station_id,stop_name,match,lat,lon,cell_id
 258458,Gdańsk Śródmieście,found,54.34688,18.64435,54.25_18.75
 258460,Kraków Sanktuarium,found,50.01392,19.93432,50.00_20.00
 258461,Kraków Zakliki,found,50.07979,19.8494,50.00_19.75
-258462,Kraków Młynówka,found,50.08179,19.85847,50.00_19.75
-258463,Kraków Olszanica,found,50.07649,19.82552,50.00_19.75
+258462,Kraków Młynówka,found,50.08179,19.85846,50.00_19.75
+258463,Kraków Olszanica,found,50.07649,19.82553,50.00_19.75
 258467,Zamość Starówka,found,50.71662,23.26245,50.75_23.25
 258468,Zamość Wschód,found,50.72265,23.27542,50.75_23.25
 258646,Warszawa Mokry Ług,found,52.27728,21.17046,52.25_21.25
@@ -865,7 +865,7 @@ station_id,stop_name,match,lat,lon,cell_id
 260715,Ryki,found,51.60635,21.92255,51.50_22.00
 260901,Zaborów Błonia,found,49.92402,21.8197,50.00_21.75
 260902,Jasło Fabryczne,found,49.7494,21.53397,49.75_21.50
-260937,Kraków Bronowice,found,50.08299,19.89261,50.00_20.00
+260937,Kraków Bronowice,found,50.08281,19.89232,50.00_20.00
 26104,Zbąszynek,found,52.24261,15.81818,52.25_15.75
 261229,Subkowy Centrum,found,54.0025,18.76072,54.00_18.75
 261233,Warszawa Koło,found,52.24622,20.95901,52.25_21.00
@@ -2849,13 +2849,13 @@ station_id,stop_name,match,lat,lon,cell_id
 79541,Kokotów,found,50.01783,20.06969,50.00_20.00
 7955,Komorowo Żuławskie,found,54.10479,19.50999,54.00_19.50
 79632,Staniątki,found,50.01065,20.20668,50.00_20.25
-79640,Stanisławice,found,49.99199,20.35459,50.00_20.25
+79640,Stanisławice,found,49.99196,20.35467,50.00_20.25
 79657,Bochnia,found,49.97734,20.43095,50.00_20.50
-79665,Rzezawa,found,49.98479,20.51516,50.00_20.50
+79665,Rzezawa,found,49.98478,20.51506,50.00_20.50
 79673,Jasień Brzeski,found,49.98701,20.55809,50.00_20.50
 79681,Kłaj,found,50.00171,20.30148,50.00_20.25
 79723,Szarów,found,50.00955,20.25649,50.00_20.25
-79756,Cikowice,found,49.98491,20.38066,50.00_20.50
+79756,Cikowice,found,49.9849,20.38069,50.00_20.50
 79806,Brzesko Okocim,found,49.98676,20.60934,50.00_20.50
 79830,Sterkowiec,found,49.9943,20.68033,50.00_20.75
 79848,Biadoliny,found,50.00377,20.73456,50.00_20.75
