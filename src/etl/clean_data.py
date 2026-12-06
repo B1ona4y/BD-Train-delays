@@ -9,6 +9,7 @@ Outputs (all within data/clean/):
   invalid_keys.parquet/         Rows lacking a usable stop identifier
   quality_report.json           Reproducible row counts and quality statistics
   model_filter_report.json      Counts of excluded rows and flagged outliers
+  superseded_trips.parquet/      Duplicate trips reissued under a new trip_id
 
 Run from the repository root:
   docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/project/src/etl/clean_data.py
@@ -23,6 +24,7 @@ from pathlib import Path
 
 from pyspark.sql import SparkSession, functions as F
 from pyspark.sql.types import StringType
+from pyspark.sql.window import Window
 
 LOG = logging.getLogger("railpredict.etl")
 
@@ -53,6 +55,68 @@ def aggregate_counts(df):
         F.sum((F.col("trip_status") == "cancelled").cast("long")).alias("cancelled"),
         F.sum((F.col("stop_status") == "skipped").cast("long")).alias("skipped"),
     ).first().asDict()
+
+
+def deduplicate_reissued_trips(df):
+    """Remove duplicate trips reissued under a new trip_id on the same day.
+    Keeps one deterministic copy and quarantines the rest.
+    """
+    required = {"service_date", "trip_id", "stop_sequence", "stop_id", "scheduled_departure"}
+    if not required.issubset(df.columns):
+        return df, df.limit(0), 0
+
+    route_col = F.coalesce(F.col("route_id"), F.lit("unknown")) if "route_id" in df.columns else F.lit("unknown")
+    tt_col = F.col("timetable_version") if "timetable_version" in df.columns else F.lit(None).cast("string")
+    station_col = F.split(F.col("stop_id"), "_").getItem(0)
+
+    trip_signatures = (
+        df.withColumn("_route_key", route_col)
+        .withColumn("_tt_ver", tt_col)
+        .withColumn("_station_id", station_col)
+        .groupBy("service_date", "trip_id")
+        .agg(
+            F.min("_route_key").alias("_route_key"),
+            F.min(F.struct("stop_sequence", "scheduled_departure"))
+             .getField("scheduled_departure").alias("_first_dep"),
+            F.to_json(
+                F.array_sort(F.collect_list(F.struct("stop_sequence", "_station_id")))
+            ).alias("_station_sequence"),
+            F.max((F.col("trip_status") == "scheduled").cast("int")).alias("_is_scheduled"),
+            F.sum((F.col("delay_source") == "feed").cast("long")).alias("_feed_rows"),
+            F.max("_tt_ver").alias("_max_tt_ver"),
+            F.sum(
+                F.col("arrival_delay_min").isNotNull().cast("long")
+                + F.col("departure_delay_min").isNotNull().cast("long")
+            ).alias("_known_delays"),
+            F.max("observed_at").alias("_max_observed_at"),
+        )
+        .filter(F.col("_first_dep").isNotNull())
+    )
+
+    keep_order = (
+        Window.partitionBy("service_date", "_route_key", "_first_dep", "_station_sequence")
+        .orderBy(
+            F.desc("_is_scheduled"),
+            F.desc("_feed_rows"),
+            F.desc_nulls_last("_max_tt_ver"),
+            F.desc("_known_delays"),
+            F.desc_nulls_last("_max_observed_at"),
+            F.asc("trip_id"),
+        )
+    )
+
+    superseded_keys = (
+        trip_signatures.withColumn("_rn", F.row_number().over(keep_order))
+        .filter(F.col("_rn") > 1)
+        .select("service_date", "trip_id")
+    )
+    superseded_trip_count = superseded_keys.count()
+    if superseded_trip_count == 0:
+        return df, df.limit(0), 0
+
+    superseded = df.join(superseded_keys, ["service_date", "trip_id"], "inner")
+    deduped = df.join(superseded_keys, ["service_date", "trip_id"], "left_anti")
+    return deduped, superseded, superseded_trip_count
 
 
 def main():
@@ -135,14 +199,16 @@ def main():
                           .select(*KEY_COLUMNS))
         conflicting_key_count = multiplicities.count()
         conflicting = exact_deduped.join(multiplicities, KEY_COLUMNS, "inner")
-        clean = exact_deduped.join(multiplicities, KEY_COLUMNS, "left_anti")
+        clean_after_key_dedup = exact_deduped.join(multiplicities, KEY_COLUMNS, "left_anti")
+        clean, superseded, superseded_trip_count = deduplicate_reissued_trips(clean_after_key_dedup)
 
         # Check that every input row is accounted for.
         clean_rows = clean.count()
         conflicting_rows = conflicting.count()
-        assert raw_rows == (invalid_rows + exact_duplicates_removed + conflicting_rows + clean_rows), (
-            "Row accounting mismatch: check ETL transformations"
-        )
+        superseded_rows = superseded.count()
+        assert raw_rows == (
+                invalid_rows + exact_duplicates_removed + conflicting_rows + superseded_rows + clean_rows
+        ), "Row accounting mismatch: check ETL transformations"
 
         # Statistics for the quality report.
         stats = aggregate_counts(clean)
@@ -196,6 +262,7 @@ def main():
         model_stops.write.mode("overwrite").parquet(f"{output}/model_stops.parquet")
         conflicting.write.mode("overwrite").parquet(f"{output}/review_duplicates.parquet")
         invalid.write.mode("overwrite").parquet(f"{output}/invalid_keys.parquet")
+        superseded.write.mode("overwrite").parquet(f"{output}/superseded_trips.parquet")
 
         # 9. Save two reports: what was cleaned and what was filtered.
         report = {
@@ -211,6 +278,8 @@ def main():
             "clean_statistics": stats,
             "missing_by_column_after_cleaning": null_counts,
             "all_null_columns_removed": removed_empty_columns,
+            "superseded_trips_quarantined": superseded_trip_count,
+            "superseded_trip_rows_quarantined": superseded_rows,
             "rules": [
                 "Trim whitespace and normalize empty strings to null",
                 "Parse date/time columns and cast delay columns to double",
@@ -220,6 +289,7 @@ def main():
                 "Keep missing delay values, cancellations and skipped stops in clean_stops for analysis",
                 "Preserve negative and extreme delays; do not clip or impute them",
                 "Do not treat predicted arrival times as verified actual arrivals",
+                "Quarantine reissued duplicate trips sharing the same day, route, starting departure and station sequence",
             ],
         }
 
@@ -263,6 +333,8 @@ def main():
         LOG.info("Exact duplicate rows removed: %s", exact_duplicates_removed)
         LOG.info("Invalid-key records quarantined: %s", invalid_rows)
         LOG.info("Conflicting keys: %s; records quarantined: %s", conflicting_key_count, conflicting_rows)
+        LOG.info("Superseded reissued trips: %s; records quarantined: %s",
+                 superseded_trip_count, superseded_rows)
         LOG.info("Report: %s", report_path)
         LOG.info("Finished ETL successfully")
     # Always close Spark, even if an error happened above.

@@ -6,6 +6,7 @@
 4. [Weather is taken at stop N, in the hour before the departure](#4-weather-is-taken-at-stop-n-in-the-hour-before-the-departure)
 5. [The model predicts the risk that the delay grows, not the delay in minutes](#5-the-model-predicts-the-risk-that-the-delay-grows-not-the-delay-in-minutes)
 6. [Classifier rows are split into small parts and cached on disk](#6-classifier-rows-are-split-into-small-parts-and-cached-on-disk)
+7. [Reissued duplicate trips with different `trip_id` are quarantined in `clean_data.py`](#7-reissued-duplicate-trips-with-different-trip_id-are-quarantined-in-clean_datapy)
 
 Known limitations of the data are listed at the end, in [Known limitations](#known-limitations).
 
@@ -310,6 +311,32 @@ Showing the demo needs much less: 6 GB, one worker, 1 GB for the driver and 1 GB
 ### How it was checked
 With these settings, Logistic Regression and Random Forest of step 9 and the final GBT
 (depth 7, 100 iterations) finished on 66 days.
+
+## 7. Reissued duplicate trips with different `trip_id` are quarantined in `clean_data.py`
+
+**Decision.** After key-level deduplication, `clean_data.py` groups trips by
+`(service_date, route_id, first scheduled_departure, ordered sequence of station_id)`
+and keeps one deterministic copy, quarantining superseded trips into `superseded_trips.parquet`.
+
+### Problem
+Inspection of live predictions revealed pairs of identical physical trains appearing under two
+different `trip_id` values on the same day (1,639 redundant trips, 28,178 stop rows across
+17 Nov – 1 Dec):
+- **229 pairs** from a `timetable_version` refresh where a reissued `trip_id` shifted intermediate
+  planned times while actual departure times stayed identical;
+- **1,410 pairs** within the same `timetable_version` (including **1,069** exact 1:1 clones with
+  identical intermediate times and delays).
+
+Because `clean_data.py` previously deduplicated only by `(service_date, trip_id, stop_sequence)`,
+both versions passed into `clean_stops.parquet`, `model_stops.parquet` and the live dashboard.
+
+### How it works
+Matching by full `station_id` sequence (without platform suffixes) and initial `scheduled_departure`
+catches both clone types while keeping coupled trains that split later on the route intact.
+Within each duplicate group, one trip is retained deterministically (preferring `scheduled` status,
+more `feed` rows, newest `timetable_version`, more known delays, latest `observed_at`, lowest `trip_id`).
+Superseded trips are stored separately from `review_duplicates.parquet` so they are excluded from
+station network load counts in `build_features.py`, and are included in the strict row-accounting check.
 
 ## Known limitations
 
