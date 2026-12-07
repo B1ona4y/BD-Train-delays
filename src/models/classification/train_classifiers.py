@@ -42,6 +42,7 @@ Outputs are then named test_predictions.parquet and test_metrics.json. Choose ev
 import argparse
 import json
 import os
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -221,6 +222,13 @@ def main():
              .config("spark.sql.session.timeZone", "UTC")
              .getOrCreate())
     spark.sparkContext.setLogLevel("WARN")
+    # GBT builds its trees one after another, and the plan of its training predictions gets one more
+    # step with every tree. MLlib cuts this plan every checkpointInterval (10) trees, but only when a
+    # checkpoint directory is set. Without it every task carried all earlier trees (6 MB per task
+    # with 100 trees) and every new tree took longer. Spark warns that the directory is local:
+    # it works here because all containers share data/. Deleted at the end.
+    checkpoint_dir = Path(args.output_dir) / "_checkpoints"
+    spark.sparkContext.setCheckpointDir(str(checkpoint_dir))
 
     try:
         data = spark.read.parquet(args.input)
@@ -372,6 +380,7 @@ def main():
         validation.unpersist()
     finally:
         spark.stop()
+        shutil.rmtree(checkpoint_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":
