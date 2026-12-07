@@ -157,6 +157,7 @@ def build_model(name, args, weighted):
                                   stepSize=args.gbt_step_size, subsamplingRate=args.gbt_subsampling_rate,
                                   featureSubsetStrategy=args.gbt_feature_subset,
                                   minInstancesPerNode=args.min_instances,
+                                  cacheNodeIds=args.gbt_cache_node_ids,
                                   maxBins=args.max_bins, seed=args.seed, **common)
         return Pipeline(stages=preprocessing_stages(one_hot=False) + [estimator])
     raise ValueError(f"Unsupported model: {name}")
@@ -206,6 +207,9 @@ def main():
     parser.add_argument("--gbt-feature-subset", default="all",
                         help="Features tried at every GBT split: all, sqrt, log2, onethird, "
                              "a share such as 0.5, or a number of features")
+    parser.add_argument("--gbt-cache-node-ids", action="store_true",
+                        help="MLlib keeps the tree node of every row between the levels of a tree "
+                             "instead of finding it again (the same model)")
     parser.add_argument("--date-half-life", type=float, default=None,
                         help="Days: the weight of a fit row halves every this many days before the "
                              "last fit day, so recent days count more (default: all days equal)")
@@ -288,6 +292,7 @@ def main():
                 "gbt": {"max_iter": args.gbt_max_iter, "max_depth": args.gbt_max_depth,
                         "step_size": args.gbt_step_size, "subsampling_rate": args.gbt_subsampling_rate,
                         "feature_subset_strategy": args.gbt_feature_subset,
+                        "cache_node_ids": args.gbt_cache_node_ids,
                         "min_instances_per_node": args.min_instances, "max_bins": args.max_bins},
             },
             "thresholds": {},
