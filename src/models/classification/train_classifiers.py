@@ -43,6 +43,7 @@ import argparse
 import json
 import os
 import shutil
+import time
 from pathlib import Path
 
 import numpy as np
@@ -234,6 +235,7 @@ def main():
     # it works here because all containers share data/. Deleted at the end.
     checkpoint_dir = Path(args.output_dir) / "_checkpoints"
     spark.sparkContext.setCheckpointDir(str(checkpoint_dir))
+    started = time.monotonic()
 
     try:
         data = spark.read.parquet(args.input)
@@ -262,6 +264,7 @@ def main():
         print(f"Input: {args.input}")
         print(f"Training days {fit_days[0]} - {fit_days[1]}: {fit_rows:,} rows")
         print(f"Evaluated ({split_name}) days {eval_days[0]} - {eval_days[1]}: {validation_rows:,} rows")
+        print(f"Rows prepared in {(time.monotonic() - started) / 60:.1f} min")
 
         # Rules: an empty value gets the median of the fit days, so every row has a score.
         rule_fill = dict(zip(RULES, fit.approxQuantile(RULES, [0.5], 0.001)))
@@ -334,7 +337,10 @@ def main():
             for model_name in args.models:
                 print(f"Training {LABELS[model_name]}...")
                 weighted = args.class_weight == "balanced" or bool(args.date_half_life)
+                model_started = time.monotonic()
                 fitted = build_model(model_name, args, weighted).fit(fit_t)
+                train_minutes = (time.monotonic() - model_started) / 60
+                print(f"{LABELS[model_name]} trained in {train_minutes:.1f} min")
                 scored = (fitted.transform(validation_t)
                           .select(ROW_ID, vector_to_array("probability")[1].alias("p"))
                           .toPandas().set_index(ROW_ID)["p"])
@@ -344,6 +350,7 @@ def main():
                 collected[f"p_{model_name}"] = probability
                 metrics = binary_metrics(y, probability.to_numpy(), args.recall)
                 metrics["calibration"] = calibration(y, probability.to_numpy())
+                metrics["train_minutes"] = train_minutes
                 block["models"][model_name] = metrics
                 fitted.write().overwrite().save(str(output / name / f"{model_name}_pipeline"))
 
