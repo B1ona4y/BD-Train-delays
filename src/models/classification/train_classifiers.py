@@ -54,7 +54,8 @@ from pyspark.sql import SparkSession, functions as F
 
 from common.split_dates import VALIDATION_START, TEST_START
 from etl.build_features import TARGET
-from models.preprocessing import CHANGE_LABEL, CURRENT_DELAY, prepare_features, preprocessing_stages
+from models.preprocessing import (CHANGE_LABEL, CURRENT_DELAY, MODEL_INPUTS, prepare_features,
+                                  preprocessing_stages)
 
 MODEL_NAMES = ("logistic_regression", "random_forest", "gbt")
 LABELS = {"logistic_regression": "Logistic Regression", "random_forest": "Random Forest", "gbt": "GBT"}
@@ -77,8 +78,8 @@ KEYS = ["service_date", "trip_id", "stop_sequence"]
 # sample of every numeric column per partition, so large partitions run out of executor memory
 # (Java heap space). Smaller parts do not.
 ROWS_PER_PARTITION = 25_000
-# The fit and evaluated rows are cached on disk, not in memory: with 66 days (about 5 million rows,
-# 110 columns) the cache filled the executor memory that the Imputer and the models need.
+# The fit and evaluated rows are cached on disk, not in memory: with 66 days (about 5 million rows)
+# the cache filled the executor memory that the Imputer and the models need.
 # The models keep their own compact copy of the training rows in memory.
 CACHE_LEVEL = StorageLevel.DISK_ONLY
 # Bins of predicted probability for the calibration table.
@@ -243,6 +244,9 @@ def main():
             is_validation = F.col("service_date") >= F.lit(VALIDATION_START)
         # From here on, "validation" means the evaluated days: the test days with --final.
         data = prepare_features(data).withColumn(ROW_ID, F.monotonically_increasing_id())
+        # Only the columns used below go to the cache on disk: prepare_features keeps every input
+        # column and adds a numeric copy of each feature.
+        data = data.select(*dict.fromkeys([ROW_ID, *KEYS, CURRENT_DELAY, CHANGE_LABEL, *RULES, *MODEL_INPUTS]))
         data = data.repartition(max(1, -(-data.count() // ROWS_PER_PARTITION)))
         fit = data.filter(~is_validation).persist(CACHE_LEVEL)
         validation = data.filter(is_validation).persist(CACHE_LEVEL)
