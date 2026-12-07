@@ -110,10 +110,18 @@ docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-m
 The test days are 29 Nov – 2 Dec. `--gbt-max-depth 7 --gbt-max-iter 100` come from the
 [parameter search](docs/classifiers.md#parameter-search-3-dec) (not the defaults yet).
 Done on 3 Dec for growth ≥ 3 min: [results](docs/classifiers.md#final-check-on-the-test-days-29-nov--2-dec).
-Growth ≥ 5 min is not done yet: add `--thresholds 5` (about 2–3 hours). The script writes
+Growth ≥ 5 min is not done yet: add `--thresholds 5` (under an hour, see below). The script writes
 `test_metrics.json` only at the end of the run, with the thresholds of that run only, so keep a copy and
 merge the two blocks. The two checks of the old split (test 26–28 Nov) are kept locally in
 `data/archive/before_66days/`.
+
+**Training time.** GBT builds its trees one after another. Since 7 Dec `train_classifiers.py` gives Spark
+a checkpoint directory (`<output-dir>/_checkpoints`, deleted at the end), so a tree no longer gets slower
+with every tree before it: about 20 s per tree, instead of 47 s at the start and 111 s at the end before.
+GBT with depth 7 and 100 iterations for one threshold took 37 min on 4.4 million rows (the final check
+of 3 Dec: about 2 hours on 5.9 million rows, in Docker Desktop). The log prints the time of the
+preparation and of every model. Spark warns that the checkpoint directory "must not be on the local
+filesystem": here it is fine, all containers share `data/`.
 
 **11. Real-time predictions (Kafka + Spark Streaming + FastAPI)** (in separate terminals, after step 10)
 
