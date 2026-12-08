@@ -22,6 +22,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
+from pyspark import StorageLevel
 from pyspark.sql import SparkSession, functions as F
 from pyspark.sql.types import StringType
 from pyspark.sql.window import Window
@@ -110,12 +111,22 @@ def deduplicate_reissued_trips(df):
         .filter(F.col("_rn") > 1)
         .select("service_date", "trip_id")
     )
+    superseded_keys = (
+        trip_signatures.withColumn("_rn", F.row_number().over(keep_order))
+        .filter(F.col("_rn") > 1)
+        .select("service_date", "trip_id")
+        .persist(StorageLevel.MEMORY_AND_DISK)
+    )
     superseded_trip_count = superseded_keys.count()
     if superseded_trip_count == 0:
+        superseded_keys.unpersist()
         return df, df.limit(0), 0
 
-    superseded = df.join(superseded_keys, ["service_date", "trip_id"], "inner")
-    deduped = df.join(superseded_keys, ["service_date", "trip_id"], "left_anti")
+    superseded = df.join(superseded_keys, ["service_date", "trip_id"], "inner").persist(StorageLevel.MEMORY_AND_DISK)
+    deduped = df.join(superseded_keys, ["service_date", "trip_id"], "left_anti").persist(StorageLevel.MEMORY_AND_DISK)
+
+    _ = superseded.count(), deduped.count()
+    superseded_keys.unpersist()
     return deduped, superseded, superseded_trip_count
 
 
@@ -139,9 +150,15 @@ def main():
     spark = (SparkSession.builder.appName("RailPredict-Clean-Stops")
              .master(args.master)
              .config("spark.sql.session.timeZone", "UTC")
+             .config("spark.sql.autoBroadcastJoinThreshold", "-1")
+             .config("spark.sql.shuffle.partitions", "32")
              .getOrCreate())
     spark.sparkContext.setLogLevel("WARN")
 
+    exact_deduped = None
+    multiplicities = None
+    clean = None
+    superseded = None
     try:
         # 1. Read the raw data and stop early if something important is missing.
         raw = spark.read.parquet(args.input)
@@ -190,21 +207,32 @@ def main():
         # 5. Remove duplicates.
         # Remove exact duplicates only
         equality_columns = [name for name in with_keys.columns if name != "source_file"]
-        exact_deduped = with_keys.dropDuplicates(equality_columns)
+        exact_deduped = with_keys.dropDuplicates(equality_columns).persist(StorageLevel.MEMORY_AND_DISK)
         exact_duplicates_removed = with_keys.count() - exact_deduped.count()
 
         # Never choose a random record when versions of a stop conflict.
         multiplicities = (exact_deduped.groupBy(*KEY_COLUMNS)
                           .count().filter(F.col("count") > 1)
-                          .select(*KEY_COLUMNS))
+                          .select(*KEY_COLUMNS)
+                          .persist(StorageLevel.MEMORY_AND_DISK))
         conflicting_key_count = multiplicities.count()
-        conflicting = exact_deduped.join(multiplicities, KEY_COLUMNS, "inner")
-        clean_after_key_dedup = exact_deduped.join(multiplicities, KEY_COLUMNS, "left_anti")
+
+        conflicting = exact_deduped.join(multiplicities, KEY_COLUMNS, "inner").persist(StorageLevel.MEMORY_AND_DISK)
+        clean_after_key_dedup = (exact_deduped.join(multiplicities, KEY_COLUMNS, "left_anti")
+                                 .persist(StorageLevel.MEMORY_AND_DISK))
+        conflicting_rows = conflicting.count()
+        _ = clean_after_key_dedup.count()
+
+        # Free earlier caches before the second deduplication stage to keep disk usage low.
+        exact_deduped.unpersist()
+        multiplicities.unpersist()
+
         clean, superseded, superseded_trip_count = deduplicate_reissued_trips(clean_after_key_dedup)
+        if clean is not clean_after_key_dedup:
+            clean_after_key_dedup.unpersist()
 
         # Check that every input row is accounted for.
         clean_rows = clean.count()
-        conflicting_rows = conflicting.count()
         superseded_rows = superseded.count()
         assert raw_rows == (
                 invalid_rows + exact_duplicates_removed + conflicting_rows + superseded_rows + clean_rows
@@ -339,6 +367,9 @@ def main():
         LOG.info("Finished ETL successfully")
     # Always close Spark, even if an error happened above.
     finally:
+        for df_cached in (clean, superseded, multiplicities, exact_deduped):
+            if df_cached is not None:
+                df_cached.unpersist()
         spark.stop()
 
 
