@@ -5,7 +5,9 @@ This document checks the first question (regression of the delay) against this d
 looks at the alternatives, and proposes a new framing.
 
 k is the horizon: the forecast is for stop N+k (see [horizons.md](horizons.md)).
-The test days 26–28 Nov are not used in this document.
+The test days 26–28 Nov are not used in this document. All dates here are from the split before
+3 Dec (fit 17–24 Nov, validation 25 Nov, test 26–28 Nov); the current split is in
+[decisions.md](decisions.md#2-train-and-test-are-split-by-date-not-randomly).
 
 Where the numbers come from:
 
@@ -190,6 +192,8 @@ three is right (k = 3, +3 min).
 2. ✅ MLlib classifiers (Logistic Regression, Random Forest, GBT) for k = 1, 2, 3, 5, 10, without
    class weights (see section 7).
 3. ✅ Evaluation with PR-AUC, ROC-AUC, precision at 30% recall and calibration against a random
-   guess and five simple rules; final check of k = 3 GBT on the test days.
+   guess and five simple rules; final check of k = 3 GBT on the test days, again with 66 days of data
+   (29 Nov – 2 Dec: +27% PR-AUC over the best rule for growth ≥ 3 min).
    Results: [classifiers.md](classifiers.md).
-4. ⏳ Show the risk on the dashboard: a list of trains with the highest risk of growth.
+4. ✅ Show the risk on the dashboard: the live tab lists the trains with the highest risk of growth
+   (README, steps 11–12).

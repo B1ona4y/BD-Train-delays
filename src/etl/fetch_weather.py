@@ -1,18 +1,15 @@
 """Download station coordinates and hourly weather for the days in the raw data.
 
-Input:  data/dirty/*.parquet               (raw stops: station numbers, names and dates)
-Output: data/weather/stations.csv          One row per station: coordinates and weather cell
-        data/weather/hourly.parquet        One row per weather cell and hour
+Input:  data/dirty/*.parquet          raw stops: station numbers, names and dates
+Output: data/weather/stations.csv     one row per station: coordinates and weather cell
+        data/weather/hourly.parquet   one row per weather cell and hour
 
 The raw data has no coordinates, so stations are found in OpenStreetMap by their name.
-The weather comes from Open-Meteo (reanalysis, about 25 km resolution), hour by hour,
-in Polish local time, like the timetable. Both services are free and need no key.
+The weather comes from Open-Meteo (reanalysis, about 25 km), hour by hour in Polish local time,
+like the timetable. Both services are free and need no key. The files are committed, so
+build_features.py needs no internet and every run uses exactly the same weather.
 
-The files are saved next to the raw data and committed, so build_features.py
-does not need the internet and every run uses exactly the same weather.
-
-This is a plain Python script (no Spark): it only downloads small tables.
-Run from the repository root:
+Plain Python, no Spark: it only downloads small tables. Run from the repository root:
   docker compose exec jupyter python /opt/project/src/etl/fetch_weather.py
 """
 
@@ -43,29 +40,30 @@ out body;
 """
 
 WEATHER_URL = "https://archive-api.open-meteo.com/v1/archive"
-# Hourly values. Precipitation, snowfall and gusts describe the hour BEFORE the time
-# of the row (a sum or a maximum), temperature and snow depth the moment itself.
+# Precipitation, snowfall and gusts describe the hour BEFORE the time of the row,
+# temperature and snow depth the moment itself.
 WEATHER_VARIABLES = ["temperature_2m", "precipitation", "snowfall", "snow_depth", "wind_gusts_10m"]
-# Same local time as the timetable in the raw data.
 TIME_ZONE = "Europe/Warsaw"
 
-# Stations are grouped into square cells of this size (degrees). The weather data
-# has about the same resolution, so stations in one cell would get the same values anyway.
+# Square cells of this size (degrees), about the resolution of the weather data:
+# stations in one cell would get the same values anyway.
 CELL_DEGREES = 0.25
-# Cells per request to Open-Meteo, and a pause between requests (the free service has limits).
+# The free service has limits: this many cells per request, and a pause after each.
 CELLS_PER_REQUEST = 50
 PAUSE_SECONDS = 2
 
-# If OpenStreetMap has several stations with the same name further apart than this,
-# we cannot tell which one is ours, so the station gets no coordinates.
+# OpenStreetMap points with one name further apart than this are different places,
+# so we cannot tell which one is ours.
 MAX_SAME_NAME_KM = 5
 
 # A neutral client name: the services ask automated clients to identify themselves.
 USER_AGENT = "bd-train-delays-student-project"
 
 
+# ---------- helpers ----------
+
 def http_get_json(url, params=None, data=None, attempts=4):
-    """Download JSON. Try again after a pause if the service is busy."""
+    """Download JSON, trying again after a pause if the service is busy."""
     if params:
         url = f"{url}?{urllib.parse.urlencode(params)}"
     body = urllib.parse.urlencode(data).encode() if data else None
@@ -83,16 +81,22 @@ def http_get_json(url, params=None, data=None, attempts=4):
 
 
 def normalize_name(name):
-    """Compare names without case, hyphens and extra spaces: 'Kraków-Płaszów' = 'kraków płaszów'."""
+    """'Kraków-Płaszów' -> 'kraków płaszów': no case, hyphens or extra spaces."""
     return re.sub(r"\s+", " ", name.lower().replace("-", " ")).strip()
 
 
 def distance_km(lat1, lon1, lat2, lon2):
-    """Approximate distance between two points (good enough for a few kilometres)."""
+    """Approximate distance, good enough for a few kilometres."""
     dx = (lon2 - lon1) * 111.3 * math.cos(math.radians((lat1 + lat2) / 2))
     dy = (lat2 - lat1) * 111.3
     return math.hypot(dx, dy)
 
+
+def cell_centre(value):
+    return round(round(value / CELL_DEGREES) * CELL_DEGREES, 4)
+
+
+# ---------- stations ----------
 
 def read_stations(input_dir):
     """Station numbers and names from the raw data, and the first and last service day."""
@@ -115,7 +119,7 @@ def read_stations(input_dir):
 
 
 def download_osm_stations():
-    """All railway stations of Poland from OpenStreetMap: name, latitude, longitude."""
+    """All named railway stations of Poland from OpenStreetMap: name, lat, lon."""
     print("Downloading stations from OpenStreetMap ...")
     answer = http_get_json(OVERPASS_URL, data={"data": OVERPASS_QUERY})
     rows = [{"name": e["tags"]["name"], "lat": e["lat"], "lon": e["lon"]}
@@ -126,28 +130,33 @@ def download_osm_stations():
     return pd.DataFrame(rows)
 
 
-def add_coordinates(stations, osm):
-    """Find every station in OpenStreetMap by its name.
+def osm_places(osm):
+    """Normalized name -> (lat, lon), or "ambiguous" when the points of one name are far apart.
 
-    Several OpenStreetMap points with one name usually describe the same station
-    (for example the building and the platforms), so their average is used.
-    If they are far apart, these are different places, and the station stays without coordinates.
+    Several points with one name usually are one station (the building and the platforms),
+    so their average is used.
     """
-    osm = osm.assign(key=osm["name"].map(normalize_name))
     places = {}
-    for key, group in osm.groupby("key"):
+    for key, group in osm.groupby(osm["name"].map(normalize_name)):
         lat, lon = group["lat"].mean(), group["lon"].mean()
         spread = max(distance_km(lat, lon, a, b) for a, b in zip(group["lat"], group["lon"]))
         places[key] = (lat, lon) if spread <= MAX_SAME_NAME_KM / 2 else "ambiguous"
+    return places
 
-    def look_up(name):
-        key = normalize_name(name)
-        # "Warszawa Zachodnia (Peron 9)" is a platform: if it is not found, try the station itself.
-        if key not in places:
-            key = re.sub(r"\s*\([^)]*\)$", "", key)
-        return places.get(key, "not_found")
 
-    found = stations["stop_name"].map(look_up)
+def look_up(places, name):
+    """(lat, lon), "ambiguous" or "not_found". A platform falls back to its station:
+    "Warszawa Zachodnia (Peron 9)" -> "Warszawa Zachodnia"."""
+    key = normalize_name(name)
+    if key not in places:
+        key = re.sub(r"\s*\([^)]*\)$", "", key)
+    return places.get(key, "not_found")
+
+
+def add_coordinates(stations, osm):
+    """Add match ("found", "ambiguous", "not_found"), lat, lon and the weather cell to every station."""
+    places = osm_places(osm)
+    found = stations["stop_name"].map(lambda name: look_up(places, name))
     is_point = found.map(lambda value: isinstance(value, tuple))
     stations = stations.assign(
         match=found.where(~is_point, "found"),
@@ -155,18 +164,16 @@ def add_coordinates(stations, osm):
         lon=found[is_point].str[1],
     )
 
-    # The cell is the centre of the grid square the station is in.
-    def snap(value):
-        return round(round(value / CELL_DEGREES) * CELL_DEGREES, 4)
-
     has_point = stations["lat"].notna()
-    cell_lat = stations.loc[has_point, "lat"].map(snap)
-    cell_lon = stations.loc[has_point, "lon"].map(snap)
+    cell_lat = stations.loc[has_point, "lat"].map(cell_centre)
+    cell_lon = stations.loc[has_point, "lon"].map(cell_centre)
     stations.loc[has_point, "cell_id"] = cell_lat.map("{:.2f}".format) + "_" + cell_lon.map("{:.2f}".format)
     stations["lat"] = stations["lat"].round(5)
     stations["lon"] = stations["lon"].round(5)
     return stations
 
+
+# ---------- weather ----------
 
 def download_weather(cells, start, end):
     """Hourly weather for every cell centre, in local time."""
@@ -182,7 +189,7 @@ def download_weather(cells, start, end):
             "hourly": ",".join(WEATHER_VARIABLES),
             "timezone": TIME_ZONE,
         })
-        # One location returns one object, several return a list in the same order.
+        # One location comes as an object, several as a list in the same order.
         answers = answer if isinstance(answer, list) else [answer]
         if len(answers) != len(batch):
             raise RuntimeError(f"Asked for {len(batch)} cells, got {len(answers)}")
@@ -193,20 +200,36 @@ def download_weather(cells, start, end):
         time.sleep(PAUSE_SECONDS)
 
     weather = pd.concat(tables, ignore_index=True)
-    # "2026-11-17T14:00" -> local time without a time zone, like the timetable.
-    # Microseconds: Spark cannot read the nanoseconds older pandas versions write by default.
+    # Local time without a time zone, like the timetable. Microseconds: Spark cannot read
+    # the nanoseconds older pandas versions write by default.
     weather["time"] = pd.to_datetime(weather["time"]).astype("datetime64[us]")
     return weather
 
 
-def main():
+def check_weather(weather, first_day, end):
+    # Open-Meteo has no values yet for the last hours.
+    empty = weather[WEATHER_VARIABLES].isna().any(axis=1)
+    if empty.any():
+        print(f"\nWarning: {empty.sum():,} hours have empty values, last full hour: "
+              f"{weather.loc[~empty, 'time'].max()}")
+    if weather["time"].min().date() > first_day or weather["time"].max().date() < end:
+        raise RuntimeError("The weather does not cover all service days")
+
+
+# ---------- all together ----------
+
+def parse_args():
     parser = argparse.ArgumentParser(description="Download station coordinates and hourly weather")
     parser.add_argument("--input", default="/opt/project/data/dirty")
     parser.add_argument("--output-dir", default="/opt/project/data/weather")
-    args = parser.parse_args()
+    return parser.parse_args()
+
+
+def main():
+    args = parse_args()
 
     stations, first_day, last_day = read_stations(args.input)
-    # Night trains of the last service day run after midnight, so take one more day.
+    # Night trains of the last service day run after midnight.
     end = last_day + timedelta(days=1)
     print(f"{len(stations):,} stations, service days {first_day} - {last_day}")
 
@@ -216,14 +239,7 @@ def main():
 
     cells = sorted(stations["cell_id"].dropna().unique())
     weather = download_weather(cells, first_day, end)
-
-    # Open-Meteo returns empty values for hours it does not have yet (the last days).
-    empty = weather[WEATHER_VARIABLES].isna().any(axis=1)
-    if empty.any():
-        print(f"\nWarning: {empty.sum():,} hours have empty values, last full hour: "
-              f"{weather.loc[~empty, 'time'].max()}")
-    if weather["time"].min().date() > first_day or weather["time"].max().date() < end:
-        raise RuntimeError("The weather does not cover all service days")
+    check_weather(weather, first_day, end)
 
     os.makedirs(args.output_dir, exist_ok=True)
     stations_path = os.path.join(args.output_dir, "stations.csv")

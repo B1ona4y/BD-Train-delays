@@ -5,7 +5,8 @@
 3. [Edge history uses only earlier days](#3-edge-history-uses-only-earlier-days)
 4. [Weather is taken at stop N, in the hour before the departure](#4-weather-is-taken-at-stop-n-in-the-hour-before-the-departure)
 5. [The model predicts the risk that the delay grows, not the delay in minutes](#5-the-model-predicts-the-risk-that-the-delay-grows-not-the-delay-in-minutes)
-6. [Reissued duplicate trips with different `trip_id` are quarantined in `clean_data.py`](#6-reissued-duplicate-trips-with-different-trip_id-are-quarantined-in-clean_datapy)
+6. [Classifier rows are split into small parts and cached on disk](#6-classifier-rows-are-split-into-small-parts-and-cached-on-disk)
+7. [Reissued duplicate trips with different `trip_id` are quarantined in `clean_data.py`](#7-reissued-duplicate-trips-with-different-trip_id-are-quarantined-in-clean_datapy)
 
 Known limitations of the data are listed at the end, in [Known limitations](#known-limitations).
 
@@ -62,9 +63,9 @@ In our case step 5 takes about 1.5 minutes for 1.1 million pairs, which is accep
 
 | Part | Dates | Used for |
 |---|---|---|
-| fit | 17–24 Nov | training model variants |
-| validation | 25 Nov | comparing the variants |
-| test | 26–28 Nov | the final check only |
+| fit | 28 Sep – 18 Nov | training model variants |
+| validation | 19–28 Nov | comparing the variants |
+| test | 29 Nov – 2 Dec | the final check only |
 
 The dates are set in one place, `src/common/split_dates.py`. Both `build_features.py` and the notebook
 read them from there, so the split and the features cannot use different dates.
@@ -94,8 +95,30 @@ After the data grew to 12 days (17–28 Nov), they were moved again, for two rea
 - the first frost and snow came on 23–24 Nov. With the old dates the fit days had almost
   no frost (see [L2](#l2-fit-days-were-warm-the-cold-came-later)), now these two days are in fit.
 
-The new dates keep about 67% / 9% / 24% of the stops for fit / validation / test
+These dates kept about 67% / 9% / 24% of the stops for fit / validation / test
 (counted on the raw stops; the pairs are split in about the same way).
+
+After the data grew to 15 days (17 Nov – 1 Dec), they were moved again on 3 Dec,
+to fit 17–25 Nov, validation 26–28 Nov and test 29 Nov – 1 Dec:
+- the test days 26–28 Nov had already been used twice ([classifiers.md](classifiers.md)), so no
+  further change of the model could be checked fairly on them. The new test days have not been seen;
+- one validation day was too noisy to choose between model settings: the differences we look for are
+  0.005–0.01 PR-AUC. With three days a setting has to win on each of them, and the gain over the rule
+  is no longer overrated (+16% instead of +31% at k = 3, growth ≥ 3 min);
+- the fit days now include one more day, 25 Nov, which alone adds +3% / +8% PR-AUC
+  ([classifiers.md](classifiers.md#new-split-3-dec)).
+
+These dates kept 60% / 19% / 20% of the pairs (k = 1: 1,000,212 / 320,853 / 333,106 rows)
+for fit / validation / test.
+
+After the data grew to 66 days (28 Sep – 2 Dec), they were moved again on 3 Dec, to fit
+28 Sep – 18 Nov, validation 19–28 Nov and test 29 Nov – 2 Dec:
+- the test days are the test days of 3 Dec, which had not been used, plus the new 2 Dec;
+- validation has 10 days instead of 3, with every day of the week;
+- fit has 52 days instead of 9.
+
+The new dates keep 78.6% / 15.2% / 6.2% of the pairs (k = 1: 5,660,456 / 1,091,087 / 448,302 rows)
+for fit / validation / test.
 
 ### What `--stats-end` has to do with it
 The edge history features (`edge_typical_delay_change`, `edge_share_gain_3min`, `edge_history_hops`)
@@ -104,9 +127,11 @@ validation days nor the test days are used to build features. A row also uses on
 its own day (see [decision 3](#3-edge-history-uses-only-earlier-days)).
 
 ### Limitation
-17 Nov 2026 is a Tuesday, so each day of the week appears only once or twice.
-The validation day (25 Nov) is a Wednesday, and the test (Thursday to Saturday) has only one weekend day.
-Features that depend on the day of the week (`day_of_week`) cannot be checked well with this data.
+28 Sep 2026 is a Monday, so in the 66 days Monday to Wednesday appear 10 times and the other days 9 times.
+The validation days (19–28 Nov, Thursday to the Saturday of the next week) have every day of the week;
+the test (29 Nov – 2 Dec) is Sunday to Wednesday. With the 15 days before (17 Nov – 1 Dec) each day
+appeared only two or three times, so features that depend on the day of the week (`day_of_week`) could
+not be checked well; with 66 days this is better, but the test still has only four days of the week.
 
 ## 3. Edge history uses only earlier days
 
@@ -174,13 +199,17 @@ so `build_features.py` does not need the internet and every run uses the same we
    called "Głuchów"), and the station stays without coordinates.
 2. **Weather.** Hourly reanalysis from Open-Meteo (ERA5, a grid of about 25 km), in Polish local
    time like the timetable. Stations are grouped into 0.25° cells, so only 523 places are downloaded,
-   not 2,896. Stations in one cell would get almost the same values anyway.
+   not 2,895. Stations in one cell would get almost the same values anyway.
 
 | Stations | Count |
 |---|---|
-| found | 2,896 |
-| not found (mostly abroad: Germany, Czechia, Ukraine, ...) | 210 |
+| found | 2,895 |
+| not found (mostly abroad: Germany, Czechia, Ukraine, ...) | 211 |
 | several places with the same name | 8 |
+
+The tables were downloaded again on 2 Dec, after 29 Nov – 1 Dec were added. The weather of 17–28 Nov
+did not change; on 29 Nov the preliminary values were replaced by the final ones. One station
+(Stara Łubianka) is no longer found in OpenStreetMap.
 
 ### Options we considered
 | Option | Why we did not choose it / why we chose it |
@@ -237,6 +266,15 @@ Chosen on the validation day (25 Nov), then checked once on the test days 26–2
 PR-AUC for growth ≥ 3 min and +22% for ≥ 5 min, on every test day, and its probabilities are close
 to the real frequencies.
 
+After the split was moved (3 Dec), the same holds on the new validation days 26–28 Nov at every horizon:
+at k = 3, +16% (≥ 3 min) and +25% (≥ 5 min) over the rule, on each day; +20% and +28% with the
+parameters of the [search](classifiers.md#parameter-search-3-dec).
+
+With 66 days of data (3 Dec) the final check on the new test days 29 Nov – 2 Dec, run once, gave
+**+27% PR-AUC** over the rule for growth ≥ 3 min (0.314 vs 0.246), on each day, with probabilities close
+to the real frequencies ([classifiers.md](classifiers.md#final-check-on-the-test-days-29-nov--2-dec)).
+Growth ≥ 5 min is not checked yet.
+
 ### Cost
 
 - The answer is a chance, not a promise: at 30% of the events caught, about one alarm in three is right.
@@ -244,7 +282,37 @@ to the real frequencies.
   found events over that rule at the same number of alarms.
 - Accuracy cannot be used to present the result: "always no growth" is right 94% of the time.
 
-## 6. Reissued duplicate trips with different `trip_id` are quarantined in `clean_data.py`
+## 6. Classifier rows are split into small parts and cached on disk
+
+**Decision.** `train_classifiers.py` splits the rows into parts of 25,000 rows (`ROWS_PER_PARTITION`) and
+caches the fit and evaluated rows on disk (`StorageLevel.DISK_ONLY`), not in memory.
+
+### Problem
+With 66 days (4.9 million fit rows, about 110 columns) step 9 failed while training the first model:
+`java.lang.OutOfMemoryError: Java heap space`, and the executors were lost (exit code 52).
+- `build_features.py` writes a few large files (about 380,000 rows each), and Spark reads each file as
+  one task. The Imputer (median) keeps a sample of every numeric column per task, so one large task does
+  not fit in the memory of an executor.
+- The cached fit and evaluated rows filled the executor memory that the Imputer and the models need.
+
+### Cost
+- Every pass over the data reads it from disk. Spark's temporary files need several GB of free disk
+  space; with Docker Desktop the disk of Docker grew by about 20 GB during the run and does not shrink by itself.
+- The number of parts can shift the model a little, because the median of the Imputer and the split points
+  of the trees are approximate (the number of cores did the same: −0.002 PR-AUC in the
+  [parameter search](classifiers.md#parameter-search-3-dec)).
+
+### Memory for Docker
+With 66 days the classifiers were trained with 10 GB for Docker: 2 workers with 3 cores each, 1.5 GB per
+executor and 1.5 GB for the driver (a local `docker-compose.override.yml`, not in git). With 2 GB executors
+and 5 cores per worker, the system killed an executor (exit code 137) while it trained the Random Forest.
+Showing the demo needs much less: 6 GB, one worker, 1 GB for the driver and 1 GB for the executor (README, step 11).
+
+### How it was checked
+With these settings, Logistic Regression and Random Forest of step 9 and the final GBT
+(depth 7, 100 iterations) finished on 66 days.
+
+## 7. Reissued duplicate trips with different `trip_id` are quarantined in `clean_data.py`
 
 **Decision.** After key-level deduplication, `clean_data.py` groups trips by
 `(service_date, route_id, first scheduled_departure, ordered sequence of station_id)`
@@ -301,17 +369,21 @@ nor a planned departure, because such a row is not a real stop. Before doing thi
 
 ### L2. Fit days were warm, the cold came later
 
-**What is wrong.** The weather changed during the collected days: it was warm until 22 Nov,
-and from 25 Nov it was mostly below zero. Share of stops at the hour of their departure:
+**What is wrong.** The weather changed during the collected days. October had almost no hour below zero,
+the first frost came in November (about 15% of the rows of 2–15 Nov were below zero), and from 23 Nov it
+was mostly below zero (29 Nov – 2 Dec almost all the time). Share of rows (k = 1, rows with weather) at
+the hour of the departure, with 66 days:
 
 | Part | Dates | Below 0 °C | Snowing in the last 3 hours |
 |---|---|---|---|
-| fit | 17–24 Nov | 7.0% | 11.6% |
-| validation | 25 Nov | 41.8% | 6.3% |
-| test | 26–28 Nov | 84.1% | 15.2% |
+| fit | 28 Sep – 18 Nov | 4.0% | 0.4% |
+| validation | 19–28 Nov | 35.2% | 14.6% |
+| test | 29 Nov – 2 Dec | 90.9% | 0.0% |
 
-With the old dates (fit 17–22 Nov) only 3.5% of the fit rows were below zero, so the split was
-moved (see [decision 2](#why-these-dates)). It is better now, but still not good.
+With the 15 days before (fit 17–25 Nov) 11.1% of the fit rows were below zero. The 66 days give the model
+many more rows, but most of them are from the warm October, so the fit days are now even warmer than
+before, while the test days are almost all below zero. The test days have no snow at all, so the snow
+features cannot be checked on them.
 
 **What it affects.** The model learns from days with little frost, and then it is checked
 on cold days. A tree model cannot guess what happens below the values it has seen:
@@ -319,3 +391,20 @@ it treats −5 °C like the coldest hour of the fit days. So the weather feature
 than they could, and the validation score is not a good guide for them.
 
 **How to fix it later.** Collect more cold days, then move the dates in `src/common/split_dates.py`.
+
+### L3. Some trains appear twice, under another `trip_id`
+
+**What is wrong.** On a few days the source publishes some trains a second time, with another `trip_id`:
+the same stops, the same timetable and (almost) the same delays; only the time of the snapshot
+(`observed_at`) differs. Example: the TLK Kraków Główny 05:09 → Poznań Główny of 29 Nov is both
+`PLK_IC_2026_519099588`, its usual number, and `PLK_IC_2026_312754364`, with the same 20 stops and the
+same delays at 19 of them. In the 66 days this concerns 1,853 of 461,688 trains (0.4%), almost all on
+29 Nov (8.7% of the trains), 21 Nov (7.6%), 16 Nov (7.2%) and 13 Oct (2.7%), for every carrier.
+`clean_data.py` removes only exact duplicate rows, so both copies stay.
+
+**What it affects.** These trains count twice in the training and in the metrics, and the live demo,
+which replays 29 Nov first, shows them twice. The final check does not change without them: GBT
+0.314 → 0.313, the rule 0.246 → 0.245 (they are 1.9% of the test rows).
+
+**How to fix it later.** In `clean_data.py`, treat the trains of one day with the same stops and the same
+timetable as one train and keep the latest snapshot; then run all steps again.

@@ -13,6 +13,9 @@ from pyspark.sql import functions as F
 from etl.build_features import NUMERIC_FEATURES, TARGET
 
 CATEGORICAL_COLUMNS = ["route_base", "carrier"]
+NUMERIC_INPUTS = [f"{name}_num" for name in NUMERIC_FEATURES]
+# Every column that the preprocessing_stages read.
+MODEL_INPUTS = CATEGORICAL_COLUMNS + NUMERIC_INPUTS
 CURRENT_DELAY = "current_delay"
 CHANGE_LABEL = "label"
 
@@ -25,14 +28,13 @@ def prepare_features(df):
     df = df.filter(F.col(CURRENT_DELAY).isNotNull() & F.col(TARGET).isNotNull())
     for name in CATEGORICAL_COLUMNS:
         df = df.withColumn(name, F.coalesce(F.col(name).cast("string"), F.lit("unknown")))
-    for name in NUMERIC_FEATURES:
-        df = df.withColumn(f"{name}_num", F.col(name).cast("double"))
+    for name, numeric in zip(NUMERIC_FEATURES, NUMERIC_INPUTS):
+        df = df.withColumn(numeric, F.col(name).cast("double"))
     return df.withColumn(CHANGE_LABEL, F.col(TARGET) - F.col(CURRENT_DELAY))
 
 
 def preprocessing_stages(one_hot: bool):
     indexed = [f"{name}_index" for name in CATEGORICAL_COLUMNS]
-    numeric_input = [f"{name}_num" for name in NUMERIC_FEATURES]
     filled = [f"{name}_filled" for name in NUMERIC_FEATURES]
     stages = [
         StringIndexer(
@@ -40,7 +42,7 @@ def preprocessing_stages(one_hot: bool):
             outputCols=indexed,
             handleInvalid="keep",
         ),
-        Imputer(inputCols=numeric_input, outputCols=filled, strategy="median"),
+        Imputer(inputCols=NUMERIC_INPUTS, outputCols=filled, strategy="median"),
     ]
     if one_hot:
         encoded = [f"{name}_encoded" for name in CATEGORICAL_COLUMNS]

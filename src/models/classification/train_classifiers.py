@@ -42,6 +42,8 @@ Outputs are then named test_predictions.parquet and test_metrics.json. Choose ev
 import argparse
 import json
 import os
+import shutil
+import time
 from pathlib import Path
 
 import numpy as np
@@ -53,7 +55,8 @@ from pyspark.sql import SparkSession, functions as F
 
 from common.split_dates import VALIDATION_START, TEST_START
 from etl.build_features import TARGET
-from models.preprocessing import CHANGE_LABEL, CURRENT_DELAY, prepare_features, preprocessing_stages
+from models.preprocessing import (CHANGE_LABEL, CURRENT_DELAY, MODEL_INPUTS, prepare_features,
+                                  preprocessing_stages)
 
 MODEL_NAMES = ("logistic_regression", "random_forest", "gbt")
 LABELS = {"logistic_regression": "Logistic Regression", "random_forest": "Random Forest", "gbt": "GBT"}
@@ -71,6 +74,15 @@ EVENT = "event"
 WEIGHT = "weight"
 ROW_ID = "row_id"
 KEYS = ["service_date", "trip_id", "stop_sequence"]
+# Rows per Spark partition of the fit and evaluated rows. build_features.py writes a few large
+# files (about 380,000 rows each with 66 days), one task per file. The Imputer (median) keeps a
+# sample of every numeric column per partition, so large partitions run out of executor memory
+# (Java heap space). Smaller parts do not.
+ROWS_PER_PARTITION = 25_000
+# The fit and evaluated rows are cached on disk, not in memory: with 66 days (about 5 million rows)
+# the cache filled the executor memory that the Imputer and the models need.
+# The models keep their own compact copy of the training rows in memory.
+CACHE_LEVEL = StorageLevel.DISK_ONLY
 # Bins of predicted probability for the calibration table.
 CALIBRATION_EDGES = [0.0, 0.02, 0.05, 0.10, 0.20, 0.30, 0.50, 1.0]
 
@@ -139,21 +151,31 @@ def build_model(name, args, weighted):
     if name == "random_forest":
         estimator = RandomForestClassifier(numTrees=args.rf_num_trees, maxDepth=args.rf_max_depth,
                                            minInstancesPerNode=args.min_instances, maxBins=args.max_bins,
-                                           seed=42, **common)
+                                           seed=args.seed, **common)
         return Pipeline(stages=preprocessing_stages(one_hot=False) + [estimator])
     if name == "gbt":
         estimator = GBTClassifier(maxIter=args.gbt_max_iter, maxDepth=args.gbt_max_depth,
-                                  stepSize=args.gbt_step_size, minInstancesPerNode=args.min_instances,
-                                  maxBins=args.max_bins, seed=42, **common)
+                                  stepSize=args.gbt_step_size, subsamplingRate=args.gbt_subsampling_rate,
+                                  featureSubsetStrategy=args.gbt_feature_subset,
+                                  minInstancesPerNode=args.min_instances,
+                                  maxBins=args.max_bins, seed=args.seed, **common)
         return Pipeline(stages=preprocessing_stages(one_hot=False) + [estimator])
     raise ValueError(f"Unsupported model: {name}")
 
 
-def add_event(df, threshold, weights):
-    """Label 1 if the delay grows by at least `threshold` minutes until stop N+k, and a class weight."""
+def add_event(df, threshold, weights, last_fit_day=None, half_life=None):
+    """Label 1 if the delay grows by at least `threshold` minutes until stop N+k, and a row weight.
+
+    The weight is the class weight; with `half_life` (days) it is also halved every `half_life` days
+    before `last_fit_day`, so recent days count more. Days after `last_fit_day` get the full weight.
+    """
     df = df.withColumn(EVENT, (F.col(CHANGE_LABEL) >= threshold).cast("double"))
     w_event, w_other = weights
-    return df.withColumn(WEIGHT, F.when(F.col(EVENT) == 1.0, F.lit(w_event)).otherwise(F.lit(w_other)))
+    weight = F.when(F.col(EVENT) == 1.0, F.lit(w_event)).otherwise(F.lit(w_other))
+    if half_life:
+        age = F.greatest(F.datediff(F.lit(last_fit_day), F.col("service_date")), F.lit(0))
+        weight = weight * F.pow(F.lit(0.5), age / F.lit(float(half_life)))
+    return df.withColumn(WEIGHT, weight)
 
 
 def main():
@@ -180,9 +202,19 @@ def main():
     parser.add_argument("--gbt-max-iter", type=int, default=50)
     parser.add_argument("--gbt-max-depth", type=int, default=5)
     parser.add_argument("--gbt-step-size", type=float, default=0.1)
+    parser.add_argument("--gbt-subsampling-rate", type=float, default=1.0,
+                        help="Share of the fit rows drawn for every GBT tree (1.0 = all rows)")
+    parser.add_argument("--gbt-feature-subset", default="all",
+                        help="Features tried at every GBT split: all, sqrt, log2, onethird, "
+                             "a share such as 0.5, or a number of features")
+    parser.add_argument("--date-half-life", type=float, default=None,
+                        help="Days: the weight of a fit row halves every this many days before the "
+                             "last fit day, so recent days count more (default: all days equal)")
     parser.add_argument("--min-instances", type=int, default=20,
                         help="Smallest number of rows in a tree leaf (trees only)")
     parser.add_argument("--max-bins", type=int, default=200)
+    parser.add_argument("--seed", type=int, default=42,
+                        help="Random seed of the trees (Random Forest; GBT only with row or feature subsets)")
     args = parser.parse_args()
     if not 0 < args.recall <= 1:
         parser.error("--recall must be in (0, 1]")
@@ -192,6 +224,14 @@ def main():
              .config("spark.sql.session.timeZone", "UTC")
              .getOrCreate())
     spark.sparkContext.setLogLevel("WARN")
+    # GBT builds its trees one after another, and the plan of its training predictions gets one more
+    # step with every tree. MLlib cuts this plan every checkpointInterval (10) trees, but only when a
+    # checkpoint directory is set. Without it every task carried all earlier trees (6 MB per task
+    # with 100 trees) and every new tree took longer. Spark warns that the directory is local:
+    # it works here because all containers share data/. Deleted at the end.
+    checkpoint_dir = Path(args.output_dir) / "_checkpoints"
+    spark.sparkContext.setCheckpointDir(str(checkpoint_dir))
+    started = time.monotonic()
 
     try:
         data = spark.read.parquet(args.input)
@@ -206,8 +246,12 @@ def main():
             is_validation = F.col("service_date") >= F.lit(VALIDATION_START)
         # From here on, "validation" means the evaluated days: the test days with --final.
         data = prepare_features(data).withColumn(ROW_ID, F.monotonically_increasing_id())
-        fit = data.filter(~is_validation).persist(StorageLevel.MEMORY_AND_DISK)
-        validation = data.filter(is_validation).persist(StorageLevel.MEMORY_AND_DISK)
+        # Only the columns used below go to the cache on disk: prepare_features keeps every input
+        # column and adds a numeric copy of each feature.
+        data = data.select(*dict.fromkeys([ROW_ID, *KEYS, CURRENT_DELAY, CHANGE_LABEL, *RULES, *MODEL_INPUTS]))
+        data = data.repartition(max(1, -(-data.count() // ROWS_PER_PARTITION)))
+        fit = data.filter(~is_validation).persist(CACHE_LEVEL)
+        validation = data.filter(is_validation).persist(CACHE_LEVEL)
         fit_rows, validation_rows = fit.count(), validation.count()
         if not fit_rows or not validation_rows:
             raise ValueError(f"Missing training or {split_name} rows, check split_dates.py and --input")
@@ -216,6 +260,7 @@ def main():
         print(f"Input: {args.input}")
         print(f"Training days {fit_days[0]} - {fit_days[1]}: {fit_rows:,} rows")
         print(f"Evaluated ({split_name}) days {eval_days[0]} - {eval_days[1]}: {validation_rows:,} rows")
+        print(f"Rows prepared in {(time.monotonic() - started) / 60:.1f} min")
 
         # Rules: an empty value gets the median of the fit days, so every row has a score.
         rule_fill = dict(zip(RULES, fit.approxQuantile(RULES, [0.5], 0.001)))
@@ -235,6 +280,8 @@ def main():
             "validation_rows": validation_rows,
             "target": TARGET,
             "class_weight": args.class_weight,
+            "date_half_life_days": args.date_half_life,
+            "seed": args.seed,
             "recall_for_precision": args.recall,
             "rule_fill_values": rule_fill,
             "model_parameters": {
@@ -242,8 +289,9 @@ def main():
                 "random_forest": {"num_trees": args.rf_num_trees, "max_depth": args.rf_max_depth,
                                   "min_instances_per_node": args.min_instances, "max_bins": args.max_bins},
                 "gbt": {"max_iter": args.gbt_max_iter, "max_depth": args.gbt_max_depth,
-                        "step_size": args.gbt_step_size, "min_instances_per_node": args.min_instances,
-                        "max_bins": args.max_bins},
+                        "step_size": args.gbt_step_size, "subsampling_rate": args.gbt_subsampling_rate,
+                        "feature_subset_strategy": args.gbt_feature_subset,
+                        "min_instances_per_node": args.min_instances, "max_bins": args.max_bins},
             },
             "thresholds": {},
         }
@@ -259,8 +307,8 @@ def main():
                 weights = (fit_rows / (2 * fit_events), fit_rows / (2 * (fit_rows - fit_events)))
             else:
                 weights = (1.0, 1.0)
-            fit_t = add_event(fit, threshold, weights)
-            validation_t = add_event(validation, threshold, weights)
+            fit_t = add_event(fit, threshold, weights, fit_days[1], args.date_half_life)
+            validation_t = add_event(validation, threshold, weights, fit_days[1], args.date_half_life)
             print(f"Fit event rate: {fit_events / fit_rows:.2%}")
 
             # Collect the validation labels and rule scores once: about 100,000 small rows.
@@ -283,7 +331,11 @@ def main():
 
             for model_name in args.models:
                 print(f"Training {LABELS[model_name]}...")
-                fitted = build_model(model_name, args, args.class_weight == "balanced").fit(fit_t)
+                weighted = args.class_weight == "balanced" or bool(args.date_half_life)
+                model_started = time.monotonic()
+                fitted = build_model(model_name, args, weighted).fit(fit_t)
+                train_minutes = (time.monotonic() - model_started) / 60
+                print(f"{LABELS[model_name]} trained in {train_minutes:.1f} min")
                 scored = (fitted.transform(validation_t)
                           .select(ROW_ID, vector_to_array("probability")[1].alias("p"))
                           .toPandas().set_index(ROW_ID)["p"])
@@ -293,6 +345,7 @@ def main():
                 collected[f"p_{model_name}"] = probability
                 metrics = binary_metrics(y, probability.to_numpy(), args.recall)
                 metrics["calibration"] = calibration(y, probability.to_numpy())
+                metrics["train_minutes"] = train_minutes
                 block["models"][model_name] = metrics
                 fitted.write().overwrite().save(str(output / name / f"{model_name}_pipeline"))
 
@@ -338,6 +391,7 @@ def main():
         validation.unpersist()
     finally:
         spark.stop()
+        shutil.rmtree(checkpoint_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":
