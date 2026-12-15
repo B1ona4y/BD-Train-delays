@@ -110,11 +110,6 @@ def deduplicate_reissued_trips(df):
         trip_signatures.withColumn("_rn", F.row_number().over(keep_order))
         .filter(F.col("_rn") > 1)
         .select("service_date", "trip_id")
-    )
-    superseded_keys = (
-        trip_signatures.withColumn("_rn", F.row_number().over(keep_order))
-        .filter(F.col("_rn") > 1)
-        .select("service_date", "trip_id")
         .persist(StorageLevel.MEMORY_AND_DISK)
     )
     superseded_trip_count = superseded_keys.count()
@@ -135,7 +130,6 @@ def main():
     parser = argparse.ArgumentParser(description="Clean railway stop data using Spark")
     parser.add_argument("--input", default="/opt/project/data/dirty")
     parser.add_argument("--output", default="/opt/project/data/clean")
-    parser.add_argument("--master", default=os.environ.get("SPARK_MASTER", "local[*]"))
     parser.add_argument("--outlier-threshold", type=float, default=60.0,
                         help="Flag absolute delays above this number of minutes (do not remove)")
     parser.add_argument("--include-propagated", action="store_true",
@@ -148,7 +142,7 @@ def main():
     # UTC keeps Spark from shifting times between time zones.
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     spark = (SparkSession.builder.appName("RailPredict-Clean-Stops")
-             .master(args.master)
+             .master(os.environ.get("SPARK_MASTER", "local[*]"))
              .config("spark.sql.session.timeZone", "UTC")
              .config("spark.sql.autoBroadcastJoinThreshold", "-1")
              .config("spark.sql.shuffle.partitions", "32")
