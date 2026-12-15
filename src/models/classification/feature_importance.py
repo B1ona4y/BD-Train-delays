@@ -55,8 +55,8 @@ from pyspark.sql import SparkSession, functions as F
 from pyspark.sql.window import Window
 
 from common.split_dates import TEST_START, VALIDATION_START
-from etl.build_features import TARGET
 from models.classification.train_classifiers import binary_metrics
+from models.preprocessing import CHANGE_LABEL, prepare_features
 
 MODEL = "gbt"
 SAMPLE_ROWS = 100_000  # validation rows used
@@ -106,15 +106,6 @@ def model_inputs(pipeline):
     return categorical, numeric, slots
 
 
-def current_delay():
-    return F.coalesce(F.col("departure_delay_min"), F.col("arrival_delay_min")).cast("double")
-
-
-def usable(df):
-    """The rows train_classifiers evaluates: with a current delay and a target."""
-    return df.filter(current_delay().isNotNull() & F.col(TARGET).isNotNull())
-
-
 def sample_per_day(df, rows, seed):
     """About `rows` rows, the same share of every day; all rows if there are not more.
 
@@ -132,18 +123,6 @@ def sample_per_day(df, rows, seed):
               .filter(F.col("_rank") <= keep[F.col("service_date")])
               .drop("_rank"))
     return sample, total
-
-
-def prepare(df, categorical, numeric, threshold):
-    """The same preparation as train_models.prepare_features + the event of train_classifiers.
-
-    df: usable rows (see usable).
-    """
-    return df.select(
-        *[F.coalesce(F.col(c).cast("string"), F.lit("unknown")).alias(c) for c in categorical],
-        *[F.col(c).cast("double").alias(f"{c}_num") for c in numeric],
-        ((F.col(TARGET) - current_delay()) >= threshold).cast("int").alias("event"),
-    )
 
 
 def score_batch(spark, pipeline, rows, variants, rng):
@@ -202,9 +181,9 @@ def main():
     try:
         started = time.time()
         # Only the validation days: the model was trained on the days before them.
-        validation = usable(spark.read.parquet(args.input)
-                            .filter((F.col("service_date") >= F.lit(VALIDATION_START)) &
-                                    (F.col("service_date") < F.lit(TEST_START))))
+        validation = prepare_features(spark.read.parquet(args.input)
+                                      .filter((F.col("service_date") >= F.lit(VALIDATION_START)) &
+                                              (F.col("service_date") < F.lit(TEST_START))))
         validation, available = sample_per_day(validation, SAMPLE_ROWS, SEED)
         results = {"input": args.input, "model_dir": args.model_dir, "model": MODEL,
                    "validation_start": str(VALIDATION_START), "test_start": str(TEST_START),
@@ -220,7 +199,8 @@ def main():
                 raise ValueError(f"{len(importances)} importances for {len(slots)} features")
 
             # The sample is kept on the driver, shuffled there, and sent to Spark in batches.
-            rows = prepare(validation, categorical, numeric, threshold).toPandas()
+            event = (F.col(CHANGE_LABEL) >= threshold).cast("int").alias("event")
+            rows = validation.select(*categorical, *[f"{c}_num" for c in numeric], event).toPandas()
             if rows.empty:
                 raise ValueError("No validation rows: check --input and split_dates.py")
             rows["rid"] = np.arange(len(rows))
