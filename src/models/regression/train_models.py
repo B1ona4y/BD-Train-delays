@@ -34,7 +34,11 @@ from common.split_dates import VALIDATION_START, TEST_START
 from etl.build_features import TARGET
 from models.preprocessing import CHANGE_LABEL, CURRENT_DELAY, prepare_features, preprocessing_stages
 
-MODEL_NAMES = ("linear_regression", "random_forest", "gbt")
+PARAMETERS = {
+    "linear_regression": {"max_iter": 30, "reg_param": 0.1},
+    "random_forest": {"num_trees": 30, "max_depth": 5, "max_bins": 200},
+    "gbt": {"max_iter": 20, "max_depth": 4, "max_bins": 200},
+}
 
 
 def evaluate(df, prediction_col: str) -> dict:
@@ -45,26 +49,27 @@ def evaluate(df, prediction_col: str) -> dict:
     }
 
 
-def build_model(name: str, args):
+def build_model(name: str):
+    p = PARAMETERS[name]
     if name == "linear_regression":
         estimator = LinearRegression(
             featuresCol="features", labelCol=CHANGE_LABEL,
-            maxIter=args.lr_max_iter, regParam=args.lr_reg_param,
+            maxIter=p["max_iter"], regParam=p["reg_param"],
             elasticNetParam=0.0,
         )
         return Pipeline(stages=preprocessing_stages(one_hot=True) + [estimator])
     if name == "random_forest":
         estimator = RandomForestRegressor(
             featuresCol="features", labelCol=CHANGE_LABEL,
-            numTrees=args.rf_num_trees, maxDepth=args.rf_max_depth,
-            maxBins=args.max_bins, seed=42,
+            numTrees=p["num_trees"], maxDepth=p["max_depth"],
+            maxBins=p["max_bins"], seed=42,
         )
         return Pipeline(stages=preprocessing_stages(one_hot=False) + [estimator])
     if name == "gbt":
         estimator = GBTRegressor(
             featuresCol="features", labelCol=CHANGE_LABEL,
-            maxIter=args.gbt_max_iter, maxDepth=args.gbt_max_depth,
-            maxBins=args.max_bins, seed=42,
+            maxIter=p["max_iter"], maxDepth=p["max_depth"],
+            maxBins=p["max_bins"], seed=42,
         )
         return Pipeline(stages=preprocessing_stages(one_hot=False) + [estimator])
     raise ValueError(f"Unsupported model: {name}")
@@ -77,16 +82,9 @@ def main():
                         help="Parquet to train on (default: <data-dir>/train.parquet). "
                              "May also be features.parquet: test days are dropped here")
     parser.add_argument("--output-dir", default="/opt/project/data/model")
-    parser.add_argument("--models", nargs="+", choices=MODEL_NAMES,
-                        default=list(MODEL_NAMES),
+    parser.add_argument("--models", nargs="+", choices=list(PARAMETERS),
+                        default=list(PARAMETERS),
                         help="Model(s) to train. All three on default")
-    parser.add_argument("--lr-max-iter", type=int, default=30)
-    parser.add_argument("--lr-reg-param", type=float, default=0.1)
-    parser.add_argument("--rf-num-trees", type=int, default=30)
-    parser.add_argument("--rf-max-depth", type=int, default=5)
-    parser.add_argument("--gbt-max-iter", type=int, default=20)
-    parser.add_argument("--gbt-max-depth", type=int, default=4)
-    parser.add_argument("--max-bins", type=int, default=200)
     args = parser.parse_args()
 
     spark = (SparkSession.builder.appName("TrainDelays-Model-Comparison")
@@ -121,19 +119,12 @@ def main():
         output.mkdir(parents=True, exist_ok=True)
         scores = {"baseline": baseline_scores}
         comparison = [{"model": "Baseline", **baseline_scores}]
-        parameters = {
-            "linear_regression": {"max_iter": args.lr_max_iter, "reg_param": args.lr_reg_param},
-            "random_forest": {"num_trees": args.rf_num_trees, "max_depth": args.rf_max_depth,
-                              "max_bins": args.max_bins},
-            "gbt": {"max_iter": args.gbt_max_iter, "max_depth": args.gbt_max_depth,
-                    "max_bins": args.max_bins},
-        }
         labels = {"linear_regression": "Linear Regression",
                   "random_forest": "Random Forest", "gbt": "GBT"}
 
         for name in args.models:
             print(f"\nTraining {labels[name]}...")
-            fitted = build_model(name, args).fit(fit)
+            fitted = build_model(name).fit(fit)
             scored = (fitted.transform(validation)
                       .withColumn("predicted_delay", F.col(CURRENT_DELAY) + F.col("prediction")))
             model_scores = evaluate(scored, "predicted_delay")
@@ -155,7 +146,7 @@ def main():
             "validation_rows": validation_rows,
             "target": TARGET,
             "baseline": baseline_scores,
-            "model_parameters": {name: parameters[name] for name in args.models},
+            "model_parameters": {name: PARAMETERS[name] for name in args.models},
             "models": comparison,
         }
         metrics.update({name: scores[name] for name in args.models})
