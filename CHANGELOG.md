@@ -13,8 +13,7 @@ No change of the data, the models or the metrics.
   [parameter search](docs/classifiers.md#parameter-search-3-dec) stay.
 - `train_models.py`: the parameters of the three models are constants (`PARAMETERS`), not options.
 - `analyze_model_errors.py` is deleted: no step used it.
-- `clean_data.py`, `build_pairs.py`: `--master` is removed; like the other scripts they read `SPARK_MASTER`.
-  In `clean_data.py` a step that was written twice is there once.
+- `build_pairs.py`: `--master` is removed; it reads `SPARK_MASTER`.
 - `feature_importance.py` uses `prepare_features` of `preprocessing.py` instead of its own copy.
 - `requirements.txt`: packages that no code imports are removed (`gtfs-realtime-bindings`, `requests`,
   `matplotlib`, `seaborn`, `python-dotenv`).

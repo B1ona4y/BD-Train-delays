@@ -140,8 +140,8 @@ docker compose exec -e PYTHONPATH=/opt/project/src jupyter /opt/spark/bin/spark-
   --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1 \
   /opt/project/src/streaming/stream_predictor.py
 ```
-For each threshold it loads the first GBT it finds in `data/horizons/k3/`: `classifier_test_upgrade/`,
-then `classifier_test/`, then `classifier/`. Now both are the final models of step 10 (`classifier_test/`).
+For each threshold it loads the first GBT it finds in `data/horizons/k3/`: `classifier_test/`,
+then `classifier/`. Now both are the final models of step 10 (`classifier_test/`).
 They are two separate models, so for a few trains (0.7% of the test rows) the chance of ≥ 5 min is higher
 than the chance of ≥ 3 min.
 *(The connector version in `--packages` follows the Spark version (4.0.1, `docker/spark/Dockerfile`), not the
@@ -176,9 +176,8 @@ http://localhost:4040 (the scorer, tab *Structured Streaming*) and http://localh
   `trip_id`, `route_id`, `current_station`, `target_station`, `stops_ahead`, `current_delay_min`,
   `p_grow_3min`, `p_grow_5min` (0–1), `predicted_at`.
 - *Analiza historyczna*: delays in `data/clean/clean_stops.parquet` (step 3).
-- *Model*: the final check on the test days (step 10: `data/horizons/k3/classifier_test/`, or
-  `classifier_test_upgrade/` of the [second check](docs/classifiers.md#second-check-on-the-test-days-the-model-with-the-new-features)
-  when it exists), the horizons (step 9) and the feature importance (`src/models/classification/feature_importance.py`).
+- *Model*: the final check on the test days (step 10: `data/horizons/k3/classifier_test/`),
+  the horizons (step 9) and the feature importance (`src/models/classification/feature_importance.py`).
   A missing file only hides its part of the tab. The horizons and the feature importance
   are still from 15 days.
 
