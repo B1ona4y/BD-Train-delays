@@ -19,7 +19,8 @@ The forecast in minutes stays the current delay. The classifier adds the risk of
 - **Split** by date (`src/common/split_dates.py`). Everything (horizon, model, thresholds, rule, alarm
   threshold, features, parameters) is chosen on the validation days; the test days are used once.
   - **Now, with 66 days of data** (28 Sep – 2 Dec): fit 28 Sep – 18 Nov, validation 19–28 Nov, test
-    29 Nov – 2 Dec. Only the [final check](#final-check-on-the-test-days-29-nov--2-dec) uses these data.
+    29 Nov – 2 Dec. Only the [final check](#final-check-on-the-test-days-29-nov--2-dec) and the
+    [feature importance of 14 Dec](#feature-importance-on-66-days-14-dec) use these data.
   - **The tables in [Results](#results) and the sections up to [Parameter search](#parameter-search-3-dec)
     are from 15 days** (17 Nov – 1 Dec): fit 17–25 Nov, validation 26–28 Nov ([New split](#new-split-3-dec)).
     Step 9 has not been completed on 66 days yet.
@@ -276,7 +277,8 @@ If the model is well calibrated, "Mean predicted" ≈ "Really happened" in every
 3. **The strongest single signal is the history of the segment** (`edge_share_gain_3min`), at every k:
    at k = 3, shuffling it alone costs the model 28–41% of its PR-AUC (measured on the old validation day).
    Every other group costs less than 20% (see [New features](#new-features-2-dec)). The model gains by
-   combining many weaker signals.
+   combining many weaker signals. On 66 days (growth ≥ 3 min) it costs 57%
+   ([Feature importance on 66 days](#feature-importance-on-66-days-14-dec)).
 4. **Effect of the horizon:**
    - for growth ≥ 3 min the gain over the rule gets smaller further ahead (+19% at k = 1, +13% at k = 10);
      for ≥ 5 min there is no clear trend (+18% … +27%);
@@ -353,7 +355,8 @@ The old metrics are kept in `data/horizons/k<k>/classifier_metrics_before_upgrad
 **Which features the model uses** (k = 3, GBT, `src/models/classification/feature_importance.py`): every feature, and every group
 of related features, is shuffled across the validation rows; the drop of PR-AUC shows how much the model
 needs it. Built-in tree importance is printed too, but it overrates features with many values
-(`route_base`: built-in 0.23, drop only 8%).
+(`route_base`: built-in 0.23, drop only 8%). Measured on 25 Nov with the model of 2 Dec; measured again
+on 66 days in [Feature importance on 66 days](#feature-importance-on-66-days-14-dec).
 
 | Group (shuffled together) | Drop of PR-AUC, ≥ 3 min | ≥ 5 min |
 |---|---|---|
@@ -677,3 +680,98 @@ The other rules: `path_chance_any_gain_3min` 0.210, `path_max_share_gain_3min` 0
 5. **The test days are now used once.** A further change of the model needs new days for a fair check.
 
 Results: `data/horizons/k3/classifier_test/` (local, not in git).
+
+## Feature importance on 66 days (14 Dec)
+
+_With 66 days of data: fit 28 Sep – 18 Nov, validation 19–28 Nov. The model and the importance do not
+use the test days._
+
+The importance in [New features](#new-features-2-dec) was measured on one day (25 Nov), with a model of
+the split before 3 Dec. The models in `classifier/` cannot be measured on the current validation days:
+they were trained on 17–25 Nov, so 19–25 Nov are their own training days, and on data that still had
+the duplicate trains. So GBT was trained again, only for this measurement: k = 3, growth ≥ 3 min, the
+settings of the final check (depth 7, 100 iterations), on the features without the duplicate trains
+([decision 7](decisions.md#7-reissued-duplicate-trips-with-different-trip_id-are-quarantined-in-clean_datapy)).
+Fit: 4,917,935 rows; the GBT took 55 min to train.
+
+```bash
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  /opt/project/src/models/classification/train_classifiers.py --models gbt --rule edge_share_gain_3min \
+  --gbt-max-depth 7 --gbt-max-iter 100 --thresholds 3 \
+  --input /opt/project/data/horizons/k3/features.parquet \
+  --output-dir /opt/project/data/horizons/k3/classifier_dedup
+```
+
+**The model on the validation days** (942,559 rows, 53,724 events, 5.70%):
+
+| Scorer | PR-AUC | ROC-AUC | Precision at 30% recall |
+|---|---|---|---|
+| Random guess | 0.057 | 0.500 | 5.7% |
+| Rule `edge_share_gain_3min` (the best rule here too) | 0.256 | 0.805 | 30.2% |
+| **GBT** | **0.306** | **0.843** | **37.7%** |
+
+GBT − rule: **+0.050** PR-AUC (**+20%**), better on each of the 10 days:
+
+| Day | Event rate | Rule | GBT | Gain |
+|---|---|---|---|---|
+| 19 Nov (Thu) | 5.66% | 0.244 | 0.291 | +19% |
+| 20 Nov (Fri) | 5.84% | 0.257 | 0.311 | +21% |
+| 21 Nov (Sat) | 5.62% | 0.284 | 0.321 | +13% |
+| 22 Nov (Sun) | 5.47% | 0.272 | 0.321 | +18% |
+| 23 Nov (Mon) | 5.11% | 0.263 | 0.301 | +14% |
+| 24 Nov (Tue) | 5.20% | 0.257 | 0.300 | +17% |
+| 25 Nov (Wed) | 6.18% | 0.230 | 0.330 | +43% |
+| 26 Nov (Thu) | 5.31% | 0.243 | 0.282 | +16% |
+| 27 Nov (Fri) | 7.25% | 0.287 | 0.332 | +16% |
+| 28 Nov (Sat) | 5.20% | 0.245 | 0.275 | +12% |
+
+Calibration as in the final check: Brier score 0.0459; from 2% to 30% predicted chance at most 0.6 points
+from the real frequency; the lowest group is too high (1.6% predicted, 0.5% real), and above 50% the
+model is too sure (64% vs 57%).
+
+**Which features this model uses.** `feature_importance.py` on a sample of the validation days:
+100,000 of the 942,559 rows, the same share of every day (`SAMPLE_ROWS` in the script), in 161 s. Without
+shuffling, the sample has PR-AUC 0.300 (all rows: 0.306).
+
+```bash
+docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  /opt/project/src/models/classification/feature_importance.py \
+  --model-dir /opt/project/data/horizons/k3/classifier_dedup --thresholds 3
+```
+
+Drop of PR-AUC for growth ≥ 3 min, compared with the measurement in [New features](#new-features-2-dec):
+
+| Group (shuffled together) | 2 Dec: 15 days, validation 25 Nov | 14 Dec: 66 days, validation 19–28 Nov |
+|---|---|---|
+| segment history (N → N+k) | −48% | **−59%** |
+| current delay | −9% | −13% |
+| route | −9% | −12% |
+| trip history | −7% | −8% |
+| timetable pace | −4% | −8% |
+| timetable | −4% | −6% |
+| train ahead | −3% | −3% |
+| other trains, last hour (pair N → N+k) | −4% | −3% |
+| recent losses on the way | −4% | −3% |
+| single hops history | −1% | −2% |
+| place in the trip, network load, weather | about 0 | about 0 |
+
+Single features: `edge_share_gain_3min` −57% (was −41%), `route_base` −12% (−8%), `departure_delay_min`
+−12% (−7%), `scheduled_travel_ratio` −6% (−4%), `prev_hop_delay_change` −6% (−6%).
+
+**What it shows:**
+
+1. **The model relies on the history of the segment even more**: −59% for the group, −57% for
+   `edge_share_gain_3min` alone (was −48% and −41%). A likely reason: the history is now learned from
+   52 fit days instead of 8, so it is more reliable. This was not checked separately.
+2. **The first four groups are the same.** The timetable counts a little more (pace −8% and timetable −6%,
+   both −4% before), the recent losses of other trains a little less (−3% instead of −4%).
+3. **The weather still gives nothing, but the model could not learn it.** On the fit days there is
+   almost no snow: snow on the ground for 0.6% of the rows, against 19% on the validation days and 32% on
+   the test days (mean temperature 8.7 °C, 1.4 °C and −4.0 °C). A model that has not seen snow cannot use
+   it, so this does not show that snow does not matter. `day_of_week` now has all 7 values and still
+   gives about 0.
+4. **Noise.** Every feature was shuffled once; in an earlier run with repeats the drop changed by less
+   than 0.003 PR-AUC, about 1%. Drops below about 1% cannot be told apart, and the negative ones are noise.
+
+Results: `data/horizons/k3/classifier_dedup/` (local, not in git). The dashboard still shows the
+importance of 2 Dec (`classifier/feature_importance_gbt.json`).

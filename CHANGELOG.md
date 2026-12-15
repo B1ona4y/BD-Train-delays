@@ -3,6 +3,40 @@
 Changes of the data, the split and the model, with their effect. Earlier work is described in
 [docs/](docs/) and in the git history.
 
+## 2026-12-14: feature importance on 66 days
+
+### Code
+- `src/models/classification/feature_importance.py` now uses a sample of about 100,000 validation rows
+  (`SAMPLE_ROWS`). The driver holds `BATCH_SIZE` shuffled copies of the rows at once: 8 copies of 100,000 rows is
+  the size of the earlier run that worked, and the 942,559 rows of the 10 validation days would need about
+  ten times more memory. The sample takes the same share of every day, and the rows are picked by a hash
+  of their key, so every run and every threshold uses the same rows. The output gets `sample_rows` and
+  `validation_rows_all`.
+- The same script now stops before any work when the model of a threshold in `--thresholds` is missing.
+  Before, it failed only after the first threshold, without saving anything.
+- Only three options are left: `--input`, `--model-dir` and `--thresholds`. The sample size, the batch size
+  and the seed are constants in the script. `--model` (always GBT), `--repeats` (always 1),
+  `--no-permutation` and `--output` were not used and are removed; the output no longer has `repeats`
+  and `pr_auc_drop_std`.
+
+### Results
+- **GBT trained again, for the feature importance**: k = 3, growth ≥ 3 min, depth 7, 100 iterations, on
+  the features without the duplicate trains
+  ([decision 7](docs/decisions.md#7-reissued-duplicate-trips-with-different-trip_id-are-quarantined-in-clean_datapy))
+  and with the current split: fit 28 Sep – 18 Nov (4,917,935 rows), validation 19–28 Nov (942,559 rows).
+  The models in `classifier/` could not be used: they were trained on 17–25 Nov, which are now partly
+  validation days. On the validation days GBT has PR-AUC **0.306**, the rule 0.256: **+20%**, better on
+  each of the 10 days (+12% … +43%). Training took 55 min. Saved in `data/horizons/k3/classifier_dedup/`.
+- **Feature importance** on 100,000 of the validation rows (161 s): shuffling the segment history costs
+  **59%** of the PR-AUC (2 Dec: 48%), `edge_share_gain_3min` alone 57%; then the current delay 13%,
+  the route 12%, the trip history 8% and the timetable pace 8%. The weather gives about 0, but the fit
+  days had almost no snow (snow on the ground for 0.6% of the rows, 19% on the validation days), so the
+  model could not learn it. Details: [classifiers.md](docs/classifiers.md#feature-importance-on-66-days-14-dec).
+
+### Not done yet
+- The dashboard still reads `classifier/`: its Model tab shows the importance of 2 Dec.
+- Growth ≥ 5 min: there is no model in `classifier_dedup/`, so its importance is still the one of 2 Dec.
+
 ## 2026-12-04: 66 days of data, final check on the test days
 
 ### Data
