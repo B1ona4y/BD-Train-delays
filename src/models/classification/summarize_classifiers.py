@@ -1,6 +1,6 @@
 """Collect the results of scripts/run_classifiers.sh into docs/classifiers.md.
 
-Run on the host from the repository root (needs only the standard library):
+Run on the host (needs only the standard library):
   python src/models/classification/summarize_classifiers.py
 
 Reads data/horizons/k<k>/classifier/classifier_metrics.json (written by src/models/classification/train_classifiers.py).
@@ -9,90 +9,70 @@ All numbers are validation results (the test days are not used).
 """
 
 import json
-import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-HORIZONS_DIR = ROOT / "data" / "horizons"
 REPORT = ROOT / "docs" / "classifiers.md"
 START, END = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
+HORIZONS = [1, 2, 3, 5, 10]
+THRESHOLDS = [3, 5]
+P_KEY, P_LABEL = "precision_at_recall_0.3", "Precision at 30% recall"
 LABELS = {"logistic_regression": "Logistic Regression", "random_forest": "Random Forest", "gbt": "GBT"}
 
 
 def table(rows):
-    columns = list(rows[0])
-    lines = ["| " + " | ".join(columns) + " |", "|" + "|".join("---" for _ in columns) + "|"]
-    lines += ["| " + " | ".join(str(row[c]) for c in columns) + " |" for row in rows]
+    lines = ["| " + " | ".join(map(str, line)) + " |" for line in [rows[0], *(row.values() for row in rows)]]
+    lines.insert(1, "|" + "---|" * len(rows[0]))
     return "\n".join(lines)
 
 
-def threshold_minutes(name):
-    return float(re.fullmatch(r"grow_(.+)min", name).group(1))
-
-
 def main():
-    found = []
-    for folder in HORIZONS_DIR.glob("k*"):
-        path = folder / "classifier" / "classifier_metrics.json"
-        if re.fullmatch(r"k\d+", folder.name) and path.exists():
-            found.append((int(folder.name[1:]), json.loads(path.read_text(encoding="utf-8"))))
-    if not found:
-        raise SystemExit(f"No results in {HORIZONS_DIR}. Run scripts/run_classifiers.sh first.")
-    found.sort(key=lambda item: item[0])
-
-    recall = found[0][1]["recall_for_precision"]
-    p_key = f"precision_at_recall_{recall:g}"
-    p_label = f"Precision at {recall:.0%} recall"
     best_rows, all_rows, rule_rows, calibration_parts = [], [], [], []
-
-    for k, metrics in found:
-        for name, block in sorted(metrics["thresholds"].items(), key=lambda kv: threshold_minutes(kv[0])):
-            grow = f"≥ {threshold_minutes(name):g} min"
-            rule_name = block["best_rule"]
-            rule = block["rules"][rule_name]
+    for k in HORIZONS:
+        path = ROOT / "data" / "horizons" / f"k{k}" / "classifier" / "classifier_metrics.json"
+        metrics = json.loads(path.read_text(encoding="utf-8"))
+        for threshold in THRESHOLDS:
+            block = metrics["thresholds"][f"grow_{threshold}min"]
+            models, rules, rule_name = block["models"], block["rules"], block["best_rule"]
+            rule = rules[rule_name]
             rate = rule["event_rate"]
-            models = block["models"]
-            if not models:
-                continue
             best = max(models, key=lambda m: models[m]["pr_auc"])
             b = models[best]
-            best_rows.append({
-                "k": k, "Growth": grow, "Event rate": f"{rate:.2%}",
+            row = {"k": k, "Growth": f"≥ {threshold} min"}
+
+            best_rows.append(row | {
+                "Event rate": f"{rate:.2%}",
                 "Best model": LABELS[best], "PR-AUC model": f"{b['pr_auc']:.3f}",
                 "PR-AUC best rule": f"{rule['pr_auc']:.3f}",
                 "Model vs rule": f"{(b['pr_auc'] / rule['pr_auc'] - 1) * 100:+.0f}%",
                 "× random": f"{b['pr_auc_lift']:.1f}",
                 "ROC-AUC": f"{b['roc_auc']:.3f}",
-                p_label: f"{b[p_key]:.0%}",
+                P_LABEL: f"{b[P_KEY]:.0%}",
                 "Beats rule": "yes" if b["pr_auc"] > rule["pr_auc"] else "no",
             })
-            all_rows.append({"k": k, "Growth": grow, "Scorer": "Random guess",
-                             "PR-AUC": f"{rate:.3f}", "ROC-AUC": "0.500", p_label: f"{rate:.0%}", "Brier": "—"})
-            all_rows.append({"k": k, "Growth": grow, "Scorer": f"Rule: `{rule_name}`",
-                             "PR-AUC": f"{rule['pr_auc']:.3f}", "ROC-AUC": f"{rule['roc_auc']:.3f}",
-                             p_label: f"{rule[p_key]:.0%}", "Brier": "—"})
-            for m, v in models.items():
-                all_rows.append({"k": k, "Growth": grow, "Scorer": LABELS[m],
-                                 "PR-AUC": f"{v['pr_auc']:.3f}", "ROC-AUC": f"{v['roc_auc']:.3f}",
-                                 p_label: f"{v[p_key]:.0%}", "Brier": f"{v['calibration']['brier']:.4f}"})
-            row = {"k": k, "Growth": grow}
-            row.update({f"`{r}`": f"{v['pr_auc']:.3f}" for r, v in block["rules"].items()})
-            rule_rows.append(row)
 
-            bins = b["calibration"]["bins"]
+            all_rows.append(row | {"Scorer": "Random guess", "PR-AUC": f"{rate:.3f}", "ROC-AUC": "0.500",
+                                   P_LABEL: f"{rate:.0%}", "Brier": "—"})
+            scorers = [(f"Rule: `{rule_name}`", rule, "—")]
+            scorers += [(LABELS[m], v, f"{v['calibration']['brier']:.4f}") for m, v in models.items()]
+            all_rows += [row | {"Scorer": label, "PR-AUC": f"{v['pr_auc']:.3f}", "ROC-AUC": f"{v['roc_auc']:.3f}",
+                                P_LABEL: f"{v[P_KEY]:.0%}", "Brier": brier} for label, v, brier in scorers]
+
+            rule_rows.append(row | {f"`{r}`": f"{v['pr_auc']:.3f}" for r, v in rules.items()})
+
             calibration_parts.append(
-                f"**k = {k}, growth {grow}, {LABELS[best]}** (Brier {b['calibration']['brier']:.4f})\n\n"
+                f"**k = {k}, growth ≥ {threshold} min, {LABELS[best]}** (Brier {b['calibration']['brier']:.4f})\n\n"
                 + table([{"Predicted chance": x["bin"], "Rows": f"{x['rows']:,}",
                           "Mean predicted": f"{x['mean_predicted']:.1%}",
-                          "Really happened": f"{x['observed_rate']:.1%}"} for x in bins]))
+                          "Really happened": f"{x['observed_rate']:.1%}"} for x in b["calibration"]["bins"]]))
 
-    first = found[0][1]
-    generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    parts = [
-        f"_Generated by `src/models/classification/summarize_classifiers.py` on {generated}. Validation day(s) from "
-        f"{first['validation_start']} to before {first['test_start']}; the test days were not used. "
-        f"Class weights: {first['class_weight']}._",
+    # The split and the class weights are the same for every k.
+    results = "\n\n".join([
+        f"_Generated by `src/models/classification/summarize_classifiers.py` on "
+        f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC}. Validation day(s) from "
+        f"{metrics['validation_start']} to before {metrics['test_start']}; the test days were not used. "
+        f"Class weights: {metrics['class_weight']}._",
         "### Best model per horizon and threshold", table(best_rows),
         "PR-AUC of a random guess = event rate. \"× random\" = PR-AUC of the model / event rate.",
         "### All scorers", table(all_rows),
@@ -100,17 +80,12 @@ def main():
         "### Calibration of the best model",
         "If the model is well calibrated, \"Mean predicted\" ≈ \"Really happened\" in every row.",
         *calibration_parts,
-    ]
-    results = "\n\n".join(parts)
+    ])
 
-    text = REPORT.read_text(encoding="utf-8")
-    if START not in text or END not in text:
-        raise SystemExit(f"{REPORT} must contain the markers {START} and {END}")
-    before, rest = text.split(START, 1)
-    _, after = rest.split(END, 1)
+    before, rest = REPORT.read_text(encoding="utf-8").split(START)
+    _, after = rest.split(END)
     REPORT.write_text(f"{before}{START}\n{results}\n{END}{after}", encoding="utf-8")
-    print(results)
-    print(f"\nWritten to {REPORT}")
+    print(f"Written to {REPORT}")
 
 
 if __name__ == "__main__":
