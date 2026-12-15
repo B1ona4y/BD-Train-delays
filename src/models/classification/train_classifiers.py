@@ -85,6 +85,14 @@ ROWS_PER_PARTITION = 25_000
 CACHE_LEVEL = StorageLevel.DISK_ONLY
 # Bins of predicted probability for the calibration table.
 CALIBRATION_EDGES = [0.0, 0.02, 0.05, 0.10, 0.20, 0.30, 0.50, 1.0]
+# The precision is reported at the score that catches this share of the events.
+RECALL = 0.3
+PRECISION_KEY = f"precision_at_recall_{RECALL:g}"
+# Logistic Regression and Random Forest are only compared with GBT, so their parameters are fixed.
+LR_MAX_ITER, LR_REG_PARAM = 100, 0.001
+RF_NUM_TREES, RF_MAX_DEPTH = 50, 8
+# Both tree models. Spark needs at least as many bins as a categorical feature has values.
+MAX_BINS = 200
 
 
 # ---------- metrics (numpy, on the validation rows collected to the driver) ----------
@@ -100,7 +108,7 @@ def _curve(y, score):
     return tp, fp
 
 
-def binary_metrics(y, score, recall_target):
+def binary_metrics(y, score):
     y = np.asarray(y, dtype=np.int64)
     score = np.asarray(score, dtype=np.float64)
     positives, negatives = int(y.sum()), int(len(y) - y.sum())
@@ -113,7 +121,7 @@ def binary_metrics(y, score, recall_target):
     pr_auc = float(np.sum(np.diff(np.r_[0.0, recall]) * precision))
     tpr, fpr = np.r_[0.0, recall], np.r_[0.0, fp / negatives]
     roc_auc = float(np.sum(np.diff(fpr) * (tpr[1:] + tpr[:-1]) / 2))
-    reached = recall >= recall_target
+    reached = recall >= RECALL
     return {
         "rows": len(y),
         "events": positives,
@@ -121,7 +129,7 @@ def binary_metrics(y, score, recall_target):
         "pr_auc": pr_auc,
         "roc_auc": roc_auc,
         "pr_auc_lift": pr_auc / (positives / len(y)),
-        f"precision_at_recall_{recall_target:g}": float(precision[reached].max()) if reached.any() else 0.0,
+        PRECISION_KEY: float(precision[reached].max()) if reached.any() else 0.0,
     }
 
 
@@ -140,17 +148,17 @@ def calibration(y, probability):
 
 # ---------- models ----------
 
-def build_model(name, args, weighted):
+def build_model(name, args):
     common = {"featuresCol": "features", "labelCol": EVENT}
-    if weighted:
+    if args.date_half_life:
         common["weightCol"] = WEIGHT
     if name == "logistic_regression":
-        estimator = LogisticRegression(maxIter=args.lr_max_iter, regParam=args.lr_reg_param,
+        estimator = LogisticRegression(maxIter=LR_MAX_ITER, regParam=LR_REG_PARAM,
                                        elasticNetParam=0.0, **common)
         return Pipeline(stages=preprocessing_stages(one_hot=True) + [estimator])
     if name == "random_forest":
-        estimator = RandomForestClassifier(numTrees=args.rf_num_trees, maxDepth=args.rf_max_depth,
-                                           minInstancesPerNode=args.min_instances, maxBins=args.max_bins,
+        estimator = RandomForestClassifier(numTrees=RF_NUM_TREES, maxDepth=RF_MAX_DEPTH,
+                                           minInstancesPerNode=args.min_instances, maxBins=MAX_BINS,
                                            seed=args.seed, **common)
         return Pipeline(stages=preprocessing_stages(one_hot=False) + [estimator])
     if name == "gbt":
@@ -158,24 +166,20 @@ def build_model(name, args, weighted):
                                   stepSize=args.gbt_step_size, subsamplingRate=args.gbt_subsampling_rate,
                                   featureSubsetStrategy=args.gbt_feature_subset,
                                   minInstancesPerNode=args.min_instances,
-                                  maxBins=args.max_bins, seed=args.seed, **common)
+                                  maxBins=MAX_BINS, seed=args.seed, **common)
         return Pipeline(stages=preprocessing_stages(one_hot=False) + [estimator])
     raise ValueError(f"Unsupported model: {name}")
 
 
-def add_event(df, threshold, weights, last_fit_day=None, half_life=None):
-    """Label 1 if the delay grows by at least `threshold` minutes until stop N+k, and a row weight.
+def add_event(df, threshold):
+    """Label 1 if the delay grows by at least `threshold` minutes until stop N+k."""
+    return df.withColumn(EVENT, (F.col(CHANGE_LABEL) >= threshold).cast("double"))
 
-    The weight is the class weight; with `half_life` (days) it is also halved every `half_life` days
-    before `last_fit_day`, so recent days count more. Days after `last_fit_day` get the full weight.
-    """
-    df = df.withColumn(EVENT, (F.col(CHANGE_LABEL) >= threshold).cast("double"))
-    w_event, w_other = weights
-    weight = F.when(F.col(EVENT) == 1.0, F.lit(w_event)).otherwise(F.lit(w_other))
-    if half_life:
-        age = F.greatest(F.datediff(F.lit(last_fit_day), F.col("service_date")), F.lit(0))
-        weight = weight * F.pow(F.lit(0.5), age / F.lit(float(half_life)))
-    return df.withColumn(WEIGHT, weight)
+
+def add_day_weight(df, last_fit_day, half_life):
+    """Row weight for --date-half-life: halved every `half_life` days before `last_fit_day`."""
+    age = F.datediff(F.lit(last_fit_day), F.col("service_date"))
+    return df.withColumn(WEIGHT, F.pow(F.lit(0.5), age / F.lit(half_life)))
 
 
 def main():
@@ -186,19 +190,10 @@ def main():
     parser.add_argument("--thresholds", nargs="+", type=float, default=[3.0, 5.0],
                         help="Event: the delay grows by at least this many minutes until stop N+k")
     parser.add_argument("--models", nargs="+", choices=MODEL_NAMES, default=list(MODEL_NAMES))
-    parser.add_argument("--class-weight", choices=["none", "balanced"], default="none",
-                        help="balanced gives the rare events more weight. It can help ranking, "
-                             "but the probabilities are then too high (worse calibration)")
     parser.add_argument("--rule", choices=RULES, default=None,
                         help="Compare with this rule instead of the best one on the evaluated days")
     parser.add_argument("--final", action="store_true",
                         help="Train on all days before TEST_START and evaluate on the test days (run once)")
-    parser.add_argument("--recall", type=float, default=0.3,
-                        help="Report the precision when this share of the events is caught")
-    parser.add_argument("--lr-max-iter", type=int, default=100)
-    parser.add_argument("--lr-reg-param", type=float, default=0.001)
-    parser.add_argument("--rf-num-trees", type=int, default=50)
-    parser.add_argument("--rf-max-depth", type=int, default=8)
     parser.add_argument("--gbt-max-iter", type=int, default=50)
     parser.add_argument("--gbt-max-depth", type=int, default=5)
     parser.add_argument("--gbt-step-size", type=float, default=0.1)
@@ -212,12 +207,9 @@ def main():
                              "last fit day, so recent days count more (default: all days equal)")
     parser.add_argument("--min-instances", type=int, default=20,
                         help="Smallest number of rows in a tree leaf (trees only)")
-    parser.add_argument("--max-bins", type=int, default=200)
     parser.add_argument("--seed", type=int, default=42,
                         help="Random seed of the trees (Random Forest; GBT only with row or feature subsets)")
     args = parser.parse_args()
-    if not 0 < args.recall <= 1:
-        parser.error("--recall must be in (0, 1]")
 
     spark = (SparkSession.builder.appName("TrainDelays-Growth-Classifiers")
              .master(os.environ.get("SPARK_MASTER", "local[*]"))
@@ -279,19 +271,18 @@ def main():
             "fit_rows": fit_rows,
             "validation_rows": validation_rows,
             "target": TARGET,
-            "class_weight": args.class_weight,
             "date_half_life_days": args.date_half_life,
             "seed": args.seed,
-            "recall_for_precision": args.recall,
+            "recall_for_precision": RECALL,
             "rule_fill_values": rule_fill,
             "model_parameters": {
-                "logistic_regression": {"max_iter": args.lr_max_iter, "reg_param": args.lr_reg_param},
-                "random_forest": {"num_trees": args.rf_num_trees, "max_depth": args.rf_max_depth,
-                                  "min_instances_per_node": args.min_instances, "max_bins": args.max_bins},
+                "logistic_regression": {"max_iter": LR_MAX_ITER, "reg_param": LR_REG_PARAM},
+                "random_forest": {"num_trees": RF_NUM_TREES, "max_depth": RF_MAX_DEPTH,
+                                  "min_instances_per_node": args.min_instances, "max_bins": MAX_BINS},
                 "gbt": {"max_iter": args.gbt_max_iter, "max_depth": args.gbt_max_depth,
                         "step_size": args.gbt_step_size, "subsampling_rate": args.gbt_subsampling_rate,
                         "feature_subset_strategy": args.gbt_feature_subset,
-                        "min_instances_per_node": args.min_instances, "max_bins": args.max_bins},
+                        "min_instances_per_node": args.min_instances, "max_bins": MAX_BINS},
             },
             "thresholds": {},
         }
@@ -303,12 +294,9 @@ def main():
             fit_events = fit.filter(F.col(CHANGE_LABEL) >= threshold).count()
             if fit_events == 0:
                 raise ValueError(f"No events >= {threshold} min on the fit days")
-            if args.class_weight == "balanced":
-                weights = (fit_rows / (2 * fit_events), fit_rows / (2 * (fit_rows - fit_events)))
-            else:
-                weights = (1.0, 1.0)
-            fit_t = add_event(fit, threshold, weights, fit_days[1], args.date_half_life)
-            validation_t = add_event(validation, threshold, weights, fit_days[1], args.date_half_life)
+            fit_t, validation_t = add_event(fit, threshold), add_event(validation, threshold)
+            if args.date_half_life:
+                fit_t = add_day_weight(fit_t, fit_days[1], args.date_half_life)
             print(f"Fit event rate: {fit_events / fit_rows:.2%}")
 
             # Collect the validation labels and rule scores once: about 100,000 small rows.
@@ -319,11 +307,11 @@ def main():
                          .toPandas().set_index(ROW_ID))
             y = collected[EVENT].to_numpy()
 
-            block = {"fit_event_rate": fit_events / fit_rows, "weights": {"event": weights[0], "other": weights[1]},
+            block = {"fit_event_rate": fit_events / fit_rows,
                      "random_guess": {"pr_auc": float(y.mean()), "roc_auc": 0.5},
                      "rules": {}, "models": {}}
             for rule in RULES:
-                block["rules"][rule] = binary_metrics(y, collected[rule].to_numpy(), args.recall)
+                block["rules"][rule] = binary_metrics(y, collected[rule].to_numpy())
             # With --rule the rule is fixed in advance (chosen on the validation day), so the test
             # days are not used to pick it. Otherwise the best rule on the evaluated days is used.
             best_rule = args.rule or max(block["rules"], key=lambda r: block["rules"][r]["pr_auc"])
@@ -331,9 +319,8 @@ def main():
 
             for model_name in args.models:
                 print(f"Training {LABELS[model_name]}...")
-                weighted = args.class_weight == "balanced" or bool(args.date_half_life)
                 model_started = time.monotonic()
-                fitted = build_model(model_name, args, weighted).fit(fit_t)
+                fitted = build_model(model_name, args).fit(fit_t)
                 train_minutes = (time.monotonic() - model_started) / 60
                 print(f"{LABELS[model_name]} trained in {train_minutes:.1f} min")
                 scored = (fitted.transform(validation_t)
@@ -343,7 +330,7 @@ def main():
                     raise ValueError(f"{model_name}: expected {len(collected)} probabilities, got {len(scored)}")
                 probability = scored.reindex(collected.index)
                 collected[f"p_{model_name}"] = probability
-                metrics = binary_metrics(y, probability.to_numpy(), args.recall)
+                metrics = binary_metrics(y, probability.to_numpy())
                 metrics["calibration"] = calibration(y, probability.to_numpy())
                 metrics["train_minutes"] = train_minutes
                 block["models"][model_name] = metrics
@@ -355,8 +342,8 @@ def main():
                 y_day = part[EVENT].to_numpy()
                 if 0 < y_day.sum() < len(y_day):
                     block["per_day"][str(day)] = {
-                        "rule": binary_metrics(y_day, part[best_rule].to_numpy(), args.recall),
-                        "models": {m: binary_metrics(y_day, part[f"p_{m}"].to_numpy(), args.recall)
+                        "rule": binary_metrics(y_day, part[best_rule].to_numpy()),
+                        "models": {m: binary_metrics(y_day, part[f"p_{m}"].to_numpy())
                                    for m in block["models"]},
                     }
 
@@ -364,13 +351,12 @@ def main():
                                                         index=False)
             results["thresholds"][name] = block
 
-            key = f"precision_at_recall_{args.recall:g}"
             rows = [("Random guess", block["random_guess"]["pr_auc"], 0.5, float("nan"))]
             rows.append((f"Rule: {best_rule}", block["rules"][best_rule]["pr_auc"],
-                         block["rules"][best_rule]["roc_auc"], block["rules"][best_rule][key]))
-            rows += [(LABELS[m], v["pr_auc"], v["roc_auc"], v[key]) for m, v in block["models"].items()]
+                         block["rules"][best_rule]["roc_auc"], block["rules"][best_rule][PRECISION_KEY]))
+            rows += [(LABELS[m], v["pr_auc"], v["roc_auc"], v[PRECISION_KEY]) for m, v in block["models"].items()]
             print(f"\n{split_name.capitalize()}, event rate {y.mean():.2%} ({int(y.sum()):,} events):")
-            print(f"  {'scorer':42} {'PR-AUC':>7} {'ROC-AUC':>8} {'P@R=' + format(args.recall, 'g'):>8}")
+            print(f"  {'scorer':42} {'PR-AUC':>7} {'ROC-AUC':>8} {f'P@R={RECALL:g}':>8}")
             for label, pr, roc, prec in rows:
                 print(f"  {label:42} {pr:7.3f} {roc:8.3f} {prec:8.3f}")
             for m, v in block["models"].items():

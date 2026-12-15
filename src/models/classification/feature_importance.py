@@ -232,7 +232,7 @@ def main():
                   f"{' (sample, the same share of every day)' if len(y) < available else ''},"
                   f" events: {int(y.sum()):,} ({y.mean():.2%})")
             (base_p,) = score_batch(spark, pipeline, rows, [[]], rng)
-            base = binary_metrics(y, base_p, 0.3)["pr_auc"]
+            base = binary_metrics(y, base_p)["pr_auc"]
             print(f"PR-AUC without shuffling: {base:.4f}")
 
             # Every task = one shuffled copy: (kind, name, raw columns).
@@ -249,7 +249,7 @@ def main():
                 batch = tasks[start:start + BATCH_SIZE]
                 probabilities = score_batch(spark, pipeline, rows, [columns for _, _, columns in batch], rng)
                 for (kind, label, _), p in zip(batch, probabilities):
-                    drop = float(base - binary_metrics(y, p, 0.3)["pr_auc"])
+                    drop = float(base - binary_metrics(y, p)["pr_auc"])
                     if kind == "feature":
                         features[label]["pr_auc_drop"] = drop
                     else:
