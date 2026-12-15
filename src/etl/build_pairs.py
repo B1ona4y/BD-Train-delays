@@ -77,7 +77,6 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Build stop pairs N -> N+k using Spark")
     parser.add_argument("--input", default="/opt/project/data/clean/model_stops.parquet")
     parser.add_argument("--output", default="/opt/project/data/clean/stop_pairs.parquet")
-    parser.add_argument("--master", default=os.environ.get("SPARK_MASTER", "local[*]"))
     parser.add_argument("--horizon", type=int, default=1,
                         help="Predict the arrival delay this many stops ahead (1 = next stop)")
     args = parser.parse_args()
@@ -108,7 +107,7 @@ def main():
     args = parse_args()
     # UTC keeps Spark from shifting times between time zones.
     spark = (SparkSession.builder.appName("RailPredict-Build-Pairs")
-             .master(args.master)
+             .master(os.environ.get("SPARK_MASTER", "local[*]"))
              .config("spark.sql.session.timeZone", "UTC")
              .getOrCreate())
     spark.sparkContext.setLogLevel("WARN")
