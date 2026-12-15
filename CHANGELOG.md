@@ -3,6 +3,26 @@
 Changes of the data, the split and the model, with their effect. Earlier work is described in
 [docs/](docs/) and in the git history.
 
+## 2026-12-15: unused code removed
+
+### Code
+No change of the data, the models or the metrics.
+- `train_classifiers.py`: `--class-weight`, `--recall`, `--lr-max-iter`, `--lr-reg-param`, `--rf-num-trees`,
+  `--rf-max-depth` and `--max-bins` are removed. Every saved run used their defaults, which are now constants.
+  `classifier_metrics.json` no longer has `class_weight` and `weights`. The options of the
+  [parameter search](docs/classifiers.md#parameter-search-3-dec) stay.
+- `train_models.py`: the parameters of the three models are constants (`PARAMETERS`), not options.
+- `analyze_model_errors.py` is deleted: no step used it.
+- `clean_data.py`, `build_pairs.py`: `--master` is removed; like the other scripts they read `SPARK_MASTER`.
+  In `clean_data.py` a step that was written twice is there once.
+- `feature_importance.py` uses `prepare_features` of `preprocessing.py` instead of its own copy.
+- `requirements.txt`: packages that no code imports are removed (`gtfs-realtime-bindings`, `requests`,
+  `matplotlib`, `seaborn`, `python-dotenv`).
+
+### Corrected in the docs
+- The final check for growth ≥ 5 min was finished on 4 Dec (GBT 0.230, rule 0.168: +37%), but the README and
+  `docs/classifiers.md` still said that it was missing. The streaming scorer and the Model tab use it.
+
 ## 2026-12-14: feature importance on 66 days
 
 ### Code
