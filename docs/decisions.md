@@ -69,7 +69,7 @@ In our case step 5 takes about 1.5 minutes for 1.1 million pairs, which is accep
 
 The dates are set in one place, `src/common/split_dates.py`. Both `build_features.py` and the notebook
 read them from there, so the split and the features cannot use different dates.
-`build_features.py --stats-end` is the last fit day `FIT_END` (see below).
+`build_features.py` learns the history of earlier days only until the last fit day `FIT_END` (see below).
 
 ### Why not a random split
 1. **Neighbouring rows of one trip are almost the same.** One row is one hop of one train.
@@ -120,9 +120,9 @@ After the data grew to 66 days (28 Sep – 2 Dec), they were moved again on 3 De
 The new dates keep 78.6% / 15.2% / 6.2% of the pairs (k = 1: 5,660,456 / 1,091,087 / 448,302 rows)
 for fit / validation / test.
 
-### What `--stats-end` has to do with it
+### What `FIT_END` has to do with it
 The edge history features (`edge_typical_delay_change`, `edge_share_gain_3min`, `edge_history_hops`)
-are learned from days up to `--stats-end`. It must be the last **fit** day: then neither the
+are learned from days up to `FIT_END`. It must be the last **fit** day: then neither the
 validation days nor the test days are used to build features. A row also uses only days before
 its own day (see [decision 3](#3-edge-history-uses-only-earlier-days)).
 
@@ -137,10 +137,10 @@ not be checked well; with 66 days this is better, but the test still has only fo
 
 **Decision.** The edge history features (`edge_history_hops`, `edge_typical_delay_change`,
 `edge_share_gain_3min`) of a row on day D are built only from days **before** D
-(and, as before, not after `--stats-end`).
+(and, as before, not after `FIT_END`).
 
 ### Problem
-Before, a row used all days up to `--stats-end` except its own day. Example for the fit days 17–22 Nov:
+Before, a row used all days up to `FIT_END` except its own day. Example for the fit days 17–22 Nov:
 
 | Row of | Days used before | Days used now |
 |---|---|---|
@@ -152,7 +152,7 @@ So a training row "knew" how its hop behaved on **later** days. In a real foreca
 the delays of later days are not known yet. This was found in the review of the pull request.
 
 ### What it affected
-- **Not** the validation and test scores: their rows are after `--stats-end`, so they use only
+- **Not** the validation and test scores: their rows are after `FIT_END`, so they use only
   earlier fit days, and no validation or test target is used in training. The scores stayed honest.
 - The training rows: there the feature came from neighbouring days on both sides, which are
   similar to the row's own day. For validation and test rows it came only from older days.
@@ -164,7 +164,7 @@ the delays of later days are not known yet. This was found in the review of the 
    with a window that ends one row before the current day.
 3. Join these sums to the rows by hop and day.
 
-`MIN_HISTORY_HOPS` stays: with fewer than 10 hops on earlier days, the averages stay empty.
+The minimum of 10 hops stays: with fewer hops on earlier days, the averages stay empty.
 
 ### Cost
 The first day has no history, and the early days often have too few hops, so these features
