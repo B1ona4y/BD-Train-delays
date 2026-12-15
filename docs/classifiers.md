@@ -673,10 +673,12 @@ The other rules: `path_chance_any_gain_3min` 0.210, `path_max_share_gain_3min` 0
 3. **Duplicate trains do not change the result.** Some trains appear twice, under another `trip_id`
    ([L3](decisions.md#l3-some-trains-appear-twice-under-another-trip_id)): 1.9% of the test rows, all on
    29 Nov. Without them GBT has 0.313 and the rule 0.245 (+27.6%).
-4. **Growth ≥ 5 min is not checked yet.** The run was stopped while it trained that model, to free the
-   computer. The script writes `test_metrics.json` only at the end of a run, so for ≥ 3 min it was rebuilt
-   from `grow_3min/test_predictions.parquet` with the metric functions of `train_classifiers.py`; the numbers
-   are the same as printed by the run. Until then the streaming scorer uses the model of 3 Dec for ≥ 5 min.
+4. **Growth ≥ 5 min was checked in a separate run on 4 Dec**, with the same settings and days (12,544 events,
+   3.20%): GBT has PR-AUC **0.230**, the rule 0.168, **+37%**, better on each of the 4 days (+33% … +40%).
+   ROC-AUC 0.849, precision at 30% recall 29.9% (rule: 20.1%), Brier score 0.0275. The first run was stopped
+   while it trained this model. The script writes `test_metrics.json` only at the end of a run, so for ≥ 3 min
+   it was rebuilt from `grow_3min/test_predictions.parquet` with the metric functions of
+   `train_classifiers.py`; the numbers are the same as printed by the run.
 5. **The test days are now used once.** A further change of the model needs new days for a fair check.
 
 Results: `data/horizons/k3/classifier_test/` (local, not in git).

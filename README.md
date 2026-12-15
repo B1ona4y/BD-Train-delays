@@ -109,10 +109,10 @@ docker compose exec jupyter /opt/spark/bin/spark-submit --master spark://spark-m
 ```
 The test days are 29 Nov – 2 Dec. `--gbt-max-depth 7 --gbt-max-iter 100` come from the
 [parameter search](docs/classifiers.md#parameter-search-3-dec) (not the defaults yet).
-Done on 3 Dec for growth ≥ 3 min: [results](docs/classifiers.md#final-check-on-the-test-days-29-nov--2-dec).
-Growth ≥ 5 min is not done yet: add `--thresholds 5` (under an hour, see below). The script writes
-`test_metrics.json` only at the end of the run, with the thresholds of that run only, so keep a copy and
-merge the two blocks. The two checks of the old split (test 26–28 Nov) are kept locally in
+Done on 3 Dec for growth ≥ 3 min and on 4 Dec for ≥ 5 min:
+[results](docs/classifiers.md#final-check-on-the-test-days-29-nov--2-dec). The script writes
+`test_metrics.json` only at the end of the run, with the thresholds of that run only: after a run with one
+threshold, merge its block with the other one. The two checks of the old split (test 26–28 Nov) are kept locally in
 `data/archive/before_66days/`.
 
 **Training time.** GBT builds its trees one after another. Since 7 Dec `train_classifiers.py` gives Spark
@@ -141,10 +141,9 @@ docker compose exec -e PYTHONPATH=/opt/project/src jupyter /opt/spark/bin/spark-
   /opt/project/src/streaming/stream_predictor.py
 ```
 For each threshold it loads the first GBT it finds in `data/horizons/k3/`: `classifier_test_upgrade/`,
-then `classifier_test/`, then `classifier/`. Now these are the final model of step 10 for growth ≥ 3 min
-and the model of 3 Dec (15 days) for ≥ 5 min. Step 10 has not been run for ≥ 5 min yet, and the two
-models come from different runs. So for some trains the chance of ≥ 5 min is higher than the chance
-of ≥ 3 min.
+then `classifier_test/`, then `classifier/`. Now both are the final models of step 10 (`classifier_test/`).
+They are two separate models, so for a few trains (0.7% of the test rows) the chance of ≥ 5 min is higher
+than the chance of ≥ 3 min.
 *(The connector version in `--packages` follows the Spark version (4.0.1, `docker/spark/Dockerfile`), not the
 Kafka image `apache/kafka:4.1.0`; check with `spark-submit --version`.)*
 
@@ -180,9 +179,8 @@ http://localhost:4040 (the scorer, tab *Structured Streaming*) and http://localh
 - *Model*: the final check on the test days (step 10: `data/horizons/k3/classifier_test/`, or
   `classifier_test_upgrade/` of the [second check](docs/classifiers.md#second-check-on-the-test-days-the-model-with-the-new-features)
   when it exists), the horizons (step 9) and the feature importance (`src/models/classification/feature_importance.py`).
-  A missing file only hides its part of the tab. The test part shows the final check of 3 Dec for
-  growth ≥ 3 min; for ≥ 5 min it shows "Brak wyników" until step 10 is run for it. The horizons and
-  the feature importance are still from 15 days.
+  A missing file only hides its part of the tab. The horizons and the feature importance
+  are still from 15 days.
 
 To stop the containers: `docker compose stop` (`docker compose down` also deletes them, and the next
 start downloads the Kafka connector of step 11 again).
