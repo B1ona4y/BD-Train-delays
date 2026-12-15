@@ -10,22 +10,15 @@ pandas>=2.2
 aiokafka>=0.11              # async consumer for FastAPI
 kafka-python>=2.0.2         # simple producer (replaying archive -> train-updates)
 
-# --- Data source (GTFS-Realtime) ---
-gtfs-realtime-bindings>=1.0.0
-requests>=2.32
-
 # --- EDA ---
 jupyterlab>=4.2
 ipykernel>=6.29
-matplotlib>=3.9
-seaborn>=0.13
-plotly>=5.24
 
 # --- Web app ---
 fastapi>=0.115
 uvicorn[standard]>=0.30
 streamlit>=1.38
-python-dotenv>=1.0
+plotly>=5.24                # charts of the dashboard
 
 # --- Dev ---
 ruff>=0.6
