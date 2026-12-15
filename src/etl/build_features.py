@@ -17,7 +17,6 @@ Run from the repository root:
 
 import argparse
 import os
-from datetime import date
 
 from pyspark.sql import SparkSession, functions as F
 from pyspark.sql.window import Window
@@ -64,25 +63,8 @@ NUMERIC_FEATURES = [
     "weather_snow_depth_cm", "weather_wind_gust_kmh",
 ]
 FEATURES = CATEGORICAL_FEATURES + NUMERIC_FEATURES
-# Saved, but not features: service_date for the split, trip_id for checks, target_outlier for evaluation.
-EXTRA_COLUMNS = TRIP_COLUMNS + ["target_outlier"]
 
 RECENT_SECONDS = 60 * 60
-# With fewer hops on earlier days an average is just noise, so it stays empty.
-MIN_HISTORY_HOPS = 10
-# Losing at least this many minutes counts as a "gain" of delay, making them up as a "recovery".
-GAIN_MINUTES = 3
-HISTORY_NAMES = ["hops", "change", "gains", "recoveries"]
-
-COMMUTER_PEAK_HOURS = [(6, 9), (15, 18)]
-# The 12 largest cities of Poland. "Warszawa Wschodnia" is in Warsaw, "Szczecinek" is not in Szczecin.
-BIG_CITIES = [
-    "Warszawa", "Kraków", "Wrocław", "Łódź", "Poznań", "Gdańsk",
-    "Szczecin", "Lublin", "Bydgoszcz", "Białystok", "Katowice", "Gdynia",
-]
-BIG_CITY_PATTERN = "^(" + "|".join(BIG_CITIES) + ")( |$)"
-
-STATIONS_SCHEMA = "station_id string, stop_name string, match string, lat double, lon double, cell_id string"
 
 
 # ---------- helpers ----------
@@ -105,17 +87,6 @@ def our_departure_seconds():
     """When our train really leaves N. Without a departure delay: the arrival delay, then the timetable."""
     delay = F.coalesce(F.col("departure_delay_min"), F.col("arrival_delay_min"), F.lit(0.0))
     return real_time_seconds("scheduled_departure", delay)
-
-
-def average_if_enough(total, hops):
-    return F.when(hops >= MIN_HISTORY_HOPS, total / hops)
-
-
-def distance_km(lat1, lon1, lat2, lon2):
-    """Straight-line distance over the Earth (haversine)."""
-    lat1, lon1, lat2, lon2 = (F.radians(c) for c in (lat1, lon1, lat2, lon2))
-    a = F.sin((lat2 - lat1) / 2) ** 2 + F.cos(lat1) * F.cos(lat2) * F.sin((lon2 - lon1) / 2) ** 2
-    return 2 * 6371.0 * F.asin(F.sqrt(a))
 
 
 # ---------- the pair itself ----------
@@ -170,21 +141,21 @@ def add_timetable_pace_features(df, stations):
     - scheduled_speed_kmh: straight-line distance / planned time, empty without coordinates.
     The timetable is known in advance, so all days are used.
     """
-    travel = F.col("scheduled_travel_min")
-    usual = (df.filter(travel > 0).groupBy(*EDGE)
-             .agg(F.percentile_approx("scheduled_travel_min", 0.5).alias("usual_travel_min")))
-    located = stations.filter(F.col("lat").isNotNull() & F.col("lon").isNotNull())
-    start = located.select("station_id", F.col("lat").alias("lat1"), F.col("lon").alias("lon1"))
-    end = located.select(F.col("station_id").alias("next_station_id"),
-                         F.col("lat").alias("lat2"), F.col("lon").alias("lon2"))
+    travel = F.when(F.col("scheduled_travel_min") > 0, F.col("scheduled_travel_min"))
+    usual = df.groupBy(*EDGE).agg(F.percentile_approx(travel, 0.5).alias("usual_travel_min"))
+    start = stations.select("station_id", F.radians("lat").alias("lat1"), F.radians("lon").alias("lon1"))
+    end = stations.select(F.col("station_id").alias("next_station_id"),
+                          F.radians("lat").alias("lat2"), F.radians("lon").alias("lon2"))
+
+    # Straight-line distance over the Earth (haversine).
+    lat1, lon1, lat2, lon2 = map(F.col, ["lat1", "lon1", "lat2", "lon2"])
+    a = F.sin((lat2 - lat1) / 2) ** 2 + F.cos(lat1) * F.cos(lat2) * F.sin((lon2 - lon1) / 2) ** 2
+    distance_km = 2 * 6371.0 * F.asin(F.sqrt(a))
     return (df.join(usual, EDGE, "left")
             .join(start, "station_id", "left")
             .join(end, "next_station_id", "left")
-            .withColumn("scheduled_travel_ratio",
-                        F.when((travel > 0) & (F.col("usual_travel_min") > 0), travel / F.col("usual_travel_min")))
-            .withColumn("scheduled_speed_kmh",
-                        F.when(travel > 0, distance_km("lat1", "lon1", "lat2", "lon2") / (travel / 60.0)))
-            .drop("usual_travel_min", "lat1", "lon1", "lat2", "lon2"))
+            .withColumn("scheduled_travel_ratio", travel / F.col("usual_travel_min"))
+            .withColumn("scheduled_speed_kmh", distance_km / (travel / 60.0)))
 
 
 def add_demand_features(df):
@@ -193,17 +164,15 @@ def add_demand_features(df):
     The working day comes from the departure time, so a night train after midnight gets
     the day it really leaves on. Empty when the time or the station name is unknown.
     """
-    hour = F.col("departure_hour")
-    working_day = F.dayofweek("scheduled_departure").between(2, 6)
-    in_peak = F.lit(False)
-    for start, end in COMMUTER_PEAK_HOURS:
-        in_peak = in_peak | ((hour >= start) & (hour < end))
-
     def big_city(name):
-        return F.when(F.col(name).isNotNull(), F.col(name).rlike(BIG_CITY_PATTERN).cast("int"))
+        # The 12 largest cities of Poland. "Warszawa Wschodnia" is in Warsaw, "Szczecinek" is not in Szczecin.
+        return F.col(name).rlike("^(Warszawa|Kraków|Wrocław|Łódź|Poznań|Gdańsk|Szczecin|Lublin"
+                                 "|Bydgoszcz|Białystok|Katowice|Gdynia)( |$)").cast("int")
 
+    working_day = F.dayofweek("scheduled_departure").between(2, 6)
+    in_peak = F.col("departure_hour").isin(6, 7, 8, 15, 16, 17)
     return (df
-            .withColumn("is_commuter_peak", F.when(hour.isNotNull(), (working_day & in_peak).cast("int")))
+            .withColumn("is_commuter_peak", (working_day & in_peak).cast("int"))
             .withColumn("at_big_city", big_city("stop_name"))
             .withColumn("to_big_city", big_city("last_stop_name")))
 
@@ -239,8 +208,7 @@ def add_network_load_features(df, stops):
                .agg(F.countDistinct("trip_id").alias("station_trains_per_day")))
     return (df.withColumn("hour", planned_hour())
             .join(per_hour, ["station_id", "hour"], "left")
-            .join(per_day, ["station_id", "service_date"], "left")
-            .drop("hour"))
+            .join(per_day, ["station_id", "service_date"], "left"))
 
 
 # ---------- single hops between N and N+k ----------
@@ -270,12 +238,12 @@ def single_hops(model_stops):
 
 
 def hops_on_the_way(pairs, hops):
-    """Join every pair N -> N+k with its hops N -> N+1, ..., N+k-1 -> N+k (hops need hop_start).
+    """Join every pair N -> N+k with its hops N -> N+1, ..., N+k-1 -> N+k; a hop starts at hop_start.
 
     build_pairs keeps only pairs without missing stops, so every hop is there.
     """
     start = F.col("hop_start")
-    return (pairs.join(hops, TRIP_COLUMNS)
+    return (pairs.join(hops.withColumnRenamed("stop_sequence", "hop_start"), TRIP_COLUMNS)
             .filter((start >= F.col("stop_sequence")) & (start < F.col("next_stop_sequence"))))
 
 
@@ -344,21 +312,17 @@ def add_train_ahead_features(df, hops):
     - ahead_hop_change: minutes it lost on N -> N+1, only if it already arrived.
     All are empty when no such train left in the last hour.
     """
-    hop = ["station_id", "hop_next_station_id"]
-    first_hops = hops.select(*ROW_KEY, "station_id", F.col("next_station_id").alias("hop_next_station_id"))
-    rows = df.select(*ROW_KEY, our_departure_seconds().alias("now")).join(first_hops, ROW_KEY)
-    others = hops.select(*TRIP_COLUMNS, "station_id", F.col("next_station_id").alias("hop_next_station_id"),
-                         "departed_at", "arrived_at", "change", F.col("departure_delay_min").alias("ahead_delay"))
+    rows = df.select(*ROW_KEY, our_departure_seconds().alias("now")).join(hops.select(*ROW_KEY, *EDGE), ROW_KEY)
     # With equal departure times the larger values win, so the result is the same on every run.
-    latest = (recent_events(rows, others, hop, "departed_at")
+    latest = (recent_events(rows, hops.drop("stop_sequence"), EDGE, "departed_at")
               .groupBy(*ROW_KEY, "now")
-              .agg(F.max(F.struct("departed_at", "arrived_at", "change", "ahead_delay")).alias("ahead")))
+              .agg(F.max(F.struct("departed_at", "arrived_at", "change", "departure_delay_min")).alias("ahead")))
 
     arrived = F.col("ahead.arrived_at").isNotNull() & (F.col("ahead.arrived_at") < F.col("now"))
     ahead = latest.select(
         *ROW_KEY,
         ((F.col("now") - F.col("ahead.departed_at")) / 60.0).alias("ahead_gap_min"),
-        F.col("ahead.ahead_delay").alias("ahead_delay_min"),
+        F.col("ahead.departure_delay_min").alias("ahead_delay_min"),
         arrived.cast("int").alias("ahead_arrived"),
         F.when(arrived, F.col("ahead.change")).alias("ahead_hop_change"))
     return df.join(ahead, ROW_KEY, "left")
@@ -375,8 +339,7 @@ def add_path_recent_features(df, hops):
     - path_recent_trains: the number of observations (0 = no news, then both are empty).
     """
     pairs = df.select(*ROW_KEY, "next_stop_sequence", our_departure_seconds().alias("now"))
-    way = hops.select(*TRIP_COLUMNS, F.col("stop_sequence").alias("hop_start"), *EDGE)
-    rows = hops_on_the_way(pairs, way).drop("next_stop_sequence")
+    rows = hops_on_the_way(pairs, hops.select(*ROW_KEY, *EDGE))
     events = hops.select(*TRIP_COLUMNS, *EDGE, F.col("arrived_at").alias("known_at"), F.col("change").alias("value"))
 
     per_hop = count_recent(rows, events, EDGE, "hop_recent_trains", "hop_recent_change",
@@ -390,99 +353,84 @@ def add_path_recent_features(df, hops):
 
 # ---------- earlier days ----------
 
-def past_history(rows, places, stats_end):
-    """Sum up what happened at one place (a hop or a stop) on earlier days.
+def past_history(rows, places):
+    """What happened at one place (a hop or a stop) on earlier days.
 
     rows: places + "service_date" + "change" (minutes lost, may be empty).
-    Returns one row per (place, day) with past_hops, past_change, past_gains, past_recoveries.
+    Returns one row per (place, day) with history_hops, typical_change, share_gain (3+ minutes lost)
+    and share_recover (3+ minutes made up).
     Two rules keep the target hidden:
-    - only days up to stats_end are summed, so validation and test days are never seen;
+    - only days up to FIT_END are summed, so validation and test days are never seen;
     - a row sees only days before its own day: on day D the delays of day D are not known yet.
     """
-    change = F.col("change")
+    change = F.when(F.col("service_date") <= F.lit(FIT_END), F.col("change"))
     # Sums, not averages, so that days can be added up.
-    per_day = (rows.filter((F.col("service_date") <= F.to_date(F.lit(stats_end))) & change.isNotNull())
-               .groupBy(*places, "service_date")
-               .agg(F.count("*").alias("day_hops"),
-                    F.sum(change).alias("day_change"),
-                    F.sum((change >= GAIN_MINUTES).cast("long")).alias("day_gains"),
-                    F.sum((change <= -GAIN_MINUTES).cast("long")).alias("day_recoveries")))
+    per_day = rows.groupBy(*places, "service_date").agg(
+        F.count(change).alias("hops"),
+        F.sum(change).alias("change"),
+        F.count_if(change >= 3).alias("gains"),
+        F.count_if(change <= -3).alias("recoveries"))
 
-    # Every (place, day) with rows gets the sums of all earlier days, also after stats_end.
     earlier_days = (Window.partitionBy(*places).orderBy("service_date")
                     .rowsBetween(Window.unboundedPreceding, -1))
-    return (rows.select(*places, "service_date").distinct()
-            .join(per_day, places + ["service_date"], "left")
-            .select(*places, "service_date",
-                    *[F.coalesce(F.sum(f"day_{name}").over(earlier_days), F.lit(0)).alias(f"past_{name}")
-                      for name in HISTORY_NAMES]))
+    hops = F.sum("hops").over(earlier_days)
+
+    def average(name):
+        # With fewer than 10 hops an average is just noise, so it stays empty.
+        return F.when(hops >= 10, F.sum(name).over(earlier_days) / hops)
+
+    return per_day.select(*places, "service_date", hops.alias("history_hops"),
+                          average("change").alias("typical_change"),
+                          average("gains").alias("share_gain"),
+                          average("recoveries").alias("share_recover"))
 
 
-def add_edge_history_features(df, stats_end):
+def add_edge_history_features(df):
     """How many minutes trains usually lose on the way N -> N+k, and how often 3+ are lost or made up."""
     rows = df.select(*EDGE, "service_date", (F.col(TARGET) - F.col("departure_delay_min")).alias("change"))
-    hops = F.coalesce(F.col("past_hops"), F.lit(0))
-    return (df.join(past_history(rows, EDGE, stats_end), EDGE + ["service_date"], "left")
-            .withColumn("edge_history_hops", hops)
-            .withColumn("edge_typical_delay_change", average_if_enough(F.col("past_change"), hops))
-            .withColumn("edge_share_gain_3min", average_if_enough(F.col("past_gains"), hops))
-            .withColumn("edge_share_recover_3min", average_if_enough(F.col("past_recoveries"), hops))
-            .drop(*[f"past_{name}" for name in HISTORY_NAMES]))
+    history = past_history(rows, EDGE).withColumnsRenamed({
+        "history_hops": "edge_history_hops",
+        "typical_change": "edge_typical_delay_change",
+        "share_gain": "edge_share_gain_3min",
+        "share_recover": "edge_share_recover_3min"})
+    return (df.join(history, EDGE + ["service_date"], "left")
+            .fillna(0, subset=["edge_history_hops"]))
 
 
-def single_hop_history(model_stops, hops, stats_end):
-    """The earlier days of every single hop i -> i+1 of every trip.
-
-    One row per (trip, hop_start = i) with hop_history_hops, hop_typical_change and hop_share_gain
-    for running i -> i+1, and next_dwell_typical_change for standing at i+1.
-    """
-    dwells = model_stops.select(to_station_id("stop_id").alias("station_id"), "service_date",
-                                (F.col("departure_delay_min") - F.col("arrival_delay_min")).alias("change"))
-    hop_past = past_history(hops.select(*EDGE, "service_date", "change"), EDGE, stats_end)
-    dwell_past = (past_history(dwells, ["station_id"], stats_end)
-                  .select(F.col("station_id").alias("next_station_id"), "service_date",
-                          average_if_enough(F.col("past_change"), F.col("past_hops"))
-                          .alias("next_dwell_typical_change")))
-
-    count = F.col("past_hops")
-    return (hops.select(*ROW_KEY, *EDGE)
-            .join(hop_past, EDGE + ["service_date"], "left")
-            .join(dwell_past, ["next_station_id", "service_date"], "left")
-            .select(*TRIP_COLUMNS, F.col("stop_sequence").alias("hop_start"),
-                    F.coalesce(count, F.lit(0)).alias("hop_history_hops"),
-                    average_if_enough(F.col("past_change"), count).alias("hop_typical_change"),
-                    average_if_enough(F.col("past_gains"), count).alias("hop_share_gain"),
-                    "next_dwell_typical_change"))
-
-
-def add_path_history_features(df, model_stops, hops, stats_end):
+def add_path_history_features(df, model_stops, hops):
     """The earlier days of every single hop between N and N+k, not only of the pair (N, N+k).
 
     Single hops are seen more often than the pair (other trains skip stops or run only part
     of the way), and they show where on the way trains usually lose minutes.
     """
-    path = hops_on_the_way(df.select(*ROW_KEY, "next_stop_sequence"),
-                           single_hop_history(model_stops, hops, stats_end))
+    # Standing at the end of a hop.
+    dwells = model_stops.select(to_station_id("stop_id").alias("next_station_id"), "service_date",
+                                (F.col("departure_delay_min") - F.col("arrival_delay_min")).alias("change"))
+    dwell_history = past_history(dwells, ["next_station_id"]).select(
+        "next_station_id", "service_date", F.col("typical_change").alias("typical_dwell_change"))
+    hop_history = (hops.select(*ROW_KEY, *EDGE)
+                   .join(past_history(hops, EDGE), EDGE + ["service_date"], "left")
+                   .join(dwell_history, ["next_station_id", "service_date"], "left"))
+    path = hops_on_the_way(df.select(*ROW_KEY, "next_stop_sequence"), hop_history)
 
     # 1 = the hop N -> N+1, k = the hop N+k-1 -> N+k.
     position = F.col("hop_start") - F.col("stop_sequence") + 1
-    share = F.col("hop_share_gain")
+    share = F.col("share_gain")
     # Standing at the stops in between: not at N (already known) and not at N+k (after arrival).
-    dwell_between = F.when(F.col("hop_start") < F.col("next_stop_sequence") - 1,
-                           F.col("next_dwell_typical_change"))
+    dwell_between = F.when(F.col("hop_start") < F.col("next_stop_sequence") - 1, F.col("typical_dwell_change"))
     # The largest share wins; with equal shares the earlier hop.
-    worst = F.max(F.when(share.isNotNull(), F.struct(share.alias("share"), (-position).alias("back"))))
-    all_known = F.count("hop_typical_change") == F.count("*")
+    worst = F.min(F.when(share.isNotNull(), F.struct((-share).alias("share"), position.alias("position"))))
+    all_known = F.count("typical_change") == F.count("*")
 
     summary = path.groupBy(*ROW_KEY).agg(
-        F.min("hop_history_hops").alias("path_min_history_hops"),
+        F.min(F.coalesce("history_hops", F.lit(0))).alias("path_min_history_hops"),
         # Running on every hop + standing in between; a stop without history counts as 0.
-        F.when(all_known, F.sum("hop_typical_change") + F.coalesce(F.sum(dwell_between), F.lit(0.0)))
+        F.when(all_known, F.sum("typical_change") + F.coalesce(F.sum(dwell_between), F.lit(0.0)))
         .alias("path_typical_delay_change"),
         F.max(share).alias("path_max_share_gain_3min"),
         # Chance to lose 3+ minutes on at least one hop if the hops were independent.
         F.when(all_known, 1 - F.product(1 - share)).alias("path_chance_any_gain_3min"),
-        (-worst.getField("back")).alias("path_worst_hop"))
+        worst.getField("position").alias("path_worst_hop"))
     return df.join(summary, ROW_KEY, "left")
 
 
@@ -495,7 +443,6 @@ def add_weather_features(df, stations, hourly):
     13:00-14:00, temperature and snow depth the moment 14:00, so all are known when the train leaves.
     Stations without coordinates (most foreign ones) get empty values.
     """
-    cells = stations.filter(F.col("cell_id").isNotNull()).select("station_id", "cell_id")
     # The file has local time without a time zone, like the timetable; the UTC session keeps it as it is.
     hourly = hourly.withColumn("weather_hour", F.col("time").cast("timestamp"))
     last_3_hours = (Window.partitionBy("cell_id").orderBy(F.unix_timestamp("weather_hour"))
@@ -509,15 +456,14 @@ def add_weather_features(df, stations, hourly):
         F.col("wind_gusts_10m").alias("weather_wind_gust_kmh"))
 
     departure_hour = F.date_trunc("hour", F.timestamp_seconds(our_departure_seconds()))
-    return (df.join(cells, "station_id", "left")
+    return (df.join(stations.select("station_id", "cell_id"), "station_id", "left")
             .withColumn("weather_hour", departure_hour)
-            .join(weather, ["cell_id", "weather_hour"], "left")
-            .drop("cell_id", "weather_hour"))
+            .join(weather, ["cell_id", "weather_hour"], "left"))
 
 
 # ---------- all together ----------
 
-def build_features(pairs, stops, model_stops, stations, hourly, stats_end):
+def build_features(pairs, stops, model_stops, stations, hourly):
     """Add every feature to the pairs. stops: the full timetable of every trip."""
     hops = single_hops(model_stops)
     df = add_trip_features(pairs, stops)
@@ -528,63 +474,28 @@ def build_features(pairs, stops, model_stops, stations, hourly, stats_end):
     df = add_trip_history_features(df)
     df = add_recent_traffic_features(df)
     df = add_network_load_features(df, stops)
-    df = add_edge_history_features(df, stats_end)
-    df = add_path_history_features(df, model_stops, hops, stats_end)
+    df = add_edge_history_features(df)
+    df = add_path_history_features(df, model_stops, hops)
     df = add_train_ahead_features(df, hops)
     df = add_path_recent_features(df, hops)
     df = add_weather_features(df, stations, hourly)
-    return df.select(*EXTRA_COLUMNS, *FEATURES, TARGET)
-
-
-def parse_args():
-    parser = argparse.ArgumentParser(description="Create model features using Spark")
-    parser.add_argument("--pairs", default="/opt/project/data/clean/stop_pairs.parquet")
-    parser.add_argument("--stops", default="/opt/project/data/clean/clean_stops.parquet")
-    parser.add_argument("--model-stops", default="/opt/project/data/clean/model_stops.parquet",
-                        help="Stops used by build_pairs.py: the single hops between N and N+k")
-    parser.add_argument("--duplicates", default="/opt/project/data/clean/review_duplicates.parquet")
-    parser.add_argument("--weather-stations", default="/opt/project/data/weather/stations.csv")
-    parser.add_argument("--weather-hourly", default="/opt/project/data/weather/hourly.parquet")
-    parser.add_argument("--output", default="/opt/project/data/clean/features.parquet")
-    parser.add_argument("--master", default=os.environ.get("SPARK_MASTER", "local[*]"))
-    # Change the split dates in src/common/split_dates.py, not here.
-    parser.add_argument("--stats-end", default=FIT_END, type=date.fromisoformat,
-                        help="Last day (YYYY-MM-DD) used to learn the typical behaviour of hops")
-    args = parser.parse_args()
-    # "overwrite" deletes the output first, so it must never be an input.
-    inputs = [args.pairs, args.stops, args.model_stops, args.duplicates, args.weather_stations, args.weather_hourly]
-    if os.path.abspath(args.output) in map(os.path.abspath, inputs):
-        parser.error("--output must be different from the input paths")
-    return args
-
-
-def print_report(saved, rows, output):
-    print(f"\nRows saved:     {rows:,}")
-    print(f"Features:       {len(FEATURES)}")
-
-    print("\nEmpty values per feature:")
-    empty = saved.select(*[F.sum(F.col(c).isNull().cast("long")).alias(c) for c in FEATURES]).first().asDict()
-    for name, count in empty.items():
-        print(f"  {name:24}{count:>9,}")
-
-    print("\nRanges of numeric features:")
-    saved.select(*NUMERIC_FEATURES).summary("min", "50%", "max").show(vertical=True)
-
-    print("Different values per categorical feature:")
-    saved.select(*[F.countDistinct(c).alias(c) for c in CATEGORICAL_FEATURES]).show(vertical=True)
-
-    # Negative planned times would mean a problem in the timetable.
-    for name in ["scheduled_travel_min", "scheduled_dwell_min"]:
-        print(f"Negative {name}: {saved.filter(F.col(name) < 0).count():,}")
-    print(f"\nSaved to: {output}")
+    # Not features: service_date is for the split, trip_id for checks, target_outlier for evaluation.
+    return df.select(*TRIP_COLUMNS, "target_outlier", *FEATURES, TARGET)
 
 
 def main():
-    args = parse_args()
+    parser = argparse.ArgumentParser(description="Create model features using Spark")
+    parser.add_argument("--pairs", default="/opt/project/data/clean/stop_pairs.parquet")
+    parser.add_argument("--output", default="/opt/project/data/clean/features.parquet")
+    args = parser.parse_args()
+    # "overwrite" deletes the output first, so it must never be the input.
+    if os.path.abspath(args.output) == os.path.abspath(args.pairs):
+        parser.error("--output must be different from --pairs")
+
     # UTC keeps Spark from shifting times. Broadcast joins are off: the pairs are joined with
     # themselves, and a broadcast copy does not fit into the driver memory (docs/decisions.md).
     spark = (SparkSession.builder.appName("RailPredict-Build-Features")
-             .master(args.master)
+             .master(os.environ.get("SPARK_MASTER", "local[*]"))
              .config("spark.sql.session.timeZone", "UTC")
              .config("spark.sql.autoBroadcastJoinThreshold", "-1")
              .getOrCreate())
@@ -594,21 +505,20 @@ def main():
         pairs = spark.read.parquet(args.pairs)
         # The full timetable of every trip: model_stops misses some stops and clean_stops the
         # conflicting duplicates, whose times differ but still show where and when the trip runs.
-        columns = ROW_KEY + ["stop_id", "stop_name", "scheduled_arrival", "scheduled_departure"]
-        stops = (spark.read.parquet(args.stops).select(*columns)
-                 .unionByName(spark.read.parquet(args.duplicates).select(*columns)))
-        stations = spark.read.csv(args.weather_stations, header=True, schema=STATIONS_SCHEMA)
-
-        result = build_features(pairs, stops, spark.read.parquet(args.model_stops), stations,
-                                spark.read.parquet(args.weather_hourly), args.stats_end.isoformat())
+        stops = spark.read.parquet("/opt/project/data/clean/clean_stops.parquet",
+                                   "/opt/project/data/clean/review_duplicates.parquet")
+        result = build_features(
+            pairs, stops,
+            model_stops=spark.read.parquet("/opt/project/data/clean/model_stops.parquet"),
+            stations=spark.read.csv("/opt/project/data/weather/stations.csv", header=True),
+            hourly=spark.read.parquet("/opt/project/data/weather/hourly.parquet"))
         result.write.mode("overwrite").parquet(args.output)
 
-        saved = spark.read.parquet(args.output)
         # This step only adds columns, so the number of rows must not change.
-        pair_rows, saved_rows = pairs.count(), saved.count()
+        pair_rows, saved_rows = pairs.count(), spark.read.parquet(args.output).count()
         if saved_rows != pair_rows:
             raise RuntimeError(f"Row count changed: {pair_rows} -> {saved_rows}")
-        print_report(saved, saved_rows, args.output)
+        print(f"\nSaved {saved_rows:,} rows with {len(FEATURES)} features to {args.output}")
     finally:
         spark.stop()
 
